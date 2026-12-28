@@ -98,7 +98,12 @@ title: Mill Liao (Chih-Ting Liao)
     <h3>Reviewer</h3>
     <ul>
       {% for item in profile.reviewing %}
-      <li><strong>{{ item.venue | escape }}</strong><span>{{ item.date }}</span></li>
+      <li>
+        {% if item.logo %}
+        <span class="review-logo" aria-hidden="true"><img src="{{ item.logo | relative_url }}" alt="" loading="lazy"></span>
+        {% endif %}
+        <strong>{{ item.venue | escape }}</strong><span>{{ item.date }}</span>
+      </li>
       {% endfor %}
     </ul>
   </div>

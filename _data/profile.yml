@@ -68,10 +68,14 @@ awards:
   date: '2025'
 reviewing:
 - venue: ICLR
+  logo: /assets/images/venues/iclr.webp
   date: '2027'
 - venue: WWW
+  logo: /assets/images/reviewers/www.webp
   date: '2027'
 - venue: CVPR
+  logo: /assets/images/reviewers/cvpr.svg
   date: '2027'
 - venue: ACL ARR
+  logo: /assets/images/reviewers/arr.webp
   date: October 2026

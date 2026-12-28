@@ -58,15 +58,27 @@ nav a { padding-block: 10px; white-space: nowrap }
 .sequence img { display: block; width: 100%; height: auto; aspect-ratio: 2.15; object-fit: cover; object-position: top; margin-bottom: 3px }
 .passport { display: block; margin: 8px auto 0; max-width: 262px; text-align: center; color: var(--quiet); font-size: 12px }
 .passport img { display: block; width: 100%; aspect-ratio: 2.21; object-fit: cover; object-position: 50% 80%; margin-bottom: 4px; mix-blend-mode: multiply }
-#service { display: flex; align-items: baseline; gap: 42px; margin-top: 14px; padding: 25px 0 2px; border-top: 1px solid #aabeb8; scroll-margin-top: 10px }
+#service { display: flex; align-items: center; gap: 42px; margin-top: 14px; padding: 25px 0 2px; border-top: 1px solid #aabeb8; scroll-margin-top: 10px }
 #service h2 { font-size: 29px; white-space: nowrap }
-.reviewing { display: flex; align-items: baseline; gap: 24px }
+.reviewing { display: flex; align-items: center; gap: 24px }
 .reviewing h3 { color: var(--green); font-size: 16px; font-weight: 600 }
-.reviewing ul { display: flex; align-items: baseline; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; gap: 8px 18px }
-.reviewing li { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; line-height: 1.1; font-size: 15px }
-.reviewing li + li { border-left: 1px solid #bdccc7; padding-left: 18px }
+.reviewing ul { display: flex; align-items: center; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; gap: 8px 18px }
+.reviewing li { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 27px; white-space: nowrap; line-height: 1.1; font-size: 15px }
+.reviewing li + li { padding-left: 18px }
+.reviewing li + li::before { content: ""; position: absolute; left: 0; top: calc(50% - 8px); width: 1px; height: 16px; background: #bdccc7 }
 .reviewing li, .reviewing strong, .reviewing span { font-weight: 700 }
 .reviewing span { color: var(--ink); font-variant-numeric: tabular-nums }
+/* Show just the symbol beside each conference name. */
+.review-logo { position: relative; overflow: hidden; flex: none; width: 26px; height: 26px; margin-right: 3px; mix-blend-mode: multiply }
+.review-logo img { position: absolute; inset: 0 auto auto 0; width: 100%; height: 100%; object-fit: contain }
+.review-logo img[src$="/iclr.webp"] { width: 77px; height: auto; top: 2px }
+.review-logo img[src$="/www.webp"] { width: 60px; clip-path: inset(0 61% 0 0) }
+.review-logo img[src$="/arr.webp"] { width: 28px; left: -1px }
+.review-logo img[src$="/cvpr.svg"] { width: 73px; height: auto; clip-path: inset(0 0 34% 0); filter: brightness(0) saturate(100%) invert(26%) sepia(28%) saturate(1238%) hue-rotate(160deg) brightness(93%) }
+@media (min-width: 571px) {
+  .review-logo:has(img[src$="/www.webp"]) { width: 24px }
+  .review-logo:has(img[src$="/cvpr.svg"]) { width: 34px; height: 24px }
+}
 #publications, #background { border-top: 1px solid #aabeb8; padding-top: 32px; scroll-margin: 10px }
 #about + #publications { padding-top: 20px }
 #publications:first-child { border-top: 0; padding-top: 52px }
@@ -101,8 +113,11 @@ strong { color: var(--ink); font-weight: 600 }
 .org-logo[src$="dashdot.webp"] { width: 52px; height: 52px; border-radius: 50% }
 .org-logo[src$="icare.webp"] { width: 84% }
 footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule); margin-top: 25px; padding: 25px 0 38px }
+@media (max-width: 1160px) {
+  #service { display: block }
+  #service h2 { margin-bottom: 10px }
+}
 @media (max-width: 1100px) {
-  #service { gap: 22px }
   .reviewing { gap: 16px }
   .reviewing ul { column-gap: 10px }
   .reviewing li + li { padding-left: 10px }
@@ -129,7 +144,7 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .mark { height: 42px; width: 56px }
   .mark img { height: 37px }
   nav[aria-label="Main"] { order: 1; width: 100%; justify-content: space-between; gap: 4px }
-  #service { display: block; padding-top: 22px }
+  #service { padding-top: 22px }
   #service h2 { margin-bottom: 12px }
 }
 @media (max-width: 760px) {
@@ -154,13 +169,21 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .entry strong { font-size: 16px }
   .entry span { font-size: 13px }
 }
+@media (max-width: 760px) {
+  .reviewing { display: block }
+  .reviewing h3 { margin-bottom: 10px }
+  .reviewing ul { display: grid; grid-template-columns: max-content max-content; gap: 10px 25px }
+  .reviewing li + li::before { display: none }
+  .reviewing li + li { padding: 0; line-height: inherit }
+}
 @media (max-width: 570px) {
   nav { font-size: 12px }
   .quick-links { gap: 13px }
-  .reviewing { display: block }
-  .reviewing h3 { font-size: 15px; margin-bottom: 7px }
-  .reviewing ul { display: grid; grid-template-columns: 1fr 1.45fr; gap: 6px 12px }
-  .reviewing li + li { border-left: none; padding: 0; line-height: inherit }
+  .reviewing h3 { font-size: 15px }
+  .reviewing ul { grid-template-columns: 1fr 1.5fr; gap: 10px 8px }
+  .reviewing li { gap: 4px; min-height: 24px }
+  .review-logo { margin-right: 2px; transform: scale(.87); transform-origin: left center }
+  .review-logo:has(img[src$="/cvpr.svg"]) { height: 24px }
   .reviewing span { font-size: 13px }
   article { display: block; padding: 21px 0 }
   .citation p { font-size: 14px }
@@ -172,8 +195,14 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   #about em { display: block; margin: 7px 0 }
   nav { font-size: 11px }
   .quick-links a { gap: 3px }
-  .reviewing ul { grid-template-columns: auto 1fr }
+  .reviewing ul { grid-template-columns: auto 1fr; gap: 8px 14px }
   .reviewing li { font-size: 13px }
+}
+@media (max-width: 355px) {
+  .reviewing li, .reviewing span { font-size: 12px }
+  .reviewing ul { column-gap: 8px }
+  .reviewing li { gap: 3px }
+  .review-logo { margin-right: -2px }
 }
 @media print {
   nav, .filters, footer, .passport, .sequence { display: none }
