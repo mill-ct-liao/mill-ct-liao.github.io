@@ -32,7 +32,9 @@ nav a { padding-block: 10px }
 .role { font-size: 18px; color: var(--green); font-weight: 500; margin: 14px 0 18px }
 .role span { margin: 0 4px }
 .bio { max-width: 525px; font-size: 18px; line-height: 1.65; color: var(--body); text-wrap: pretty }
-.contacts { margin-top: 23px; gap: 25px; flex-wrap: wrap }
+.opportunities { margin-top: 20px; max-width: 525px; border-left: 2px solid #64a396; padding-left: 15px; color: var(--body); text-wrap: pretty }
+.opportunities strong { display: block; color: var(--green); margin-bottom: 3px }
+.contacts { margin-top: 18px; gap: 25px; flex-wrap: wrap }
 .contacts a { color: var(--green); font-size: 15px; font-weight: 600; gap: 8px; padding: 5px 0 }
 .contacts svg { width: 19px; height: 19px }
 #surface { display: block; width: 100%; overflow: visible }
@@ -68,14 +70,13 @@ strong { color: var(--ink); font-weight: 600 }
 .org-logo { grid-area: 1 / 1; justify-self: center; width: 100%; height: 56px; object-fit: contain; mix-blend-mode: multiply }
 .org-logo[src$="dashdot.webp"] { width: 52px; height: 52px; border-radius: 50% }
 .org-logo[src$="icare.webp"] { width: 84% }
-.awards .entry { grid-template-columns: var(--badge) minmax(0, 1fr) }
-.awards span { grid-area: 1 / 1; justify-self: center; font-size: 16px; color: var(--green) }
 footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule); margin-top: 25px; padding: 25px 0 38px }
 @media (max-width: 970px) {
   .shell { width: 90% }
   #about { grid-template-columns: 58% 42% }
   #about em { font-size: 21px }
   .role, .bio { font-size: 16px }
+  .opportunities { font-size: 15px; padding-left: 12px; margin-top: 16px }
   .group { grid-template-columns: 175px 1fr; gap: 22px; --badge: 72px }
   .entry { column-gap: 16px }
   article { grid-template-columns: 175px minmax(0, 1fr); gap: 22px }
@@ -91,7 +92,7 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   #about h1 { font-size: clamp(46px,10vw,60px) }
   #about em { font-size: 19px; margin-left: 4px }
   .role { margin: 12px 0 }
-  .bio { max-width: none }
+  .bio, .opportunities { max-width: none }
   .contacts { margin-top: 16px; gap: 20px }
   .contacts a { font-size: 14px; gap: 6px }
   .contacts svg { width: 17px; height: 17px }
@@ -103,7 +104,6 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .entry { font-size: 14px }
   .entry strong { font-size: 16px }
   .entry span { font-size: 13px }
-  .awards span { font-size: 15px }
 }
 @media (max-width: 570px) {
   nav { gap: 11px; font-size: 12px }
@@ -154,7 +154,6 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .org-logo { grid-row: 1 / 3; height: 50px }
   .org-logo[src$="dashdot.webp"] { width: 46px; height: 46px }
   .entry span { grid-column: 2; color: var(--green) }
-  .awards span { grid-column: 1; align-self: start; padding-top: 1px }
   .venue { gap: 7px; font-size: 12px }
   .metadata { gap: 9px }
   #figure-viewer { padding: 14px }

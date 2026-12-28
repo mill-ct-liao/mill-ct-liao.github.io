@@ -5,6 +5,11 @@ role: PhD Student in Computer Science
 affiliation: UNSW Sydney
 bio: >-
   I study how vision-language models represent space and time. Using mechanistic interpretability, I trace how visual memories shape their predictions and actions.
+opportunities:
+  heading: Open to opportunities worldwide
+  description: >-
+    I’m actively seeking research internships or full‑time roles as a Research Scientist,
+    Research Engineer, or Machine Learning Engineer at startups and major tech companies.
 email: mill.ct.liao@gmail.com
 gscholar: https://scholar.google.com/citations?user=L2foaOkAAAAJ&hl=en
 github: mill-ct-liao
@@ -36,11 +41,14 @@ experience:
   date: Jan 2022 – Sep 2022
 awards:
 - name: University of Sydney
+  logo: usyd.png
   position: Research Training Program (RTP) Stipend Scholarship (offered)
   date: '2026'
 - name: UNSW Sydney
+  logo: unsw.png
   position: Engineering Domestic Research Excellence Scholarship
   date: '2025'
 - name: University of Technology Sydney
+  logo: uts.webp
   position: Research Training Program Stipend and Faculty of Engineering and IT Top-Up
   date: '2025'

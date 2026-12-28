@@ -8,6 +8,12 @@ title: Mill Liao (Chih-Ting Liao)
     <h1>{{ profile.primary_name }} <em>{{ profile.secondary_name }}</em></h1>
     <p class="role">{{ profile.role }} <span>·</span> {{ profile.affiliation }}</p>
     <p class="bio">{{ profile.bio }}</p>
+    {% if profile.opportunities %}
+    <p class="opportunities">
+      <strong>{{ profile.opportunities.heading | escape }}</strong>
+      {{ profile.opportunities.description | escape }}
+    </p>
+    {% endif %}
     <div class="contacts">
       <a href="mailto:{{ profile.email }}">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">

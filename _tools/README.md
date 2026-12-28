@@ -21,9 +21,10 @@ For a different diagram, set `figure: 2` or provide `figure_crop: [2, 105, 81, 5
 - [EMNLP 2026](https://2026.emnlp.org/assets/images/logos/emnlp_2026_logo_v1.png)
 - [ECCV 2026 Malmö](https://d.techtimes.com/en/full/474879/eccv-2026.png)
 
-## Experience logo sources
+## Experience and award logo sources
 
 - [Crest Robotics via Cicada Innovations](https://www.cicadainnovations.com/images/5-1758773501.jpg)
 - [National University of Singapore via SMU](https://www.smu.edu.sg/sites/default/files/archives/ntel/ntel.smu.edu.sg/sites/ntel.smu.edu.sg/files/logos/logo-nus-sq.jpg)
 - [icare NSW via Generis](https://images.squarespace-cdn.com/content/v1/684f7c1f99cccb789f54bee4/fa972cf7-bb84-4972-af4d-4c7eb74c639f/Group%2B2.png)
 - [Dashdot official profile](https://linktr.ee/dashdot)
+- [University of Technology Sydney via Corne Advisory](https://images.squarespace-cdn.com/content/v1/6735679ea5cd9469a0098775/b09e8b63-31a8-4924-b522-1323b1b3eba1/5.jpg?format=1500w)
