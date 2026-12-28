@@ -1,6 +1,7 @@
 ---
 title: 'STaR-VL: Capability-Aligned Reinforcement Learning for Visual-Temporal Memory'
 date: '2026-12-17'
+accepted: true
 pub: ICLR
 pub_date: '2027'
 order: 1

@@ -1,6 +1,7 @@
 ---
 title: 'Reasoning-VLA: An Efficient and Spatial-Guided General Vision-Language-Action Reasoning Model for Autonomous Driving'
 date: '2026-05-01'
+accepted: true
 pub: ICML
 pub_date: '2026'
 order: 10

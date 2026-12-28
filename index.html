@@ -38,6 +38,7 @@ title: Mill Liao (Chih-Ting Liao)
     <div>
       {% for entry in profile[group] %}
       <div class="entry">
+        {% if entry.logo %}<img class="school" src="{{ '/assets/images/badges/' | relative_url }}{{ entry.logo }}.png" alt="" loading="lazy">{% endif %}
         <p><strong>{{ entry.name | escape }}</strong><br>{{ entry.position | escape }}</p>
         <span>{{ entry.date }}</span>
       </div>

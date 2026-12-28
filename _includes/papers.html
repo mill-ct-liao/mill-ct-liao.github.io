@@ -1,12 +1,12 @@
 {% assign owner = site.data.profile.secondary_name %}
-{% assign years = site.publications | sort: 'pub_date' | reverse | group_by: 'pub_date' %}
+{% assign accepted = site.publications | where: 'accepted', true %}
+{% assign years = accepted | sort: 'pub_date' | reverse | group_by: 'pub_date' %}
 <section id="publications">
   <div class="heading">
     {% if page.archive %}<h1>Publications</h1>{% else %}<h2>Publications</h2>{% endif %}
     <div class="filters" role="group" aria-label="Filter publications" hidden>
-      <button type="button" data-filter="all" aria-pressed="true">All <span>{{ site.publications | size }}</span></button>
+      <button type="button" data-filter="all" aria-pressed="true">All <span>{{ accepted | size }}</span></button>
       <button type="button" data-filter="first" aria-pressed="false">First author</button>
-      <button type="button" data-filter="preprint" aria-pressed="false">Preprints</button>
     </div>
     <span class="sr" role="status"></span>
   </div>
@@ -16,10 +16,17 @@
     {% for paper in papers %}
       {% for source in paper.links limit:1 %}{% assign paper_url = source[1] %}{% endfor %}
       <article id="{{ paper.art }}" {% if paper.authors.first == owner %}data-first{% endif %} data-venue="{{ paper.pub }}">
-        <svg class="art" aria-hidden="true" viewBox="0 0 160 104"><use href="#fig-{{ paper.art }}"/></svg>
+        {% assign figure_path = '/assets/images/papers/' | append: paper.art | append: '.webp' %}
+        {% assign figure = site.static_files | where: 'path', figure_path | first %}
+        {% if figure %}
+        <a class="preview" href="{{ figure_path | relative_url }}" aria-label="Enlarge figure for {{ paper.title | escape }}">
+          <img loading="lazy" src="{{ figure_path | relative_url }}" alt="Main figure from {{ paper.title | escape }}">
+        </a>
+        {% endif %}
         <div class="citation">
           <div class="metadata">
-            <span class="venue">{{ paper.pub }} {{ paper.pub_date }}</span>
+            {% assign brand = site.data.venues[paper.pub] %}
+            <span class="venue">{% if brand %}<img class="logo-{{ brand }}" src="{{ '/assets/images/venues/' | relative_url }}{{ brand }}.webp" alt="{{ paper.pub | escape }}">{% else %}{{ paper.pub | escape }}{% endif %}{% if paper.pub == 'EMNLP Findings' %} Findings{% endif %} {{ paper.pub_date }}</span>
             {% for source in paper.links %}
             <a href="{{ source[1] | escape }}">{{ source[0] }} <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a>
             {% endfor %}
@@ -31,5 +38,9 @@
     {% endfor %}
     </div>
   {% endfor %}
-  {% include figures.html %}
 </section>
+<dialog id="figure-viewer" aria-labelledby="figure-name">
+  <form method="dialog"><h3 id="figure-name"></h3><button aria-label="Close figure">×</button></form>
+  <img alt="">
+  <a class="original">Open full-size figure</a>
+</dialog>

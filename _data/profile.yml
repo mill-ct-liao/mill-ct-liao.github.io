@@ -10,9 +10,11 @@ gscholar: https://scholar.google.com/citations?user=L2foaOkAAAAJ&hl=en
 github: mill-ct-liao
 education:
 - name: UNSW Sydney
+  logo: unsw
   position: PhD in Computer Science
   date: 2025 – present
 - name: University of Sydney
+  logo: usyd
   position: Master of Data Science with Distinction
   date: 2020 – 2021
 experience:
@@ -23,6 +25,9 @@ experience:
   position: Visiting Researcher, NExT++ Latent Knowledge Group
   date: '2026'
 awards:
+- name: University of Sydney
+  position: Research Training Program (RTP) Stipend Scholarship (offered)
+  date: '2026'
 - name: UNSW Sydney
   position: Engineering Domestic Research Excellence Scholarship
   date: '2025'

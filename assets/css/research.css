@@ -45,11 +45,7 @@ h2, .heading h1 { font: 400 40px/1.15 var(--serif); letter-spacing: -.035em }
 .filters button span { margin-left: 3px; font-size: 12px }
 .filters button:hover { background: #e7efeb }
 .filters button[aria-pressed=true] { color: white; background: var(--green) }
-article { display: grid; grid-template-columns: 156px auto; align-items: center; gap: 28px; border-top: 1px solid var(--rule); padding-block: 26px; scroll-margin: 16px }
-.art { width: 100%; border-radius: 7px; background: #e6f1eb; color: #147366; stroke: currentColor; stroke-width: 1.25; fill: none; stroke-linejoin: round; stroke-linecap: round }
-#physics .art, #psws .art, #vigilant .art, #adv-robustness .art { color: #3e6395; background: #e9eef6 }
-#bezier .art, #clip .art, #reasoning-vla .art { color: #a95731; background: #f7ede2 }
-#inherit .art, #ahra .art { color: #7164a3; background: #eeecf7 }
+article { display: grid; grid-template-columns: 218px minmax(0, 1fr); align-items: center; gap: 28px; border-top: 1px solid var(--rule); padding-block: 26px; scroll-margin: 16px }
 .metadata { flex-wrap: wrap; gap: 6px 17px; color: var(--quiet); font-size: 13px }
 .venue { color: var(--green); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em }
 .metadata a:first-of-type { border-left: 1px solid #bdccc7; padding-left: 16px; line-height: 1.1 }
@@ -71,7 +67,7 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   #about { grid-template-columns: 58% 42% }
   #about em { font-size: 21px }
   .role, .bio { font-size: 16px }
-  article { grid-template-columns: 130px auto; gap: 22px }
+  article { grid-template-columns: 175px minmax(0, 1fr); gap: 22px }
   .citation h3 { font-size: 18px }
 }
 @media (max-width: 760px) {
@@ -102,7 +98,6 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .role { font-size: clamp(14px, 3.68vw, 15px) }
   #surface { width: 72% }
   article { display: block; padding: 21px 0 }
-  .art { display: none }
   .citation p { font-size: 14px }
   .metadata { gap: 6px 12px }
   .metadata a:first-of-type { padding-left: 12px }
@@ -117,5 +112,34 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   nav, .filters, footer, #surface { display: none }
   #about, article { display: block; padding-block: 10px }
   article { break-inside: avoid }
-  .art { display: none }
+}
+
+.school { width: 58px; height: 58px; object-fit: contain; mix-blend-mode: multiply; align-self: center }
+.entry p { flex: 1 }
+.entry:has(.school) { gap: 22px }
+.venue { display: inline-flex; gap: 9px; align-items: center; font-size: 13px }
+.venue img { width: auto; height: 22px; mix-blend-mode: multiply }
+.venue .logo-eccv, .venue .logo-tmlr { height: 35px }
+.venue .logo-icml { height: 27px }
+.venue .logo-emnlp { height: 20px }
+.citation { grid-column: 2 }
+.preview { display: grid; place-items: center; background: white; border: 1px solid var(--rule); padding: 8px; border-radius: 8px; cursor: zoom-in; height: 130px }
+.preview img { display: block; width: 100%; height: 112px; object-fit: contain }
+.preview:hover { border-color: var(--green) }
+#figure-viewer { border: 0; padding: 22px; color: var(--ink); width: min(1050px, 94vw); border-radius: 12px }
+#figure-viewer::backdrop { background: rgba(9,29,27,.74) }
+#figure-viewer form { display: flex; align-items: center; justify-content: space-between; gap: 16px }
+#figure-viewer h3 { font-size: 17px; line-height: 1.4 }
+#figure-viewer button { cursor: pointer; border: none; background: transparent; color: var(--green); font-size: 30px; padding: 4px 10px }
+#figure-viewer img { width: 100%; max-height: 65vh; object-fit: contain; margin: 16px 0 }
+.original { color: var(--green); font-size: 14px; text-decoration: underline }
+@media (max-width: 570px) {
+  article { display: flex; flex-direction: column; gap: 14px; align-items: stretch }
+  .preview { order: 1; height: auto }
+  .preview img { height: auto; max-height: 185px }
+  .school { width: 44px; height: 44px }
+  .entry:has(.school) { gap: 10px }
+  .venue { gap: 7px; font-size: 12px }
+  .metadata { gap: 9px }
+  #figure-viewer { padding: 14px }
 }

@@ -1,6 +1,7 @@
 ---
 title: 'SpaMEM: Benchmarking Dynamic Spatial Reasoning via Perception-Memory Integration in Embodied Environments'
 date: '2026-06-18'
+accepted: true
 pub: ECCV
 pub_date: '2026'
 order: 8

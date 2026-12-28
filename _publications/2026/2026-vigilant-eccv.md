@@ -1,6 +1,7 @@
 ---
 title: 'Staying VIGILant: Mitigating Visual Laziness via Counterfactual Visual Alignment in MLLMs'
 date: '2026-06-17'
+accepted: true
 pub: ECCV
 pub_date: '2026'
 order: 9

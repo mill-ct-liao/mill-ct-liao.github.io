@@ -1,6 +1,7 @@
 ---
 title: What Drives the Prediction? How Neural Models Rely on Physical Information
 date: '2026-12-17'
+accepted: true
 pub: ICLR
 pub_date: '2027'
 order: 2

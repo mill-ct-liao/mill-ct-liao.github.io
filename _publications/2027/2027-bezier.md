@@ -1,6 +1,7 @@
 ---
 title: 'Beyond Endpoints: Bézier Paths for Visual Prompt Tuning'
 date: '2026-12-17'
+accepted: true
 pub: ICLR
 pub_date: '2027'
 order: 3
