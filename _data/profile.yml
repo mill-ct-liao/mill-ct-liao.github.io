@@ -4,7 +4,16 @@ secondary_name: Chih-Ting Liao
 role: PhD Student in Computer Science
 affiliation: UNSW Sydney
 bio: >-
-  I study how vision-language models represent space and time. Using mechanistic interpretability, I trace how visual memories shape their predictions and actions.
+  I study visual memory and spatial reasoning in vision-language and vision-language-action models.
+  When a robot returns to a room, how does it recognize what has changed and decide where to look next?
+research: >-
+  My collaborators and I built <a href="#spamem">SpaMEM</a> to test how well models track changes in a scene
+  and developed <a href="#star-vl">STaR-VL</a> to improve visual memory through reinforcement learning.
+  I also use mechanistic interpretability to study how <a href="#clip">fine-tuning</a> changes the way models make predictions.
+background: >-
+  I’ve worked as a visiting researcher with the NExT++ Latent Knowledge Group at the National University of Singapore
+  and as a research intern at Crest Robotics. Before my PhD, I earned a Master of Data Science with Distinction from the University of Sydney
+  and worked as a data scientist at Dashdot and icare NSW.
 opportunities:
   heading: Open to opportunities worldwide
   description: >-

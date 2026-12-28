@@ -4,16 +4,12 @@ title: Mill Liao (Chih-Ting Liao)
 ---
 {% assign profile = site.data.profile %}
 <section id="about">
-  <div>
+  <div class="intro">
     <h1>{{ profile.primary_name }} <em>{{ profile.secondary_name }}</em></h1>
     <p class="role">{{ profile.role }} <span>·</span> {{ profile.affiliation }}</p>
     <p class="bio">{{ profile.bio }}</p>
-    {% if profile.opportunities %}
-    <p class="opportunities">
-      <strong>{{ profile.opportunities.heading | escape }}</strong>
-      {{ profile.opportunities.description | escape }}
-    </p>
-    {% endif %}
+    <p class="bio">{{ profile.research }}</p>
+    <p class="bio">{{ profile.background | escape }}</p>
     <div class="contacts">
       <a href="mailto:{{ profile.email }}">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -32,7 +28,15 @@ title: Mill Liao (Chih-Ting Liao)
       </a>
     </div>
   </div>
-  <svg id="surface" viewBox="0 0 480 320" aria-hidden="true"></svg>
+  <div class="profile-side">
+    <svg id="surface" viewBox="0 0 480 320" aria-hidden="true"></svg>
+    {% if profile.opportunities %}
+    <p class="opportunities">
+      <strong>{{ profile.opportunities.heading | escape }}</strong>
+      {{ profile.opportunities.description | escape }}
+    </p>
+    {% endif %}
+  </div>
 </section>
 {% include papers.html %}
 <section id="background">
@@ -45,7 +49,8 @@ title: Mill Liao (Chih-Ting Liao)
       {% for entry in profile[group] %}
       <li class="entry">
         {% if entry.logo %}<img class="org-logo" src="{{ '/assets/images/badges/' | relative_url }}{{ entry.logo }}" alt="" loading="lazy">{% endif %}
-        <p><strong>{{ entry.name | escape }}</strong> {{ entry.position | escape }}</p>
+        <strong>{{ entry.name | escape }}</strong>
+        <p>{{ entry.position | escape }}</p>
         <span>{{ entry.date }}</span>
       </li>
       {% endfor %}
