@@ -10,20 +10,30 @@ gscholar: https://scholar.google.com/citations?user=L2foaOkAAAAJ&hl=en
 github: mill-ct-liao
 education:
 - name: UNSW Sydney
-  logo: unsw
+  logo: unsw.png
   position: PhD in Computer Science
   date: 2025 – present
 - name: University of Sydney
-  logo: usyd
+  logo: usyd.png
   position: Master of Data Science with Distinction
   date: 2020 – 2021
 experience:
 - name: Crest Robotics
+  logo: crest.webp
   position: Research Intern
   date: '2026'
 - name: National University of Singapore
+  logo: nus.webp
   position: Visiting Researcher, NExT++ Latent Knowledge Group
   date: '2026'
+- name: icare NSW
+  logo: icare.webp
+  position: Data Scientist
+  date: Oct 2022 – Oct 2025
+- name: Dashdot
+  logo: dashdot.webp
+  position: Data Scientist
+  date: Jan 2022 – Sep 2022
 awards:
 - name: University of Sydney
   position: Research Training Program (RTP) Stipend Scholarship (offered)

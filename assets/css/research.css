@@ -17,8 +17,8 @@ a:hover { color: var(--green); text-decoration: underline; text-underline-offset
 :focus-visible { outline: 2px solid #bd5725; outline-offset: 4px }
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .skip:focus { position: absolute; background: white; padding: 12px }
-header, nav, footer, .contacts, .contacts a, .heading, .filters, .metadata, .entry { display: flex; align-items: center }
-header, footer, .heading, .entry { justify-content: space-between }
+header, nav, footer, .contacts, .contacts a, .heading, .filters, .metadata { display: flex; align-items: center }
+header, footer, .heading { justify-content: space-between }
 header { min-height: 82px; border-bottom: 1px solid var(--rule) }
 .mark { display: flex; color: var(--green); width: 54px }
 .mark svg { width: 100% }
@@ -48,25 +48,36 @@ h2, .heading h1 { font: 400 40px/1.15 var(--serif); letter-spacing: -.035em }
 article { display: grid; grid-template-columns: 218px minmax(0, 1fr); align-items: center; gap: 28px; border-top: 1px solid var(--rule); padding-block: 26px; scroll-margin: 16px }
 .metadata { flex-wrap: wrap; gap: 6px 17px; color: var(--quiet); font-size: 13px }
 .venue { color: var(--green); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em }
-.metadata a:first-of-type { border-left: 1px solid #bdccc7; padding-left: 16px; line-height: 1.1 }
+.metadata a { line-height: 1.25 }
+.metadata a:first-of-type { border-left: 1px solid #bdccc7; padding-left: 16px }
 .arrow { width: .78em; height: .78em; stroke: currentColor; stroke-width: 1.5; fill: none }
 .citation h3 { margin: 6px 0; font-size: 20px; letter-spacing: -.022em; line-height: 1.35; text-wrap: pretty }
 .citation p { font-size: 15px; color: var(--quiet); line-height: 1.55 }
 strong { color: var(--ink); font-weight: 600 }
 .citation strong { white-space: nowrap }
 #background { margin-top: 30px }
-.group { display: grid; grid-template-columns: 24% auto; padding: 24px 0; border-top: 1px solid var(--rule) }
-#background h2 { margin-bottom: 24px }
-.group h3 { font: 400 24px/1.2 var(--serif); color: var(--green) }
-.entry { color: var(--quiet); align-items: baseline; gap: 12px; font-size: 15px }
-.entry + .entry { margin-top: 18px }
-.entry span { white-space: nowrap; font-size: 14px }
+#background h2 { margin-bottom: 22px }
+.group { display: grid; grid-template-columns: 218px 1fr; gap: 28px; padding: 27px 0; border-top: 1px solid var(--rule); --badge: 86px }
+.group h3 { font: 400 25px/1.2 var(--serif); letter-spacing: -.02em; color: var(--green) }
+.group ul { padding: 0; margin: 0; list-style: none }
+.entry { display: grid; grid-template-columns: var(--badge) minmax(0, 1fr) auto; align-items: center; column-gap: 26px; color: var(--quiet); font-size: 15px; line-height: 1.45 }
+.entry + .entry { border-top: 1px solid #e8ede9; padding-top: 17px; margin-top: 17px }
+.entry p { grid-column: 2; text-wrap: pretty }
+.entry strong { display: block; font-size: 17px; letter-spacing: -.015em; margin-bottom: 3px }
+.entry span { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap }
+.org-logo { grid-area: 1 / 1; justify-self: center; width: 100%; height: 56px; object-fit: contain; mix-blend-mode: multiply }
+.org-logo[src$="dashdot.webp"] { width: 52px; height: 52px; border-radius: 50% }
+.org-logo[src$="icare.webp"] { width: 84% }
+.awards .entry { grid-template-columns: var(--badge) minmax(0, 1fr) }
+.awards span { grid-area: 1 / 1; justify-self: center; font-size: 16px; color: var(--green) }
 footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule); margin-top: 25px; padding: 25px 0 38px }
 @media (max-width: 970px) {
   .shell { width: 90% }
   #about { grid-template-columns: 58% 42% }
   #about em { font-size: 21px }
   .role, .bio { font-size: 16px }
+  .group { grid-template-columns: 175px 1fr; gap: 22px; --badge: 72px }
+  .entry { column-gap: 16px }
   article { grid-template-columns: 175px minmax(0, 1fr); gap: 22px }
   .citation h3 { font-size: 18px }
 }
@@ -90,7 +101,9 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .filters button { padding: 9px 13px }
   .group { grid-template-columns: 1fr; gap: 18px }
   .entry { font-size: 14px }
+  .entry strong { font-size: 16px }
   .entry span { font-size: 13px }
+  .awards span { font-size: 15px }
 }
 @media (max-width: 570px) {
   nav { gap: 11px; font-size: 12px }
@@ -114,15 +127,12 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   article { break-inside: avoid }
 }
 
-.school { width: 58px; height: 58px; object-fit: contain; mix-blend-mode: multiply; align-self: center }
-.entry p { flex: 1 }
-.entry:has(.school) { gap: 22px }
 .venue { display: inline-flex; gap: 9px; align-items: center; font-size: 13px }
-.venue img { width: auto; height: 22px; mix-blend-mode: multiply }
-.venue .logo-eccv, .venue .logo-tmlr { height: 35px }
-.venue .logo-icml { height: 27px }
-.venue .logo-emnlp { height: 20px }
-.citation { grid-column: 2 }
+.venue img { width: auto; height: 29px; mix-blend-mode: multiply }
+.venue .logo-eccv, .venue .logo-tmlr { height: 45px }
+.venue .logo-icml { height: 35px }
+.venue .logo-emnlp { height: 26px }
+.citation { grid-column: 2; container-type: inline-size }
 .preview { display: grid; place-items: center; background: white; border: 1px solid var(--rule); padding: 8px; border-radius: 8px; cursor: zoom-in; height: 130px }
 .preview img { display: block; width: 100%; height: 112px; object-fit: contain }
 .preview:hover { border-color: var(--green) }
@@ -137,9 +147,24 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   article { display: flex; flex-direction: column; gap: 14px; align-items: stretch }
   .preview { order: 1; height: auto }
   .preview img { height: auto; max-height: 185px }
-  .school { width: 44px; height: 44px }
-  .entry:has(.school) { gap: 10px }
+  #background h2 { margin-bottom: 18px }
+  .group { padding: 22px 0; --badge: 66px }
+  .group h3 { font-size: 23px }
+  .entry { grid-template-columns: var(--badge) minmax(0, 1fr); column-gap: 15px; row-gap: 4px }
+  .org-logo { grid-row: 1 / 3; height: 50px }
+  .org-logo[src$="dashdot.webp"] { width: 46px; height: 46px }
+  .entry span { grid-column: 2; color: var(--green) }
+  .awards span { grid-column: 1; align-self: start; padding-top: 1px }
   .venue { gap: 7px; font-size: 12px }
   .metadata { gap: 9px }
   #figure-viewer { padding: 14px }
+}
+
+@container (max-width: 455px) {
+  .metadata:has(.logo-emnlp, a:nth-of-type(3)) .venue { width: 100% }
+  .metadata:has(.logo-emnlp, a:nth-of-type(3)) a:first-of-type { border: 0; padding: 0 }
+}
+@container (max-width: 345px) {
+  .metadata:has(a:nth-of-type(2)) .venue { width: 100% }
+  .metadata:has(a:nth-of-type(2)) a:first-of-type { border: 0; padding: 0 }
 }
