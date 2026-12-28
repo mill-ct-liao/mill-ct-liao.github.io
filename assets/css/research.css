@@ -47,6 +47,17 @@ nav a { padding-block: 10px; white-space: nowrap }
 .contacts { margin-top: 10px; gap: 25px; flex-wrap: wrap }
 .contacts a { color: var(--green); font-size: 15px; font-weight: 600; gap: 8px; padding: 5px 0 }
 .contacts svg { width: 19px; height: 19px }
+.cv-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 13px }
+.cv-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 14px; border: 1px solid #a5c1b9; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--green); background: #f2f7f4 }
+.cv-links a:hover, .cv-links a:focus-visible { text-decoration: none; background: var(--green); color: white; border-color: var(--green) }
+.cv-links svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+@media (max-width: 760px) {
+  .cv-links { gap: 8px; margin-top: 10px }
+  .cv-links a { min-height: 44px; padding-inline: 11px; font-size: 13px; gap: 6px }
+}
+@media (max-width: 355px) {
+  .cv-links a { font-size: 12px; padding-inline: 8px; gap: 4px }
+}
 #projects { margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--rule); scroll-margin-top: 12px }
 .resource h3 { font-size: 18px; line-height: 1.35; letter-spacing: -.015em }
 .resource h3 a { display: flex; width: fit-content; margin-bottom: 4px; gap: 9px; align-items: center }
