@@ -28,13 +28,13 @@ nav a { padding-block: 10px; white-space: nowrap }
 .quick-links a { display: inline-flex; align-items: center; gap: 5px }
 .quick-links .arrow { width: 12px; height: 12px }
 #about { display: grid; grid-template-columns: 57% 37%; gap: 6%; align-items: start; padding: 30px 0 24px; scroll-margin: 100px }
-#about h1 { font: 400 clamp(58px, 5.6vw, 76px)/1 var(--serif); letter-spacing: -.055em }
-#about em { font: italic 24px var(--serif); letter-spacing: -.015em; color: var(--quiet); margin-left: 9px; white-space: nowrap }
+#about h1 { font: 400 clamp(2.875rem, 4.5vw, 3.75rem)/1.04 var(--serif); letter-spacing: -.045em }
+#about em { font: italic 1.25rem var(--serif); letter-spacing: -.015em; color: var(--quiet); margin-left: 9px; white-space: nowrap }
 .lead { margin-top: 17px }
 .lead strong { font-weight: 500 }
-.bio { font-size: 17px; line-height: 1.56; color: var(--body); text-wrap: pretty }
+.bio { max-width: 36em; font-size: 1rem; line-height: 1.6; color: var(--body); text-wrap: pretty }
 .topic { margin-top: 22px }
-.topic h2 { font-size: 26px; letter-spacing: -.025em; margin-bottom: 5px }
+.topic h2 { font-size: 1.375rem; letter-spacing: -.02em; margin-bottom: 6px }
 .bio a { white-space: nowrap; color: var(--green); font-weight: 600; text-decoration: underline; text-decoration-color: #a1c5bc; text-underline-offset: 3px }
 .advisors { margin-top: 13px }
 .advisors summary { color: var(--green); cursor: pointer; font-size: 15px; font-weight: 600; padding-block: 8px; width: fit-content }
@@ -59,18 +59,18 @@ nav a { padding-block: 10px; white-space: nowrap }
   .cv-links a { font-size: 12px; padding-inline: 8px; gap: 4px }
 }
 #projects { margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--rule); scroll-margin-top: 12px }
-.resource h3 { font-size: 18px; line-height: 1.35; letter-spacing: -.015em }
+.resource h3 { font-size: 1.0625rem; line-height: 1.35; letter-spacing: -.015em }
 .resource h3 a { display: flex; width: fit-content; margin-bottom: 4px; gap: 9px; align-items: center }
 .resource .arrow { color: var(--green); width: 13px; height: 13px }
 .resource p { color: var(--body); font-size: 15px; line-height: 1.4; text-wrap: pretty }
-.resource + .resource { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 17px }
+.resource + .resource { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 13px }
 .sequence { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 9px auto 0; max-width: 380px; color: var(--quiet) }
 .sequence figure { margin: 0; text-align: center; font-size: 12px }
 .sequence img { display: block; width: 100%; height: auto; aspect-ratio: 2.15; object-fit: cover; object-position: top; margin-bottom: 3px }
 .passport { display: block; margin: 8px auto 0; max-width: 262px; text-align: center; color: var(--quiet); font-size: 12px }
 .passport img { display: block; width: 100%; aspect-ratio: 2.21; object-fit: cover; object-position: 50% 80%; margin-bottom: 4px; mix-blend-mode: multiply }
 #service { display: flex; align-items: center; gap: 42px; margin-top: 14px; padding: 25px 0 2px; border-top: 1px solid #aabeb8; scroll-margin-top: 10px }
-#service h2 { font-size: 29px; white-space: nowrap }
+#service h2 { font-size: 1.625rem; white-space: nowrap }
 .reviewing { display: flex; align-items: center; gap: 24px }
 .reviewing h3 { color: var(--green); font-size: 16px; font-weight: 600 }
 .reviewing ul { display: flex; align-items: center; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; gap: 8px 18px }
@@ -94,31 +94,31 @@ nav a { padding-block: 10px; white-space: nowrap }
 #about + #publications { padding-top: 20px }
 #publications:first-child { border-top: 0; padding-top: 52px }
 .heading { gap: 20px; padding-bottom: 15px }
-h2, .heading h1 { font: 400 40px/1.15 var(--serif); letter-spacing: -.035em }
+h2, .heading h1 { font: 400 2rem/1.18 var(--serif); letter-spacing: -.025em }
 .filters { gap: 6px }
 .filters button { appearance: none; cursor: pointer; background: transparent; font: 500 14px/1.3 'Helvetica Neue',Arial,sans-serif; color: var(--quiet); border: 0; border-radius: 22px; padding: 9px 15px }
 .filters button span { margin-left: 3px; font-size: 12px }
 .filters button:hover { background: #e7efeb }
 .filters button[aria-pressed=true] { color: white; background: var(--green) }
-article { display: grid; grid-template-columns: 218px minmax(0, 1fr); align-items: center; gap: 28px; border-top: 1px solid var(--rule); padding-block: 22px; scroll-margin: 16px }
+article { display: grid; grid-template-columns: 218px minmax(0, 1fr); align-items: center; gap: 28px; border-top: 1px solid var(--rule); padding-block: 19px; scroll-margin: 16px }
 .metadata { flex-wrap: wrap; gap: 6px 17px; color: var(--quiet); font-size: 13px }
 .venue { color: var(--green); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em }
 .metadata a { line-height: 1.25 }
 .metadata a:first-of-type { border-left: 1px solid #bdccc7; padding-left: 16px }
 .arrow { width: .78em; height: .78em; stroke: currentColor; stroke-width: 1.5; fill: none }
-.citation h3 { margin: 6px 0; font-size: 20px; letter-spacing: -.022em; line-height: 1.35; text-wrap: pretty }
+.citation h3 { margin: 6px 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.4; text-wrap: pretty }
 .citation p { font-size: 15px; color: var(--quiet); line-height: 1.55 }
 strong { color: var(--ink); font-weight: 600 }
 .citation strong { white-space: nowrap }
 #background { margin-top: 30px }
 #background h2 { margin-bottom: 22px }
-.group { display: grid; grid-template-columns: 218px 1fr; gap: 28px; padding: 27px 0; border-top: 1px solid var(--rule); --badge: 86px }
-.group h3 { font: 400 25px/1.2 var(--serif); letter-spacing: -.02em; color: var(--green) }
+.group { display: grid; grid-template-columns: 218px 1fr; gap: 28px; padding: 24px 0; border-top: 1px solid var(--rule); --badge: 86px }
+.group h3 { font: 400 1.375rem/1.2 var(--serif); letter-spacing: -.02em; color: var(--green) }
 .group ul { padding: 0; margin: 0; list-style: none }
 .entry { display: grid; grid-template-columns: var(--badge) minmax(0, 1fr) auto; align-items: center; column-gap: 26px; color: var(--quiet); font-size: 15px; line-height: 1.45 }
 .entry + .entry { border-top: 1px solid #e8ede9; padding-top: 17px; margin-top: 17px }
 .entry p { grid-area: 2 / 2; align-self: start; text-wrap: pretty }
-.entry strong { grid-area: 1 / 2; align-self: end; font-size: 17px; letter-spacing: -.015em; margin-bottom: 3px }
+.entry strong { grid-area: 1 / 2; align-self: end; font-size: 1rem; letter-spacing: -.01em; margin-bottom: 3px }
 .entry span { grid-area: 1 / 3 / 3; justify-self: end; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap }
 .org-logo { grid-area: 1 / 1 / 3; justify-self: center; width: 100%; height: 56px; object-fit: contain; mix-blend-mode: multiply }
 .org-logo[src$="dashdot.webp"] { width: 52px; height: 52px; border-radius: 50% }
@@ -136,19 +136,18 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
 @media (max-width: 970px) {
   .shell { width: 90% }
   #about { grid-template-columns: 57% 39% }
-  #about em { font-size: 21px }
-  .bio { font-size: 16px }
+  #about em { font-size: 1.125rem }
   .mark { width: 62px }
   nav { font-size: 13px; gap: 14px }
   .quick-links { gap: 14px }
-  #service h2 { font-size: 25px }
+  #service h2 { font-size: 1.5rem }
   .reviewing li, .reviewing span { font-size: 14px }
   #about { column-gap: 4% }
   .opportunities { padding-left: 12px; margin-top: 6px }
   .group { grid-template-columns: 175px 1fr; gap: 22px; --badge: 72px }
   .entry { column-gap: 16px }
   article { grid-template-columns: 175px minmax(0, 1fr); gap: 22px }
-  .citation h3 { font-size: 18px }
+  .citation h3 { font-size: 1.0625rem }
 }
 @media (max-width: 850px) {
   header { flex-wrap: wrap; padding-top: 9px; row-gap: 2px }
@@ -159,25 +158,24 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   #service h2 { margin-bottom: 12px }
 }
 @media (max-width: 760px) {
-  #about { grid-template-columns: 1fr; gap: 0; padding: 32px 0 26px }
+  #about { grid-template-columns: 1fr; gap: 0; padding: 24px 0 }
   .topic { margin-top: 18px }
-  .topic h2 { font-size: 22px }
+  .topic h2 { font-size: 1.25rem }
   .advisors summary { padding-block: 11px }
   .profile-side { margin-top: 3px }
-  #about h1 { font-size: clamp(46px,10vw,60px) }
-  #about em { font-size: 19px; margin-left: 4px }
-  .lead { margin-top: 16px }
-  .bio, .opportunities { max-width: none }
+  #about h1 { font-size: clamp(2.5rem, 9vw, 3rem) }
+  #about em { font-size: 1.0625rem; margin-left: 4px }
+  .lead { margin-top: 13px }
+  .opportunities { max-width: none }
   .contacts { margin-top: 9px; gap: 20px }
   .contacts a { font-size: 14px; gap: 6px }
   .contacts svg { width: 17px; height: 17px }
-  h2, .heading h1 { font-size: 34px }
+  h2, .heading h1 { font-size: 1.75rem }
   #publications, #background { padding-top: 25px }
-  .heading { flex-wrap: wrap; gap: 16px; padding-bottom: 16px }
-  .filters button { padding: 9px 13px }
+  .heading { flex-wrap: wrap; gap: 10px; padding-bottom: 13px }
+  .filters button { padding: 9px 10px }
   .group { grid-template-columns: 1fr; gap: 18px }
   .entry { font-size: 14px }
-  .entry strong { font-size: 16px }
   .entry span { font-size: 13px }
 }
 @media (max-width: 760px) {
@@ -196,14 +194,14 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .review-logo { margin-right: 2px; transform: scale(.87); transform-origin: left center }
   .review-logo:has(img[src$="/cvpr.svg"]) { height: 24px }
   .reviewing span { font-size: 13px }
-  article { display: block; padding: 21px 0 }
+  article { display: block; padding: 19px 0 }
+  .citation h3 { font-size: 1.03125rem }
   .citation p { font-size: 14px }
   .metadata { gap: 6px 12px }
   .metadata a:first-of-type { padding-left: 12px }
 }
 @media (max-width: 385px) {
   .contacts { gap: 13px }
-  #about em { display: block; margin: 7px 0 }
   nav { font-size: 11px }
   .quick-links a { gap: 3px }
   .reviewing ul { grid-template-columns: auto 1fr; gap: 8px 14px }
@@ -243,7 +241,7 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .preview img { height: auto; max-height: 185px }
   #background h2 { margin-bottom: 18px }
   .group { padding: 22px 0; --badge: 66px }
-  .group h3 { font-size: 23px }
+  .group h3 { font-size: 1.25rem }
   .entry { column-gap: 14px }
   .group:not(.awards) .entry { grid-template-columns: var(--badge) minmax(0, 1fr) }
   .group:not(.awards) .entry span { grid-area: 3 / 2; justify-self: start; margin-top: 4px }
