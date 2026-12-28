@@ -15,7 +15,7 @@
 # in the templates via {{ site.myvariable }}.
 baseurl: "" # the subpath of your site, e.g. /blog
 # Public web stream ID. Leave empty to omit the tag entirely.
-ga4_measurement_id: null
+ga4_measurement_id: "G-8BY88YBLBB"
 
 # Build settings
 markdown: kramdown
