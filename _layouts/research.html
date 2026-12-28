@@ -7,8 +7,8 @@
   <title>{{ page.title }} · {{ profile.affiliation }}</title>
   <meta name="description" content="{{ profile.primary_name }} ({{ profile.secondary_name }}) at {{ profile.affiliation }}. {{ profile.bio | escape }}">
   <link rel="icon" href="{{ '/assets/images/badges/unsw.png' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
-  <script defer src="{{ '/assets/js/research.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
