@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" role="img" aria-label="Mill Liao">
+  <style>
+    svg { color: #0b514a }
+    @media (prefers-color-scheme: dark) { svg { color: #a5e7d7 } }
+  </style>
+  <g fill="currentColor"><path transform="translate(.2 3) scale(.01173 .01613)" d="M16 3H317L493 363 673 3H1014V33Q906 35 906 123V509Q906 575 974 575H1086C1204 575 1252 501 1327 391L1266 617H603V587Q705 585 705 509V128L462 617H407L162 135V487Q162 582 285 587V617H2V587Q107 584 107 487V122Q107 39 16 34Z" stroke="currentColor" stroke-width="14" stroke-linejoin="round"/></g>
+</svg>
