@@ -5,19 +5,13 @@ role: PhD in Computer Science
 affiliation: University of New South Wales
 bio: >-
   I study how AI models remember what they see and use that information to make predictions.
-supervision:
-  - label: UNSW Supervisors
-    people:
-      - name: Xin Cao
-        url: https://www.unsw.edu.au/staff/xin-cao
-      - name: Lina Yao
-        url: https://www.unsw.edu.au/staff/lina-yao
-  - label: NUS Research Advisors
-    people:
-      - name: Fei Shen
-        url: https://muzishen.github.io/
-      - name: Tat-Seng Chua
-        url: https://www.comp.nus.edu.sg/cs/people/chuats/
+supervision: >-
+  My doctoral research at UNSW is supervised by
+  <a href="https://www.unsw.edu.au/staff/xin-cao">Xin Cao</a> and
+  <a href="https://www.unsw.edu.au/staff/lina-yao">Lina Yao</a>.
+  I am also a visiting researcher at the National University of Singapore, where I am advised by
+  <a href="https://muzishen.github.io/">Fei Shen</a> and
+  <a href="https://www.comp.nus.edu.sg/cs/people/chuats/">Tat-Seng Chua</a>.
 research:
   spatial: >-
     Can a model remember where an object was after it disappears?
@@ -27,9 +21,10 @@ research:
     and <a href="#physics" title="What Drives the Prediction? How Neural Models Rely on Physical Information" aria-label="Phi">Φ</a>,
     I change a model’s weights or activations to test which information drives its predictions.
 opportunities:
-  heading: Open to opportunities worldwide
+  heading: Open to full-time roles worldwide
   description: >-
-    I’m seeking research internships or full‑time roles as a Research Scientist, Research Engineer or Machine Learning Engineer.
+    I’m seeking a position as a Research Scientist, Research Engineer or Machine Learning Engineer.
+  secondary: I’d also consider research internships.
 email: mill.ct.liao@gmail.com
 gscholar: https://scholar.google.com/citations?user=L2foaOkAAAAJ&hl=en
 github: mill-ct-liao

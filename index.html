@@ -40,22 +40,14 @@ title: Mill Liao (Chih-Ting Liao)
       <h2>Mechanistic interpretability</h2>
       <p class="bio">{{ profile.research.interpretability }}</p>
     </div>
-    <dl class="advisors">
-      {% for team in profile.supervision %}
-      <dt>{{ team.label | escape }}</dt>
-      <dd>
-        {% for person in team.people %}
-        <a href="{{ person.url | escape }}">{{ person.name | escape }}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}
-        {% endfor %}
-      </dd>
-      {% endfor %}
-    </dl>
+    <p class="bio advisors">{{ profile.supervision }}</p>
   </div>
   <div class="profile-side">
     {% if profile.opportunities %}
     <p class="opportunities">
       <strong>{{ profile.opportunities.heading | escape }}</strong>
       {{ profile.opportunities.description | escape }}
+      {% if profile.opportunities.secondary %}<span>{{ profile.opportunities.secondary | escape }}</span>{% endif %}
     </p>
     {% endif %}
     <section id="projects" aria-labelledby="projects-title">
