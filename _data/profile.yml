@@ -1,15 +1,15 @@
 primary_name: Mill Liao
 navbar_name: Mill Liao
 secondary_name: Chih-Ting Liao
-role: PhD Student in Computer Science
-affiliation: UNSW Sydney
+role: PhD in Computer Science
+affiliation: University of New South Wales
 bio: >-
-  I study spatial reasoning, post-training for vision-language models, and mechanistic interpretability.
+  I study how AI models remember what they see, reason about space and use that information to make predictions.
 supervision: >-
-  My PhD supervisors at UNSW Sydney are Dr&nbsp;<a href="https://www.unsw.edu.au/staff/xin-cao">Xin Cao</a>
+  At UNSW, I’m supervised by Dr&nbsp;<a href="https://www.unsw.edu.au/staff/xin-cao">Xin Cao</a>
   and Prof.&nbsp;<a href="https://www.unsw.edu.au/staff/lina-yao">Lina Yao</a>.
-  As a visiting researcher in the NExT++ Latent Knowledge Group at the National University of Singapore,
-  I’m advised by Dr&nbsp;<a href="https://muzishen.github.io/">Fei Shen</a>
+  I’m also a visiting researcher in the NExT++ Latent Knowledge Group at the National University of Singapore,
+  advised by Dr&nbsp;<a href="https://muzishen.github.io/">Fei Shen</a>
   and Prof.&nbsp;<a href="https://www.comp.nus.edu.sg/cs/people/chuats/">Tat-Seng Chua</a>.
 research:
   spatial: >-
@@ -20,8 +20,7 @@ research:
     <a href="#clip" title="Reversion, Retention, and Semantic Intervention: Measuring Functional Content in CLIP Fine-Tuning Deltas">Omega</a> traces CLIP’s gains from fine-tuning by selectively reversing or retaining weight updates.
     <a href="#physics" title="What Drives the Prediction? How Neural Models Rely on Physical Information">Phi</a> uses activation swaps to identify which parts of a model determine the kinetic energy of a predicted flow.
 background: >-
-  Before my PhD, I earned a Master of Data Science with Distinction from the University of Sydney
-  and worked as a data scientist at Dashdot and icare NSW.
+  Before my PhD, I worked as a data scientist at Dashdot and icare NSW. I hold a Master of Data Science with Distinction from the University of Sydney.
 opportunities:
   heading: Open to opportunities worldwide
   description: >-
@@ -31,7 +30,7 @@ email: mill.ct.liao@gmail.com
 gscholar: https://scholar.google.com/citations?user=L2foaOkAAAAJ&hl=en
 github: mill-ct-liao
 education:
-- name: UNSW Sydney
+- name: University of New South Wales
   logo: unsw.png
   position: PhD in Computer Science
   date: 2025 – present
@@ -61,7 +60,7 @@ awards:
   logo: usyd.png
   position: Research Training Program (RTP) Stipend Scholarship (offered)
   date: '2026'
-- name: UNSW Sydney
+- name: University of New South Wales
   logo: unsw.png
   position: Engineering Domestic Research Excellence Scholarship
   date: '2025'
@@ -69,3 +68,12 @@ awards:
   logo: uts.webp
   position: Research Training Program Stipend and Faculty of Engineering and IT Top-Up
   date: '2025'
+reviewing:
+- venue: ICLR
+  date: '2027'
+- venue: The Web Conference (WWW)
+  date: '2027'
+- venue: CVPR
+  date: '2027'
+- venue: ACL Rolling Review (ARR)
+  date: October 2026

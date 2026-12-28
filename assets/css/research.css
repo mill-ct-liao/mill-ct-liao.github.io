@@ -20,28 +20,39 @@ a:hover { color: var(--green); text-decoration: underline; text-underline-offset
 header, nav, footer, .contacts, .contacts a, .heading, .filters, .metadata { display: flex; align-items: center }
 header, footer, .heading { justify-content: space-between }
 header { min-height: 82px; border-bottom: 1px solid var(--rule) }
-.mark { display: flex; color: var(--green); width: 54px }
-.mark svg { width: 100% }
+.mark { font: italic 34px/1 var(--serif); letter-spacing: -.09em; color: var(--green); padding-right: 5px }
 nav { gap: 34px; font-size: 14px; font-weight: 500 }
 nav a { padding-block: 10px }
-.project { color: var(--green); font-weight: 600 }
-.project::before { content: ''; border-left: 1px solid #c6d3ce; padding-left: 30px }
-#about { display: grid; grid-template-columns: 56% 40%; gap: 4%; align-items: center; padding: 32px 0 42px; scroll-margin: 100px }
+#about { display: grid; grid-template-columns: 57% 37%; gap: 6%; align-items: start; padding: 40px 0 42px; scroll-margin: 100px }
 #about h1 { font: 400 clamp(58px, 6vw, 84px)/1 var(--serif); letter-spacing: -.055em }
 #about em { font: italic 24px var(--serif); letter-spacing: -.015em; color: var(--quiet); margin-left: 9px; white-space: nowrap }
-.role { font-size: 18px; color: var(--green); font-weight: 500; margin: 14px 0 18px }
-.role span { margin: 0 4px }
+.lead { margin-top: 21px }
+.lead strong { color: var(--green) }
 .bio { font-size: 17px; line-height: 1.56; color: var(--body); text-wrap: pretty }
 .bio + .bio { margin-top: 13px }
 .bio a { white-space: nowrap; color: var(--green); font-weight: 600; text-decoration: underline; text-decoration-color: #a1c5bc; text-underline-offset: 3px }
+.bio.advisors { font-size: 15px; color: var(--quiet) }
 .advisors a { font-weight: 500 }
 .bio a:hover { text-decoration-color: currentColor }
-.opportunities { margin-top: 20px; max-width: 525px; border-left: 2px solid #64a396; padding-left: 15px; color: var(--body); text-wrap: pretty }
+.opportunities { margin-top: 6px; max-width: 525px; border-left: 2px solid #64a396; padding-left: 15px; color: var(--body); text-wrap: pretty }
 .opportunities strong { display: block; color: var(--green); margin-bottom: 3px }
 .contacts { margin-top: 18px; gap: 25px; flex-wrap: wrap }
 .contacts a { color: var(--green); font-size: 15px; font-weight: 600; gap: 8px; padding: 5px 0 }
 .contacts svg { width: 19px; height: 19px }
-#surface { display: block; width: 100%; overflow: visible }
+#projects { margin-top: 26px; padding-top: 21px; border-top: 1px solid var(--rule); scroll-margin-top: 12px }
+#projects h2 { font-size: 29px; margin-bottom: 17px }
+.resource h3 { font-size: 18px; line-height: 1.35; letter-spacing: -.015em }
+.resource h3 a { display: inline-flex; gap: 9px; align-items: center }
+.resource .arrow { color: var(--green); width: 13px; height: 13px }
+.resource p { color: var(--body); font-size: 15px; line-height: 1.5; text-wrap: pretty }
+.resource + .resource { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 17px }
+.passport { display: block; margin-top: 10px; text-align: center; color: var(--quiet); font-size: 12px }
+.passport img { display: block; width: 100%; aspect-ratio: 2.21; object-fit: cover; object-position: 50% 80%; margin-bottom: 4px; mix-blend-mode: multiply }
+#service { margin-top: 14px; padding-top: 29px; border-top: 1px solid #aabeb8; scroll-margin-top: 10px }
+#service h2 { margin-bottom: 22px }
+#service ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 42px; row-gap: 15px }
+#service li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
+#service li span { color: var(--quiet); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums }
 #publications, #background { border-top: 1px solid #aabeb8; padding-top: 32px; scroll-margin: 10px }
 #publications:first-child { border-top: 0; padding-top: 52px }
 .heading { gap: 20px; padding-bottom: 21px }
@@ -79,7 +90,8 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .shell { width: 90% }
   #about { grid-template-columns: 57% 39% }
   #about em { font-size: 21px }
-  .role, .bio { font-size: 16px }
+  .bio { font-size: 16px }
+  #service ul { grid-template-columns: 1fr }
   .opportunities { font-size: 15px; padding-left: 12px; margin-top: 16px }
   .group { grid-template-columns: 175px 1fr; gap: 22px; --badge: 72px }
   .entry { column-gap: 16px }
@@ -89,14 +101,12 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
 @media (max-width: 760px) {
   header { min-height: 66px }
   nav { gap: 18px; font-size: 13px }
-  .project::before { display: none }
-  .mark { width: 42px }
+  .mark { font-size: 29px }
   #about { grid-template-columns: 1fr; gap: 0; padding: 32px 0 26px }
-  .profile-side { display: contents }
-  #surface { order: 1; justify-self: center; width: min(330px, 90%); margin-top: 18px }
+  .passport { max-width: 390px; margin-inline: auto }
   #about h1 { font-size: clamp(46px,10vw,60px) }
   #about em { font-size: 19px; margin-left: 4px }
-  .role { margin: 12px 0 }
+  .lead { margin-top: 16px }
   .bio, .opportunities { max-width: none }
   .contacts { margin-top: 16px; gap: 20px }
   .contacts a { font-size: 14px; gap: 6px }
@@ -111,10 +121,10 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .entry span { font-size: 13px }
 }
 @media (max-width: 570px) {
-  nav { gap: 11px; font-size: 12px }
-  .mark { width: 34px }
-  .role { font-size: clamp(14px, 3.68vw, 15px) }
-  #surface { width: 72% }
+  .mark { display: none }
+  nav { width: 100%; justify-content: space-between; gap: 3px; font-size: 12px }
+  #service li { font-size: 14px }
+  #service li span { font-size: 13px }
   article { display: block; padding: 21px 0 }
   .citation p { font-size: 14px }
   .metadata { gap: 6px 12px }
@@ -123,11 +133,10 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
 @media (max-width: 385px) {
   .contacts { gap: 13px }
   #about em { display: block; margin: 7px 0 }
-  nav a:nth-child(3) { display: none }
-  .role span { display: block; height: 0; overflow: hidden }
+  nav { font-size: 11px }
 }
 @media print {
-  nav, .filters, footer, #surface { display: none }
+  nav, .filters, footer, .passport { display: none }
   #about, article { display: block; padding-block: 10px }
   article { break-inside: avoid }
 }
