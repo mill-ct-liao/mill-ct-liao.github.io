@@ -62,5 +62,38 @@
     <span>© {{ site.time | date: '%Y' }} {{ profile.primary_name }}</span>
     <a href="#top">Back to top <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M6 11V1M1 6L6 1L11 6"/></svg></a>
   </footer>
+  <!-- Dark-mode wordmarks. The original assets are used unmodified in light mode. -->
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+    <defs color-interpolation-filters="sRGB">
+      <!-- Keep the saturated portions of the venue marks and lift the dark lettering. -->
+      <filter id="venue-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0" result="gray"/>
+        <feBlend in="SourceGraphic" in2="gray" mode="difference"/>
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 4 4 0 -0.52" result="colour"/>
+        <feComposite in="SourceGraphic" in2="colour" operator="in" result="symbol"/>
+        <feColorMatrix in="gray" values="0 0 0 0 .89  0 0 0 0 .93  0 0 0 0 .99  -1.29 0 0 0 1.26"/>
+        <feComposite in="symbol" operator="over"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <!-- The ECCV skyline has two blue tones, on white. -->
+      <filter id="skyline-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 0 .57  0 0 0 0 .78  0 0 0 0 1  -1.36 0 0 0 1.33"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <!-- Only the text below each shield changes colour. -->
+      <filter id="crest-ink" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feFlood x="0" y=".595" width="1" height=".405" flood-color="#e4efff"/>
+        <feComposite in2="SourceGraphic" operator="atop"/>
+      </filter>
+      <!-- Leave the original shield alone and remap only the navy wordmark. -->
+      <filter id="nus-ink" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feColorMatrix x=".37" y="0" width=".63" height="1" in="SourceGraphic"
+          values="0 0 0 0 .89  0 0 0 0 .93  0 0 0 0 .99  -.9 -.2 0 0 1.08" result="type"/>
+        <feFlood x="0" y="0" width=".343" height="1" result="left"/>
+        <feComposite in="SourceGraphic" in2="left" operator="in"/>
+        <feComposite in2="type" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
 </body>
 </html>

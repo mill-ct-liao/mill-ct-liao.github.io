@@ -288,11 +288,44 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .metadata:has(a:nth-of-type(2)) a:first-of-type { border: 0; padding: 0 }
 }
 
-/* Keep the original artwork readable on both surfaces. */
-.venue img, .org-logo, .review-logo, .passport img {
+/* Preserve the colour of the conference passport on a dark page. */
+.passport img {
   background-color: light-dark(transparent, #f8fafe);
   box-shadow: 0 0 0 3px light-dark(transparent, #f8fafe);
   border-radius: 3px;
+}
+.venue img, .org-logo, .review-logo { border-radius: 3px }
+/* The manual override and the system setting use the same artwork.
+   The default declarations also cover print and preserve existing light logos. */
+.venue :is(.logo-iclr, .logo-icml, .logo-emnlp),
+.review-logo img[src$="/iclr.webp"] { --night-ink: url(#venue-ink) }
+.venue .logo-eccv { --night-ink: url(#skyline-ink) }
+.org-logo:is([src$="/unsw.png"], [src$="/usyd.png"]) { --night-ink: url(#crest-ink) }
+.org-logo[src$="/nus.webp"] {
+  --night-ink: url(#nus-ink);
+  --night-height: auto;
+  /* Keep the white inside the NUS shield, up to its curved lower edge. */
+  --night-shape: polygon(0 1.9%,36.8% 1.9%,36.8% 0,100% 0,100% 94%,36.8% 94%,36.8% 46%,35% 46%,34% 60%,32% 72%,28% 84%,23% 93%,17.5% 97%,12% 93%,7% 84%,3% 71%,1% 59%,0 47%);
+}
+.org-logo[src$="/icare.webp"] { --night-ink: invert(1) hue-rotate(180deg) saturate(.76); --night-blend: screen }
+.org-logo:is([src$="/crest.webp"], [src$="/uts.webp"]) { --night-ink: invert(1) brightness(.94); --night-blend: screen }
+.review-logo img[src$="/www.webp"] { --night-ink: brightness(1.3) }
+.review-logo img[src$="/arr.webp"] { --night-ink: invert(1); --night-blend: screen }
+@media screen {
+  :root[data-theme="dark"] :is(.venue img, .org-logo, .review-logo img) {
+    filter: var(--night-ink, none);
+    mix-blend-mode: var(--night-blend, normal);
+  }
+  :root[data-theme="dark"] :is(.venue img:not(.logo-tmlr), .org-logo[src$="/nus.webp"]) { border-radius: 0 }
+  :root[data-theme="dark"] .org-logo[src$="/nus.webp"] { height: var(--night-height); clip-path: var(--night-shape) }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) :is(.venue img, .org-logo, .review-logo img) {
+    filter: var(--night-ink, none);
+    mix-blend-mode: var(--night-blend, normal);
+  }
+  :root:not([data-theme]) :is(.venue img:not(.logo-tmlr), .org-logo[src$="/nus.webp"]) { border-radius: 0 }
+  :root:not([data-theme]) .org-logo[src$="/nus.webp"] { height: var(--night-height); clip-path: var(--night-shape) }
 }
 @media (forced-colors: active) {
   .theme svg { display: none }
