@@ -6,11 +6,7 @@ title: Mill Liao (Chih-Ting Liao)
 <section id="about">
   <div class="intro">
     <h1>{{ profile.primary_name }} <em>{{ profile.secondary_name }}</em></h1>
-    <p class="bio lead">I’m an AI researcher pursuing a <strong>{{ profile.role }}</strong> at the <strong>{{ profile.affiliation }}</strong> (UNSW) in Sydney, Australia. {{ profile.bio | escape }}</p>
-    <p class="bio"><strong>Spatial reasoning and post-training.</strong> {{ profile.research.spatial }}</p>
-    <p class="bio"><strong>Mechanistic interpretability.</strong> {{ profile.research.interpretability }}</p>
-    <p class="bio">{{ profile.background | escape }}</p>
-    <p class="bio advisors">{{ profile.supervision }}</p>
+    <p class="bio lead">I’m pursuing a <strong>{{ profile.role }}</strong> at the <strong>{{ profile.affiliation }}</strong> (UNSW) in Sydney, Australia. {{ profile.bio | escape }}</p>
     <div class="contacts">
       <a href="mailto:{{ profile.email }}">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -28,6 +24,18 @@ title: Mill Liao (Chih-Ting Liao)
         </svg>GitHub
       </a>
     </div>
+    <div class="topic">
+      <h2>Spatial reasoning &amp; post-training</h2>
+      <p class="bio">{{ profile.research.spatial }}</p>
+    </div>
+    <div class="topic">
+      <h2>Mechanistic interpretability</h2>
+      <p class="bio">{{ profile.research.interpretability }}</p>
+    </div>
+    <details class="advisors">
+      <summary>Advisors &amp; collaborations</summary>
+      <p class="bio">{{ profile.supervision }}</p>
+    </details>
   </div>
   <div class="profile-side">
     {% if profile.opportunities %}
@@ -37,10 +45,10 @@ title: Mill Liao (Chih-Ting Liao)
     </p>
     {% endif %}
     <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Academic Projects</h2>
+      <h2 id="projects-title" class="sr">Academic Projects</h2>
       <div class="resource">
         <h3><a href="{{ '/scholarlens/' | relative_url }}"><img src="{{ '/scholarlens/mark.svg' | relative_url }}" width="26" height="26" alt="">ScholarLens <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a></h3>
-        <p>A Chrome extension that shows research areas, publication venues and authorship trends directly on Google Scholar profiles.</p>
+        <p>A Chrome extension that highlights research areas, venues and authorship trends on Google Scholar.</p>
         <a class="passport" href="{{ '/scholarlens/' | relative_url }}#preview" aria-label="Explore the ScholarLens preview">
           <img src="{{ '/scholarlens/passport.webp' | relative_url }}" alt="Example conference stamps from ScholarLens">
           <span>Conference Passport · Sample profile</span>
@@ -48,7 +56,18 @@ title: Mill Liao (Chih-Ting Liao)
       </div>
       <div class="resource">
         <h3><a href="{{ profile.spamem_url | escape }}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3.2"/><path d="M4 5v14a8 3.2 0 0 0 16 0V5M4 12a8 3.2 0 0 0 16 0"/></svg>SpaMEM Dataset <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a></h3>
-        <p>Explore image sequences from simulated homes and test how well models track objects as the scene changes.</p>
+        <p>Which object disappeared from the counter?</p>
+        <!-- Same scene, pre- and post-removal. SpaMEM, Fig. 1, Remove, View 1. -->
+        <a class="sequence" href="{{ profile.spamem_url | escape }}" aria-label="Explore the SpaMEM dataset on Hugging Face">
+          <figure>
+            <img src="{{ '/assets/images/spamem-before.jpg' | relative_url }}" width="186" height="110" alt="Simulated counter with a small yellow object beside the utensils">
+            <figcaption>Before</figcaption>
+          </figure>
+          <figure>
+            <img src="{{ '/assets/images/spamem-after.jpg' | relative_url }}" width="186" height="111" alt="The same counter after the yellow object is removed">
+            <figcaption>After</figcaption>
+          </figure>
+        </a>
       </div>
     </section>
   </div>

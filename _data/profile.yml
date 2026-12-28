@@ -4,7 +4,7 @@ secondary_name: Chih-Ting Liao
 role: PhD in Computer Science
 affiliation: University of New South Wales
 bio: >-
-  I study how AI models remember what they see, reason about space and use that information to make predictions.
+  I study how AI models remember what they see and use that information to make predictions.
 supervision: >-
   At UNSW, I’m supervised by Dr&nbsp;<a href="https://www.unsw.edu.au/staff/xin-cao">Xin Cao</a>
   and Prof.&nbsp;<a href="https://www.unsw.edu.au/staff/lina-yao">Lina Yao</a>.
@@ -13,19 +13,16 @@ supervision: >-
   and Prof.&nbsp;<a href="https://www.comp.nus.edu.sg/cs/people/chuats/">Tat-Seng Chua</a>.
 research:
   spatial: >-
-    We built <a href="#spamem">SpaMEM</a> to test how well vision-language models track objects as they appear and disappear across a sequence of images.
-    In <a href="#star-vl">STaR-VL</a>, we combine supervised fine-tuning with reinforcement learning to improve visual memory.
+    Can a model remember where an object was after it disappears?
+    I test this with <a href="#spamem">SpaMEM</a> and use reinforcement learning to improve visual memory in <a href="#star-vl">STaR-VL</a>.
   interpretability: >-
-    When does information encoded in a model influence its predictions?
-    <a href="#clip" title="Reversion, Retention, and Semantic Intervention: Measuring Functional Content in CLIP Fine-Tuning Deltas">Omega</a> traces CLIP’s gains from fine-tuning by selectively reversing or retaining weight updates.
-    <a href="#physics" title="What Drives the Prediction? How Neural Models Rely on Physical Information">Phi</a> uses activation swaps to identify which parts of a model determine the kinetic energy of a predicted flow.
-background: >-
-  Before my PhD, I worked as a data scientist at Dashdot and icare NSW. I hold a Master of Data Science with Distinction from the University of Sydney.
+    In <a href="#clip" title="Reversion, Retention, and Semantic Intervention: Measuring Functional Content in CLIP Fine-Tuning Deltas">Omega</a>
+    and <a href="#physics" title="What Drives the Prediction? How Neural Models Rely on Physical Information">Phi</a>,
+    I change a model’s weights or activations to test which information drives its predictions.
 opportunities:
   heading: Open to opportunities worldwide
   description: >-
-    I’m actively seeking research internships or full‑time roles as a Research Scientist,
-    Research Engineer, or Machine Learning Engineer at startups and major tech companies.
+    I’m seeking research internships or full‑time roles as a Research Scientist, Research Engineer or Machine Learning Engineer.
 email: mill.ct.liao@gmail.com
 gscholar: https://scholar.google.com/citations?user=L2foaOkAAAAJ&hl=en
 github: mill-ct-liao
