@@ -1,0 +1,121 @@
+:root {
+  --ink: #172e2c;
+  --green: #126458;
+  --body: #394d4b;
+  --quiet: #586b68;
+  --rule: #dce4df;
+  --paper: #fcfcf9;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.55 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased }
+.shell { width: min(1080px, 87%); margin-inline: auto }
+[hidden] { display: none !important }
+h1, h2, h3, p { margin: 0 }
+a { color: inherit; text-decoration: none }
+a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px }
+:focus-visible { outline: 2px solid #bd5725; outline-offset: 4px }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip:focus { position: absolute; background: white; padding: 12px }
+header, nav, footer, .contacts, .contacts a, .heading, .filters, .metadata, .entry { display: flex; align-items: center }
+header, footer, .heading, .entry { justify-content: space-between }
+header { min-height: 82px; border-bottom: 1px solid var(--rule) }
+.mark { display: flex; color: var(--green); width: 54px }
+.mark svg { width: 100% }
+nav { gap: 34px; font-size: 14px; font-weight: 500 }
+nav a { padding-block: 10px }
+.project { color: var(--green); font-weight: 600 }
+.project::before { content: ''; border-left: 1px solid #c6d3ce; padding-left: 30px }
+#about { display: grid; grid-template-columns: 54% 46%; align-items: center; padding: 32px 0 42px; scroll-margin: 100px }
+#about h1 { font: 400 clamp(58px, 6vw, 84px)/1 var(--serif); letter-spacing: -.055em }
+#about em { font: italic 24px var(--serif); letter-spacing: -.015em; color: var(--quiet); margin-left: 9px; white-space: nowrap }
+.role { font-size: 18px; color: var(--green); font-weight: 500; margin: 14px 0 18px }
+.role span { margin: 0 4px }
+.bio { max-width: 525px; font-size: 18px; line-height: 1.65; color: var(--body); text-wrap: pretty }
+.contacts { margin-top: 23px; gap: 25px; flex-wrap: wrap }
+.contacts a { color: var(--green); font-size: 15px; font-weight: 600; gap: 8px; padding: 5px 0 }
+.contacts svg { width: 19px; height: 19px }
+#surface { display: block; width: 100%; overflow: visible }
+#publications, #background { border-top: 1px solid #aabeb8; padding-top: 32px; scroll-margin: 10px }
+#publications:first-child { border-top: 0; padding-top: 52px }
+.heading { gap: 20px; padding-bottom: 21px }
+h2, .heading h1 { font: 400 40px/1.15 var(--serif); letter-spacing: -.035em }
+.filters { gap: 6px }
+.filters button { appearance: none; cursor: pointer; background: transparent; font: 500 14px/1.3 'Helvetica Neue',Arial,sans-serif; color: var(--quiet); border: 0; border-radius: 22px; padding: 9px 15px }
+.filters button span { margin-left: 3px; font-size: 12px }
+.filters button:hover { background: #e7efeb }
+.filters button[aria-pressed=true] { color: white; background: var(--green) }
+article { display: grid; grid-template-columns: 156px auto; align-items: center; gap: 28px; border-top: 1px solid var(--rule); padding-block: 26px; scroll-margin: 16px }
+.art { width: 100%; border-radius: 7px; background: #e6f1eb; color: #147366; stroke: currentColor; stroke-width: 1.25; fill: none; stroke-linejoin: round; stroke-linecap: round }
+#physics .art, #psws .art, #vigilant .art, #adv-robustness .art { color: #3e6395; background: #e9eef6 }
+#bezier .art, #clip .art, #reasoning-vla .art { color: #a95731; background: #f7ede2 }
+#inherit .art, #ahra .art { color: #7164a3; background: #eeecf7 }
+.metadata { flex-wrap: wrap; gap: 6px 17px; color: var(--quiet); font-size: 13px }
+.venue { color: var(--green); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em }
+.metadata a:first-of-type { border-left: 1px solid #bdccc7; padding-left: 16px; line-height: 1.1 }
+.arrow { width: .78em; height: .78em; stroke: currentColor; stroke-width: 1.5; fill: none }
+.citation h3 { margin: 6px 0; font-size: 20px; letter-spacing: -.022em; line-height: 1.35; text-wrap: pretty }
+.citation p { font-size: 15px; color: var(--quiet); line-height: 1.55 }
+strong { color: var(--ink); font-weight: 600 }
+.citation strong { white-space: nowrap }
+#background { margin-top: 30px }
+.group { display: grid; grid-template-columns: 24% auto; padding: 24px 0; border-top: 1px solid var(--rule) }
+#background h2 { margin-bottom: 24px }
+.group h3 { font: 400 24px/1.2 var(--serif); color: var(--green) }
+.entry { color: var(--quiet); align-items: baseline; gap: 12px; font-size: 15px }
+.entry + .entry { margin-top: 18px }
+.entry span { white-space: nowrap; font-size: 14px }
+footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule); margin-top: 25px; padding: 25px 0 38px }
+@media (max-width: 970px) {
+  .shell { width: 90% }
+  #about { grid-template-columns: 58% 42% }
+  #about em { font-size: 21px }
+  .role, .bio { font-size: 16px }
+  article { grid-template-columns: 130px auto; gap: 22px }
+  .citation h3 { font-size: 18px }
+}
+@media (max-width: 760px) {
+  header { min-height: 66px }
+  nav { gap: 18px; font-size: 13px }
+  .project::before { display: none }
+  .mark { width: 42px }
+  #about { grid-template-columns: 1fr; padding: 36px 0 30px }
+  #surface { grid-row: 2; justify-self: center; width: min(330px, 90%); margin-top: 18px }
+  #about h1 { font-size: clamp(46px,10vw,60px) }
+  #about em { font-size: 19px; margin-left: 4px }
+  .role { margin: 12px 0 }
+  .bio { max-width: none }
+  .contacts { margin-top: 16px; gap: 20px }
+  .contacts a { font-size: 14px; gap: 6px }
+  .contacts svg { width: 17px; height: 17px }
+  h2, .heading h1 { font-size: 34px }
+  #publications, #background { padding-top: 25px }
+  .heading { flex-wrap: wrap; gap: 16px; padding-bottom: 16px }
+  .filters button { padding: 9px 13px }
+  .group { grid-template-columns: 1fr; gap: 18px }
+  .entry { font-size: 14px }
+  .entry span { font-size: 13px }
+}
+@media (max-width: 570px) {
+  nav { gap: 11px; font-size: 12px }
+  .mark { width: 34px }
+  .role { font-size: clamp(14px, 3.68vw, 15px) }
+  #surface { width: 72% }
+  article { display: block; padding: 21px 0 }
+  .art { display: none }
+  .citation p { font-size: 14px }
+  .metadata { gap: 6px 12px }
+  .metadata a:first-of-type { padding-left: 12px }
+}
+@media (max-width: 385px) {
+  .contacts { gap: 13px }
+  #about em { display: block; margin: 7px 0 }
+  nav a:nth-child(3) { display: none }
+  .role span { display: block; height: 0; overflow: hidden }
+}
+@media print {
+  nav, .filters, footer, #surface { display: none }
+  #about, article { display: block; padding-block: 10px }
+  article { break-inside: avoid }
+  .art { display: none }
+}

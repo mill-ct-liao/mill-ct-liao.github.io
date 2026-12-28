@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% assign profile = site.data.profile %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · {{ profile.affiliation }}</title>
+  <meta name="description" content="{{ profile.primary_name }} ({{ profile.secondary_name }}) at {{ profile.affiliation }}. {{ profile.bio | escape }}">
+  <link rel="icon" href="{{ '/assets/images/badges/unsw.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/research.js' | relative_url }}"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell">
+    <a class="mark" href="{{ '/' | relative_url }}" aria-label="Mill Liao home">
+      <svg viewBox="0 0 60 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
+        <ellipse cx="21" cy="22" rx="11" ry="21" transform="rotate(39 21 22)"/>
+        <ellipse cx="30" cy="22" rx="11" ry="21" transform="rotate(39 30 22)"/>
+        <ellipse cx="39" cy="22" rx="11" ry="21" transform="rotate(39 39 22)"/>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="{{ '/' | relative_url }}#background">Background</a>
+      <a class="project" href="{{ '/scholarlens/' | relative_url }}">ScholarLens <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a>
+    </nav>
+  </header>
+  <main id="main" class="shell">{{ content }}</main>
+  <footer class="shell">
+    <span>© {{ site.time | date: '%Y' }} {{ profile.primary_name }}</span>
+    <a href="#top">Back to top <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M6 11V1M1 6L6 1L11 6"/></svg></a>
+  </footer>
+</body>
+</html>

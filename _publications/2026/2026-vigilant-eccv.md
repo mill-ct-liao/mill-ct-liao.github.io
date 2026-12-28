@@ -1,23 +1,24 @@
 ---
-title:          "Staying VIGILant: Mitigating Visual Laziness via Counterfactual Visual Alignment in MLLMs"
-date:           2026-06-17 00:01:00 +0800
-selected:       true
-pub:            "European Conference on Computer Vision (ECCV)"
-pub_date:       "2026"
-abstract: >-
-  TODO: add a 1~2 sentence TLDR of VIGILant here.
-# cover:          /assets/images/covers/cover2.jpg
+title: 'Staying VIGILant: Mitigating Visual Laziness via Counterfactual Visual Alignment in MLLMs'
+date: '2026-06-17'
+pub: ECCV
+pub_date: '2026'
+order: 9
+art: vigilant
 authors:
-  # NOTE: the Scholar author list is truncated ("..."); add any remaining co-authors.
-  - X. Xiao
-  - C. Liu
-  - Chih-Ting Liao
-  - Y. Zhang
-  - Q. Lan
-  - Y. Wei
-  - L. Zhao
-  - J. Wang
-  - J. Gu
+- Xi Xiao
+- Chen Liu
+- Chih-Ting Liao
+- Yunbei Zhang
+- Qizhen Lan
+- Yuxiang Wei
+- Lin Zhao
+- Janet Wang
+- Jianyang Gu
+- Muchao Ye
+- Tianyang Wang
+- Hao Xu
 links:
-  # TODO: add Paper / Code links when available.
+  arXiv: https://arxiv.org/abs/2606.26387
+  Project: https://xixiaouab.github.io/VIGIL/
 ---

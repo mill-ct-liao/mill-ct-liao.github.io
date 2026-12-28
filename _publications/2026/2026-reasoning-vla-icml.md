@@ -1,21 +1,20 @@
 ---
-title:          "Reasoning-VLA: A Fast and General Vision-Language-Action Reasoning Model for Autonomous Driving"
-date:           2026-05-01 00:01:00 +0800
-selected:       true
-pub:            "International Conference on Machine Learning (ICML)"
-pub_date:       "2026"
-abstract: >-
-  TODO: add a 1~2 sentence TLDR of Reasoning-VLA here.
-# cover:          /assets/images/covers/cover3.jpg
+title: 'Reasoning-VLA: An Efficient and Spatial-Guided General Vision-Language-Action Reasoning Model for Autonomous Driving'
+date: '2026-05-01'
+pub: ICML
+pub_date: '2026'
+order: 10
+art: reasoning-vla
 authors:
-  - D. Zhang
-  - Z. Yuan
-  - Z. Chen
-  - Chih-Ting Liao
-  - Y. Chen
-  - F. Shen
-  - Q. Zhou
-  - Tat-Seng Chua
+- Dapeng Zhang
+- Zhenlong Yuan
+- Zhangquan Chen
+- Chih-Ting Liao
+- Yinda Chen
+- Fei Shen
+- Qingguo Zhou
+- Tat-Seng Chua
 links:
-  # TODO: add Paper / Code links when available.
+  PMLR: https://proceedings.mlr.press/v306/zhang26ib.html
+  arXiv: https://arxiv.org/abs/2511.19912
 ---

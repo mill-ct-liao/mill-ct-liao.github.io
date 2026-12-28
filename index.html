@@ -1,30 +1,48 @@
 ---
-layout: default
-title : Homepage
-navbar_title: Home
+layout: research
+title: Mill Liao (Chih-Ting Liao)
 ---
-{% include widgets/profile_card.html %}
-
-{% include widgets/debug_repo_name.html %}
-
-{% include widgets/debug_url.html %}
-
-{% if site.data.display.homepage.show_experience %}
-    {% include widgets/experience_card.html %}
-{% endif %}
-
-{% if site.data.display.homepage.show_news %}
-    {% assign count_news = site.news | size %}
-    {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-    {% endif %}
-{% endif %}
-
-{% if site.data.display.homepage.show_selected_publications %}
-    {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-    {% 
-        include widgets/publication_card.html 
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-    %}
-{% endif %}
+{% assign profile = site.data.profile %}
+<section id="about">
+  <div>
+    <h1>{{ profile.primary_name }} <em>{{ profile.secondary_name }}</em></h1>
+    <p class="role">{{ profile.role }} <span>·</span> {{ profile.affiliation }}</p>
+    <p class="bio">{{ profile.bio }}</p>
+    <div class="contacts">
+      <a href="mailto:{{ profile.email }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
+        </svg>Email
+      </a>
+      <a href="{{ profile.gscholar | escape }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path d="M0 9 12 1l12 8-5.3 4.3a7.2 7.2 0 0 0-13.4 0Z"/><circle cx="12" cy="16.5" r="5.9"/>
+        </svg>Google Scholar
+      </a>
+      <a href="https://github.com/{{ profile.github }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1a11 11 0 0 1 5.8 0c2.2-1.3 3.2-1 3.2-1 .6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
+        </svg>GitHub
+      </a>
+    </div>
+  </div>
+  <svg id="surface" viewBox="0 0 480 320" aria-hidden="true"></svg>
+</section>
+{% include papers.html %}
+<section id="background">
+  <h2>Background</h2>
+  {% assign groups = 'education,experience,awards' | split: ',' %}
+  {% for group in groups %}
+  <div class="group">
+    <h3>{{ group | capitalize }}</h3>
+    <div>
+      {% for entry in profile[group] %}
+      <div class="entry">
+        <p><strong>{{ entry.name | escape }}</strong><br>{{ entry.position | escape }}</p>
+        <span>{{ entry.date }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
