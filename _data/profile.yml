@@ -29,6 +29,7 @@ opportunities:
 email: mill.ct.liao@gmail.com
 gscholar: https://scholar.google.com/citations?user=L2foaOkAAAAJ&hl=en
 github: mill-ct-liao
+spamem_url: https://huggingface.co/datasets/mill-ct-liao/SpaMEM
 education:
 - name: University of New South Wales
   logo: unsw.png
@@ -71,9 +72,9 @@ awards:
 reviewing:
 - venue: ICLR
   date: '2027'
-- venue: The Web Conference (WWW)
+- venue: WWW
   date: '2027'
 - venue: CVPR
   date: '2027'
-- venue: ACL Rolling Review (ARR)
+- venue: ACL ARR
   date: October 2026

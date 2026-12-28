@@ -6,20 +6,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} · {{ profile.affiliation }}</title>
   <meta name="description" content="{{ profile.primary_name }} ({{ profile.secondary_name }}) at {{ profile.affiliation }}. {{ profile.bio | escape }}">
-  <link rel="icon" href="{{ '/assets/images/badges/unsw.png' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/images/ml.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script defer src="{{ '/assets/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="shell">
-    <a class="mark" href="{{ '/' | relative_url }}" aria-label="Mill Liao home">ML</a>
+    <a class="mark" href="{{ '/' | relative_url }}" aria-label="Mill Liao home">
+      <img src="{{ '/assets/images/ml.svg' | relative_url }}" alt="ML">
+    </a>
     <nav aria-label="Main">
       <a href="{{ '/' | relative_url }}#about">About</a>
       <a href="{{ '/' | relative_url }}#projects">Projects</a>
       <a href="#publications">Publications</a>
       <a href="{{ '/' | relative_url }}#background">Background</a>
       <a href="{{ '/' | relative_url }}#service">Service</a>
+    </nav>
+    <nav class="quick-links" aria-label="Project links">
+      <a href="{{ '/scholarlens/' | relative_url }}">ScholarLens <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a>
+      <a href="{{ profile.spamem_url | escape }}">SpaMEM Dataset <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a>
     </nav>
   </header>
   <main id="main" class="shell">{{ content }}</main>
