@@ -31,7 +31,43 @@
     gtag('set', config);
     gtag('js', new Date());
     gtag('config', stream, config);
-    // Enhanced measurement handles both ZIP links as file_download, with distinct link IDs.
+    // Keep the built-in file_download event. Use only zip_click for the
+    // visitor conversion rate, independent of enhanced measurement timing.
+    function trackClick(event) {
+      if (window['ga-disable-' + stream] || event.defaultPrevented) return;
+      if (event.type === 'auxclick' && event.button !== 1) return;
+      const el = event.target.closest('a,button');
+      if (!el || (event.type === 'auxclick' && !el.href)) return;
+      const area = el.closest('header,footer,.hero,#install,#preview,.faq');
+      if (!area) return;
+      const source = area.id || (area.matches('.hero') ? 'hero' :
+        area.matches('.faq') ? 'faq' : area.localName);
+      function send(name, params = {}) {
+        gtag('event', name, {send_to: stream, click_source: source, ...params});
+      }
+      if (el.matches('a[download]') && /\.zip$/i.test(el.pathname)) {
+        send('zip_click', {link_id: el.id, file_name: el.pathname.split('/').pop()});
+      } else if (el.hostname === 'chromewebstore.google.com') {
+        send('chrome_store_click');
+      } else if (el.hostname === 'github.com') {
+        send('github_click');
+      } else if (el.dataset.view || el.dataset.show) {
+        send('feature_preview', {feature_name: el.dataset.view || el.dataset.show});
+      } else if (el.id === 'zoom' || el.id === 'open') {
+        const current = document.querySelector('[data-view][aria-pressed="true"]');
+        if (current) send('feature_zoom', {feature_name: current.dataset.view});
+      } else if (el.hash === '#install') {
+        send('install_guide_click');
+      } else if (el.hash === '#preview') {
+        send('preview_click');
+      } else if (el.id === 'copy') {
+        send('copy_address_click');
+      } else if (el.hostname === 'scholar.google.com') {
+        send('scholar_click');
+      }
+    }
+    document.addEventListener('click', trackClick);
+    document.addEventListener('auxclick', trackClick);
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'origin';

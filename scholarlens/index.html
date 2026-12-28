@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://mill-ct-liao.github.io/scholarlens/">
 <link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg">
 <script defer src="preview.js"></script>
-<script defer src="analytics.js" data-stream="G-LNBT7878HP"></script>
+<script defer src="analytics.js?v=2" data-stream="G-LNBT7878HP"></script>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">ScholarLens</a>
@@ -21,7 +21,9 @@
  <div><div class="kicker"><i></i> Chrome extension &nbsp; / &nbsp; Computer science</div>
  <h1>Google Scholar<br><em>at a glance.</em></h1>
  <p class="intro">See where a researcher publishes, how their role changes over time, and which papers to read next. Right on their profile.</p>
+ <!-- Once the listing is public, remove hidden from the store link below. -->
  <div class="actions"><a class="button" id="download-hero" href="ScholarLens-4.17.0.zip" download><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download ZIP</a><a class="how" href="#install">How to install ↓</a></div>
+ <div hidden id="store-listing"><a href="https://chromewebstore.google.com/detail/fbeoocfjofdoipknhfgcbpkcdkhnchfi">View on Chrome Web Store</a></div>
  <small>v4.17.0 &nbsp; · &nbsp; 1.9 MB &nbsp; · &nbsp; Manual installation</small></div>
  <a class="art" href="#preview" aria-label="Preview the Conference Passport" data-show="passport">
  <svg class="route" viewBox="0 0 530 410" fill="none" aria-hidden="true"><path stroke="#87a7dd" stroke-width="1.4" stroke-dasharray="5 6" d="M15 270C-10 78 258 0 420 47S587 332 360 378Q153 445 22 270"/><g fill="#2854b8"><circle cx="16" cy="210" r="5"/><circle cx="462" cy="68" r="5"/><circle cx="285" cy="396" r="5"/></g></svg>
@@ -57,7 +59,7 @@
 <footer class="wrap"><div>ScholarLens · An independent project by <a href="https://mill-ct-liao.github.io/">mill-ct-liao</a>.<br>No affiliation with Google or the venues shown. Logos belong to their respective owners.</div><div><a href="https://github.com/mill-ct-liao/ScholarLens">GitHub</a> · <a href="privacy.html">Privacy policy</a><br><button id="analytics-settings" hidden>Analytics settings</button></div></footer>
 <aside hidden id="analytics-choice" aria-labelledby="analytics-title">
 <strong id="analytics-title">Allow website analytics?</strong>
-<p>Google Analytics uses cookies to measure visits, approximate location and ZIP clicks on this page. The extension works either way. <a href="privacy.html#website">Privacy details</a></p>
+<p>Google Analytics uses cookies to measure visits, approximate location, preview interactions and link clicks, including downloads. The extension works either way. <a href="privacy.html#website">Privacy details</a></p>
 <div><button data-choice="decline">Decline</button><button data-choice="allow">Allow analytics</button></div>
 </aside>
 </body></html>

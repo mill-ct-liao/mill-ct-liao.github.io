@@ -16,8 +16,8 @@ research:
     Can a model remember where an object was after it disappears?
     I test this with <a href="#spamem">SpaMEM</a> and use reinforcement learning to improve visual memory in <a href="#star-vl">STaR-VL</a>.
   interpretability: >-
-    In <a href="#clip" title="Reversion, Retention, and Semantic Intervention: Measuring Functional Content in CLIP Fine-Tuning Deltas">Omega</a>
-    and <a href="#physics" title="What Drives the Prediction? How Neural Models Rely on Physical Information">Phi</a>,
+    In <a href="#clip" title="Reversion, Retention, and Semantic Intervention: Measuring Functional Content in CLIP Fine-Tuning Deltas" aria-label="Omega">Ω</a>
+    and <a href="#physics" title="What Drives the Prediction? How Neural Models Rely on Physical Information" aria-label="Phi">Φ</a>,
     I change a model’s weights or activations to test which information drives its predictions.
 opportunities:
   heading: Open to opportunities worldwide
