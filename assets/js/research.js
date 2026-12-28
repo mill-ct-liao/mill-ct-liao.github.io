@@ -1,3 +1,33 @@
+// Manual overrides are local to this browser. System resets the override.
+(() => {
+  const root = document.documentElement;
+  const control = document.getElementById('theme');
+  if (!control) return;
+  function apply(choice) {
+    if (choice === 'light' || choice === 'dark') root.dataset.theme = choice;
+    else delete root.dataset.theme;
+    control.value = root.dataset.theme || 'system';
+    control.title = 'Colour theme: ' + control.selectedOptions[0].text;
+  }
+  apply(root.dataset.theme);
+  control.parentElement.hidden = false;
+  control.addEventListener('change', () => {
+    apply(control.value);
+    try {
+      if (control.value === 'system') localStorage.removeItem('mill-theme');
+      else localStorage.setItem('mill-theme', control.value);
+    } catch {}
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'mill-theme' || event.key === null) apply(event.newValue);
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      try { apply(localStorage.getItem('mill-theme')); } catch {}
+    }
+  });
+})();
+
 // Keep the bibliography complete and usable when scripting is disabled.
 const filters = document.querySelector('.filters');
 if (filters) {

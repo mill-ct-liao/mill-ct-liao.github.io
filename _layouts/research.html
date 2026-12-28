@@ -11,8 +11,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} · {{ profile.affiliation }}</title>
   <meta name="description" content="{{ profile.primary_name }} ({{ profile.secondary_name }}) at {{ profile.affiliation }}. {{ profile.bio | escape }}">
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=ml1" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
-  <link rel="icon" href="{{ '/assets/images/ml-tab.svg' | relative_url }}" sizes="any" type="image/svg+xml">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=navy1" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
+  <link rel="icon" href="{{ '/assets/images/ml-tab.svg' | relative_url }}?v=navy1" sizes="any" type="image/svg+xml">
+  <script>
+    // Apply a saved override before painting. With System selected, CSS follows the OS.
+    try {
+      const choice = localStorage.getItem('mill-theme');
+      if (choice === 'dark' || choice === 'light') document.documentElement.dataset.theme = choice;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script defer src="{{ '/assets/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
@@ -20,7 +27,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="shell">
     <a class="mark" href="{{ '/' | relative_url }}" aria-label="Mill Liao home">
-      <img src="{{ '/assets/images/ml.svg' | relative_url }}" alt="ML">
+      <img src="{{ '/assets/images/ml.svg' | relative_url }}?v=navy1" alt="ML">
     </a>
     <nav aria-label="Main">
       <a href="{{ '/' | relative_url }}#about">About</a>
@@ -29,10 +36,26 @@
       <a href="{{ '/' | relative_url }}#background">Background</a>
       <a href="{{ '/' | relative_url }}#service">Service</a>
     </nav>
-    <nav class="quick-links" aria-label="Project links">
-      <a href="{{ '/scholarlens/' | relative_url }}">ScholarLens <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a>
-      <a href="{{ profile.spamem_url | escape }}">SpaMEM Dataset <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a>
-    </nav>
+    <div class="tools">
+      <nav class="quick-links" aria-label="Project links">
+        <a href="{{ '/scholarlens/' | relative_url }}">ScholarLens <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a>
+        <a href="{{ profile.spamem_url | escape }}">SpaMEM Dataset <svg class="arrow" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 10L10 2M2 2H10V10"/></svg></a>
+      </nav>
+      <label class="theme" hidden>
+        <span class="sr">Colour theme</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <g class="system"><rect x="1.5" y="3" width="17" height="11.5" rx="2"/><path d="M10 14.5V18M6.5 18h7"/></g>
+          <g class="light"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4m0-12.8L15 5M5 15l-1.4 1.4"/></g>
+          <path class="dark" d="M17.8 12A8 8 0 0 1 8 2.2 8 8 0 1 0 17.8 12Z"/>
+        </svg>
+        <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
   </header>
   <main id="main" class="shell">{{ content }}</main>
   <footer class="shell">
