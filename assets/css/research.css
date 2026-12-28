@@ -36,11 +36,22 @@ nav a { padding-block: 10px; white-space: nowrap }
 .topic { margin-top: 22px }
 .topic h2 { font-size: 1.375rem; letter-spacing: -.02em; margin-bottom: 6px }
 .bio a { white-space: nowrap; color: var(--green); font-weight: 600; text-decoration: underline; text-decoration-color: #a1c5bc; text-underline-offset: 3px }
-.advisors { margin-top: 13px }
-.advisors summary { color: var(--green); cursor: pointer; font-size: 15px; font-weight: 600; padding-block: 8px; width: fit-content }
-.advisors summary:hover { text-decoration: underline; text-underline-offset: 4px }
-.advisors .bio { font-size: 15px; color: var(--quiet) }
-.advisors a { font-weight: 500 }
+.advisors { display: grid; grid-template-columns: fit-content(48%) 1fr; gap: 4px 18px; margin: 20px 0 0; font-size: .9375rem; line-height: 1.65 }
+.advisors dt { color: var(--body); font-weight: 600 }
+.advisors dd { margin: 0; color: var(--quiet) }
+.advisors a { display: inline-block; color: var(--green); text-decoration: underline; text-decoration-color: #a1c5bc; text-underline-offset: 3px }
+.advisors a:hover { text-decoration-color: currentColor }
+.advisors span { padding-inline: 2px }
+@media (max-width: 850px) {
+  .advisors { font-size: .875rem; column-gap: 12px }
+}
+@media (max-width: 410px) {
+  .advisors { font-size: .8125rem; column-gap: 10px; line-height: 1.9 }
+}
+@media (max-width: 355px) {
+  .advisors { font-size: .75rem; column-gap: 6px }
+  .advisors span { padding-inline: 0 }
+}
 .bio a:hover { text-decoration-color: currentColor }
 .opportunities { font-size: 15px; margin-top: 4px; max-width: 525px; border-left: 2px solid #64a396; padding-left: 15px; color: var(--body); text-wrap: pretty }
 .opportunities strong { display: block; color: var(--green); margin-bottom: 2px }
@@ -161,8 +172,7 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   #about { grid-template-columns: 1fr; gap: 0; padding: 24px 0 }
   .topic { margin-top: 18px }
   .topic h2 { font-size: 1.25rem }
-  .advisors summary { padding-block: 11px }
-  .profile-side { margin-top: 3px }
+  .profile-side { margin-top: 14px }
   #about h1 { font-size: clamp(2.5rem, 9vw, 3rem) }
   #about em { font-size: 1.0625rem; margin-left: 4px }
   .lead { margin-top: 13px }

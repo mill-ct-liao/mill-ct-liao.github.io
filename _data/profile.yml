@@ -5,12 +5,19 @@ role: PhD in Computer Science
 affiliation: University of New South Wales
 bio: >-
   I study how AI models remember what they see and use that information to make predictions.
-supervision: >-
-  At UNSW, I’m supervised by Dr&nbsp;<a href="https://www.unsw.edu.au/staff/xin-cao">Xin Cao</a>
-  and Prof.&nbsp;<a href="https://www.unsw.edu.au/staff/lina-yao">Lina Yao</a>.
-  I’m also a visiting researcher in the NExT++ Latent Knowledge Group at the National University of Singapore,
-  advised by Dr&nbsp;<a href="https://muzishen.github.io/">Fei Shen</a>
-  and Prof.&nbsp;<a href="https://www.comp.nus.edu.sg/cs/people/chuats/">Tat-Seng Chua</a>.
+supervision:
+  - label: UNSW Supervisors
+    people:
+      - name: Xin Cao
+        url: https://www.unsw.edu.au/staff/xin-cao
+      - name: Lina Yao
+        url: https://www.unsw.edu.au/staff/lina-yao
+  - label: NUS Research Advisors
+    people:
+      - name: Fei Shen
+        url: https://muzishen.github.io/
+      - name: Tat-Seng Chua
+        url: https://www.comp.nus.edu.sg/cs/people/chuats/
 research:
   spatial: >-
     Can a model remember where an object was after it disappears?
