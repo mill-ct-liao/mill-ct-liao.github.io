@@ -4,15 +4,23 @@ secondary_name: Chih-Ting Liao
 role: PhD Student in Computer Science
 affiliation: UNSW Sydney
 bio: >-
-  I study visual memory and spatial reasoning in vision-language and vision-language-action models.
-  When a robot returns to a room, how does it recognize what has changed and decide where to look next?
-research: >-
-  My collaborators and I built <a href="#spamem">SpaMEM</a> to test how well models track changes in a scene
-  and developed <a href="#star-vl">STaR-VL</a> to improve visual memory through reinforcement learning.
-  I also use mechanistic interpretability to study how <a href="#clip">fine-tuning</a> changes the way models make predictions.
+  I study spatial reasoning, post-training for vision-language models, and mechanistic interpretability.
+supervision: >-
+  My PhD supervisors at UNSW Sydney are Dr&nbsp;<a href="https://www.unsw.edu.au/staff/xin-cao">Xin Cao</a>
+  and Prof.&nbsp;<a href="https://www.unsw.edu.au/staff/lina-yao">Lina Yao</a>.
+  As a visiting researcher in the NExT++ Latent Knowledge Group at the National University of Singapore,
+  I’m advised by Dr&nbsp;<a href="https://muzishen.github.io/">Fei Shen</a>
+  and Prof.&nbsp;<a href="https://www.comp.nus.edu.sg/cs/people/chuats/">Tat-Seng Chua</a>.
+research:
+  spatial: >-
+    We built <a href="#spamem">SpaMEM</a> to test how well vision-language models track objects as they appear and disappear across a sequence of images.
+    In <a href="#star-vl">STaR-VL</a>, we combine supervised fine-tuning with reinforcement learning to improve visual memory.
+  interpretability: >-
+    When does information encoded in a model influence its predictions?
+    In our <a href="#clip">TMLR study</a>, we undo or retain selected weight updates to trace CLIP’s gains from fine-tuning.
+    In our <a href="#physics">ICLR study</a>, we swap activations between model runs to identify which ones drive predictions of kinetic energy in fluid flows.
 background: >-
-  I’ve worked as a visiting researcher with the NExT++ Latent Knowledge Group at the National University of Singapore
-  and as a research intern at Crest Robotics. Before my PhD, I earned a Master of Data Science with Distinction from the University of Sydney
+  Before my PhD, I earned a Master of Data Science with Distinction from the University of Sydney
   and worked as a data scientist at Dashdot and icare NSW.
 opportunities:
   heading: Open to opportunities worldwide

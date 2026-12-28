@@ -7,8 +7,9 @@ title: Mill Liao (Chih-Ting Liao)
   <div class="intro">
     <h1>{{ profile.primary_name }} <em>{{ profile.secondary_name }}</em></h1>
     <p class="role">{{ profile.role }} <span>·</span> {{ profile.affiliation }}</p>
-    <p class="bio">{{ profile.bio }}</p>
-    <p class="bio">{{ profile.research }}</p>
+    <p class="bio advisors">{{ profile.supervision }}</p>
+    <p class="bio"><strong>Spatial reasoning and post-training.</strong> {{ profile.research.spatial }}</p>
+    <p class="bio"><strong>Mechanistic interpretability.</strong> {{ profile.research.interpretability }}</p>
     <p class="bio">{{ profile.background | escape }}</p>
     <div class="contacts">
       <a href="mailto:{{ profile.email }}">

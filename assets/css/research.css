@@ -34,6 +34,7 @@ nav a { padding-block: 10px }
 .bio { font-size: 17px; line-height: 1.56; color: var(--body); text-wrap: pretty }
 .bio + .bio { margin-top: 13px }
 .bio a { white-space: nowrap; color: var(--green); font-weight: 600; text-decoration: underline; text-decoration-color: #a1c5bc; text-underline-offset: 3px }
+.advisors a { font-weight: 500 }
 .bio a:hover { text-decoration-color: currentColor }
 .opportunities { margin-top: 20px; max-width: 525px; border-left: 2px solid #64a396; padding-left: 15px; color: var(--body); text-wrap: pretty }
 .opportunities strong { display: block; color: var(--green); margin-bottom: 3px }
