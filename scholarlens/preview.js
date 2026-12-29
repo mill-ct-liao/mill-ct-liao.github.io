@@ -14,9 +14,9 @@ function showView(view) {
   choices.forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
   explain(selected);
   frame.title = selected.firstChild.textContent + ' · ScholarLens demo';
-  openLink.href = 'demo.html?v=3#' + view;
+  openLink.href = 'demo.html?v=4#' + view;
   // Change the query as well so the sample starts afresh when switching views.
-  frame.src = 'demo.html?v=3&view=' + view + '#' + view;
+  frame.src = 'demo.html?v=4&view=' + view + '#' + view;
 }
 choices.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 document.querySelectorAll('[data-show]').forEach(a=>a.addEventListener('click', () => showView(a.dataset.show)));
@@ -173,3 +173,24 @@ g('prev').onclick=()=>{page--;drawLabs()};
 g('next').onclick=()=>{page++;drawLabs()};
 g('team').onchange=g('sort').onchange=()=>{page=0;drawLabs()};
 drawLabs();
+
+// Use the unrounded component values from the same snapshot as the catalog.
+const comparisons=document.querySelectorAll('#compareScores button');
+const weights=document.querySelectorAll('#scoreCard .weight');
+function compareConference(button){
+ const venue=lensCatalog.find(v=>v.name===button.textContent);
+ if(!venue?.cal || venue.p.some(v=>v==null))return;
+ const sum=points=>points.reduce((a,b)=>a+b,0);
+ const groups=[venue.p.slice(0,3),venue.p.slice(3,5),venue.p.slice(5)];
+ comparisons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ g('scoreVenue').textContent=venue.name+' · Lens '+venue.rank;
+ g('scorePoints').textContent=sum(venue.p).toFixed(2)+' / 100';
+ weights.forEach((row,i)=>{
+   const cap=[35,40,25][i],points=sum(groups[i]);
+   row.querySelector('strong').textContent=points.toFixed(2)+' / '+cap;
+   row.querySelector('i').style.setProperty('--pct',100*points/cap+'%');
+ });
+ g('scoreLink').href='ranking.html?venue='+encodeURIComponent(venue.name)+'#lookup';
+ g('scoreLink').textContent='See '+venue.name+'’s eight scores →';
+}
+comparisons.forEach(button=>button.onclick=()=>compareConference(button));
