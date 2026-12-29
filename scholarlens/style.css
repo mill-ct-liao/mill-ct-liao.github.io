@@ -93,3 +93,61 @@ footer>a{white-space:nowrap}
 #analytics-choice div {display:flex;gap:10px}
 #analytics-choice button {flex:1;border-radius:9px;padding:8px 6px;font-weight:600;color:var(--blue);background:var(--tint);border:1px solid var(--line)}
 #analytics-choice button:hover {background:#e2ecff}
+
+/* Conference Passport and live sample */
+.art img{height:auto}
+.art .back{left:58%;top:8%;transform:rotate(12deg)}
+.art .front{left:34%;top:27%;transform:rotate(3deg)}
+.art img,.examples img{mask:radial-gradient(3.5px at 0 50%,transparent 82%,#000) left/51% 4% repeat-y,radial-gradient(3.5px at 100% 50%,transparent 82%,#000) right/51% 4% repeat-y}
+.art .front{filter:drop-shadow(0 12px 14px #15274833)}
+.tour{grid-template-columns:minmax(0,30fr) minmax(0,65fr);gap:5%;padding-block:64px}
+.copy,.tour figure{min-width:0}
+.choices button{padding:12px 16px}
+.tour figure{min-height:0;display:flex;flex-direction:column;gap:12px}
+.tour figcaption{margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px}
+.tour figcaption a{font-weight:600;text-decoration:none}
+#screen{display:block;width:100%;height:620px;background:white;border:1px solid #d3deef;border-radius:12px;box-shadow:0 14px 34px #1e365d14}
+.guide h2{margin-bottom:15px}
+.lead{max-width:730px;font-size:17px}
+.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:40px 0}
+.examples article{display:flex;gap:16px;align-items:center}
+.examples img{width:38%;height:auto;flex:none}
+.examples p{font-size:15px;line-height:1.5}
+.examples h3{margin:0 0 5px}
+.install{border-top:1px solid var(--line)}
+.coffee:not([hidden]){display:inline-flex;align-items:center;gap:9px;text-decoration:none;padding:10px 17px;background:#ffdd00;border-radius:10px;color:#221e13;font-weight:700;font-size:15px}
+.coffee:hover{background:#ffe644}
+footer{flex-wrap:wrap}
+@media(max-width:1040px){
+ .examples article{flex-direction:column;align-items:start}
+ .examples img{width:62%}
+}
+@media(max-width:850px){
+ .tour{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:44px}
+ .choices{padding-bottom:76px}
+ .choices button{padding:6px 10px}
+ .choices span{bottom:6px}
+ #screen{height:clamp(430px,72svh,650px)}
+ .examples{gap:20px}
+ .examples img{width:76%;max-width:180px}
+}
+@media(max-width:620px){
+ .examples{grid-template-columns:1fr;gap:24px;margin:30px 0}
+ .examples article{flex-direction:row;align-items:center;gap:18px}
+ .examples img{width:32%;max-width:132px}
+ .examples p{font-size:14px}
+ .choices{padding-bottom:98px}
+ .tour figcaption{font-size:13px}
+ .tour h2{margin-bottom:22px}
+ .policy{padding-top:46px}
+ .guide .lead{font-size:16px}
+}
+@media(max-width:380px){
+ .choices{padding-bottom:121px}
+ .choices button{font-size:13px;padding:5px 7px}
+ .tour figcaption{font-size:12px}
+ header,nav{gap:9px}
+ header a{font-size:13px}
+ .actions{gap:10px}
+ .actions a{font-size:13px}
+}

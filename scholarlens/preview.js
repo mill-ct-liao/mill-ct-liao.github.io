@@ -1,19 +1,23 @@
-const views = {
-  overview: "Overview of a fictional researcher’s 18 papers",
-  passport: "A sample conference passport showing ICML, ECCV and EMNLP with presentation badges",
-  editions: "Four years of CVPR papers grouped by conference edition",
-  papers: "Illustrative papers with venue and authorship badges",
-  rank: "An example of a venue rating with the score broken down by source"
-};
-const screenImage = document.querySelector('#screen');
-const choices = document.querySelectorAll('[data-view]');
+const choices = [...document.querySelectorAll('[data-view]')];
+const frame = document.querySelector('#screen');
+const openLink = document.querySelector('#open');
 function showView(view) {
-  choices.forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.view)));
-  screenImage.alt = views[view];
-  document.querySelector('#open').href = document.querySelector('#zoom').href = screenImage.src = view + '.webp';
+  const selected = choices.find(b => b.dataset.view === view);
+  if (!selected) return;
+  choices.forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
+  frame.title = selected.firstChild.textContent + ' · ScholarLens demo';
+  openLink.href = 'demo.html#' + view;
+  // Change the query as well so the sample starts afresh when switching views.
+  frame.src = 'demo.html?view=' + view + '#' + view;
 }
 choices.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 document.querySelector('.art').addEventListener('click', () => showView('passport'));
+const coffeeURL = '';
+if (/^https:\/\/buymeacoffee\.com\/[a-zA-Z0-9_-]+\/?$/.test(coffeeURL)) {
+  const coffee = document.getElementById('coffee');
+  coffee.href = coffeeURL;
+  coffee.hidden = false;
+}
 const copy = document.querySelector('#copy');
 copy.addEventListener('click', async () => {
   const label = copy.querySelector('span');
