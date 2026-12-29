@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="venue.css?v=422">
 <script defer src="identity.js?v=422"></script>
 <script defer src="catalog.js?v=422"></script>
-<script defer src="preview.js?v=422r"></script>
+<script defer src="preview.js?v=423"></script>
 <script defer src="feedback.js?v=419f"></script>
 <script defer src="analytics.js?v=2" data-stream="G-LNBT7878HP"></script>
 <link rel="stylesheet" href="boards.css?v=1">
@@ -32,9 +32,9 @@
  <h1>Google Scholar<br><em>at a glance.</em></h1>
  <p class="intro">Explore a researcher’s fields and conference history on Google Scholar. Compare <a href="#ranking">venue ratings</a> and see <a href="#labs">where frontier AI labs publish</a>.</p>
  <!-- Once the listing is public, remove hidden from the store link below. -->
- <div class="actions"><a class="button" id="download-hero" href="ScholarLens-4.22.0.zip" download><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download ZIP</a><a class="how" href="#preview">Try the demo ↓</a></div>
+ <div class="actions"><a class="button" id="download-hero" href="ScholarLens-4.23.0.zip" download><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download ZIP</a><a class="how" href="#preview">Try the demo ↓</a></div>
  <div hidden id="store-listing"><a href="https://chromewebstore.google.com/detail/fbeoocfjofdoipknhfgcbpkcdkhnchfi">View on Chrome Web Store</a></div>
- <small>v4.22.0 &nbsp; · &nbsp; ZIP &nbsp; · &nbsp; <a href="#install">How to install</a></small></div>
+ <small>v4.23.0 &nbsp; · &nbsp; ZIP &nbsp; · &nbsp; <a href="#install">How to install</a></small></div>
  <a class="art" href="#preview" aria-label="Preview the Conference Passport" data-show="passport">
  <svg class="route" viewBox="0 0 530 410" fill="none" aria-hidden="true"><path stroke="#87a7dd" stroke-width="1.4" stroke-dasharray="5 6" d="M15 270C-10 78 258 0 420 47S587 332 360 378Q153 445 22 270"/><g fill="#2854b8"><circle cx="16" cy="210" r="5"/><circle cx="462" cy="68" r="5"/><circle cx="285" cy="396" r="5"/></g></svg>
  <div class="book"><div>Conference<br>Passport</div><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="41"/><ellipse cx="50" cy="50" rx="22" ry="41"/><path d="M9 50H91M50 9V91M16 27Q50 41 84 27M16 73Q50 59 84 73"/></svg><b>ScholarLens</b></div>
@@ -42,20 +42,20 @@
  </a>
 </div>
 <div class="band"><section class="wrap tour" id="preview"><div class="copy">
- <div class="kicker">Interactive demo · 4.22.0</div><h2>Explore a profile</h2>
+ <div class="kicker">Interactive demo · 4.23.0</div><h2>Explore a profile</h2>
  <div class="choices" role="group" aria-label="Choose a demo">
  <button aria-pressed="true" data-view="passport">Conference Passport<span>Select a stamp to see its papers. Compare the 2026 stamps for Budapest, Malmö and Seoul. A gold border marks first authorship.</span></button>
  <button aria-pressed="false" data-view="overview">Profile overview<span>Toggle S only or S + A to update the three top counts. Select a card to inspect the matching papers.</span></button>
  <button aria-pressed="false" data-view="evolution">Research Signature &amp; Evolution<span>The banner blends up to three leading fields by their share of classified papers. Try 2024 and 2025. Here, <b class="cv">teal is vision</b>, <b class="ml">blue is ML</b> and <b class="nlp">purple is NLP</b>.</span></button>
  <button aria-pressed="false" data-view="fields">CS fields<span>Search by field or venue, then select an area to see its conferences, journals and papers.</span></button>
  <button aria-pressed="false" data-view="editions">Venue history · CVPR<span>CVPR opens with seven papers across five editions. Pick a city and year to filter the paper list, or choose All CVPR papers.</span></button>
- <button aria-pressed="false" data-view="papers">Filters &amp; badges<span>Combine fields, years and ranks with tags. Try Lens S + A alongside CCF A + B. Remove a tag to widen the results.</span></button>
+ <button aria-pressed="false" data-view="papers">Filters &amp; badges<span>Try “B or higher” to include Lens S, A and B. Then select CCF to combine rankings and see the paper count change.</span></button>
  <button aria-pressed="false" data-view="rank">Rating breakdown<span>The ICLR badge shows how the eight components add up to 92.18. Expand Sources &amp; eligibility for the original listings.</span></button>
  <button aria-pressed="false" data-view="labs">Frontier Labs<span>See which teams appear in ICLR papers. A paper can include several labs.</span></button>
  </div></div>
  <figure>
- <figcaption><span>Fictional profile · 27 papers</span><a href="demo.html?v=422#passport" id="open" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
- <iframe id="screen" src="demo.html?v=422#passport" title="Conference Passport · ScholarLens demo" loading="lazy"></iframe>
+ <figcaption><span>Fictional profile · 32 papers</span><a href="demo.html?v=423#passport" id="open" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+ <iframe id="screen" src="demo.html?v=423#passport" title="Conference Passport · ScholarLens demo" loading="lazy"></iframe>
  <noscript><a href="demo.html">Open the demo with JavaScript enabled</a></noscript>
  </figure>
 </section></div>
@@ -100,7 +100,7 @@
  <p>NeurIPS leads by paper count in this sample. ICLR has fewer matches but a higher share of papers with a tracked lab. Choose a team to see where its work appears.</p>
  <div id="teamLogos" role="group" aria-label="Filter venues by lab"></div>
  <p>We track 13 industry labs across 254 venues with usable affiliation data. A paper with two tracked labs counts once in the combined total. The lab badge describes the venue. It says nothing about who co-authored a specific paper.</p>
- <a class="go" href="demo.html?v=422#labs">See ICLR’s lab breakdown →</a></div>
+ <a class="go" href="demo.html?v=423#labs">See ICLR’s lab breakdown →</a></div>
  <div class="example labChart">
  <div class="filters"><label>Research team<select id="team"><option value="">All 13 labs</option></select></label><label>Sort by<select id="sort"><option value="hits">Paper count</option><option value="share">Venue share</option></select></label></div>
  <div class="charthead"><span>Venue</span><span>Matches / usable</span><span>Share</span></div>
@@ -139,13 +139,13 @@
 <section class="wrap guide lined" id="history">
  <div class="kicker">Venue history</div><h2>One CVPR, five different logos</h2>
  <p class="lead">Maya’s seven CVPR papers share one venue card. Click CVPR in the profile to expand its editions. Each year has its own artwork, host city and paper count. Try a year below to see just those papers.</p>
- <div class="years"><a href="demo.html?v=422&amp;year=2022#editions" aria-label="View CVPR 2022, New Orleans, 1 paper"><img src="cvpr-2022.webp" alt="CVPR 2022" loading="lazy"><b>2022</b><span>New Orleans</span><small>1 paper ↗</small></a>
-<a href="demo.html?v=422&amp;year=2023#editions" aria-label="View CVPR 2023, Vancouver, 2 papers"><img src="cvpr-2023.webp" alt="CVPR 2023" loading="lazy"><b>2023</b><span>Vancouver</span><small>2 papers ↗</small></a>
-<a href="demo.html?v=422&amp;year=2024#editions" aria-label="View CVPR 2024, Seattle, 1 paper"><img src="cvpr-2024.webp" alt="CVPR 2024" loading="lazy"><b>2024</b><span>Seattle</span><small>1 paper ↗</small></a>
-<a href="demo.html?v=422&amp;year=2025#editions" aria-label="View CVPR 2025, Nashville, 2 papers"><img src="cvpr-2025.webp" alt="CVPR 2025" loading="lazy"><b>2025</b><span>Nashville</span><small>2 papers ↗</small></a>
-<a href="demo.html?v=422&amp;year=2026#editions" aria-label="View CVPR 2026, Denver, 1 paper"><img src="cvpr-2026.webp" alt="CVPR 2026" loading="lazy"><b>2026</b><span>Denver</span><small>1 paper ↗</small></a>
+ <div class="years"><a href="demo.html?v=423&amp;year=2022#editions" aria-label="View CVPR 2022, New Orleans, 1 paper"><img src="cvpr-2022.webp" alt="CVPR 2022" loading="lazy"><b>2022</b><span>New Orleans</span><small>1 paper ↗</small></a>
+<a href="demo.html?v=423&amp;year=2023#editions" aria-label="View CVPR 2023, Vancouver, 2 papers"><img src="cvpr-2023.webp" alt="CVPR 2023" loading="lazy"><b>2023</b><span>Vancouver</span><small>2 papers ↗</small></a>
+<a href="demo.html?v=423&amp;year=2024#editions" aria-label="View CVPR 2024, Seattle, 1 paper"><img src="cvpr-2024.webp" alt="CVPR 2024" loading="lazy"><b>2024</b><span>Seattle</span><small>1 paper ↗</small></a>
+<a href="demo.html?v=423&amp;year=2025#editions" aria-label="View CVPR 2025, Nashville, 2 papers"><img src="cvpr-2025.webp" alt="CVPR 2025" loading="lazy"><b>2025</b><span>Nashville</span><small>2 papers ↗</small></a>
+<a href="demo.html?v=423&amp;year=2026#editions" aria-label="View CVPR 2026, Denver, 1 paper"><img src="cvpr-2026.webp" alt="CVPR 2026" loading="lazy"><b>2026</b><span>Denver</span><small>1 paper ↗</small></a>
 </div>
- <a class="go" href="demo.html?v=422#editions">See all seven sample papers at CVPR →</a>
+ <a class="go" href="demo.html?v=423#editions">See all seven sample papers at CVPR →</a>
 </section>
 <section class="wrap split" id="ratings">
  <div><div class="kicker">Venue ratings</div><h2>Read the badges on an ICLR paper</h2>
@@ -161,14 +161,14 @@
 </section>
 <section class="wrap install" id="install"><div class="kicker">Manual installation</div><h2>Get started in Chrome</h2>
 <ol>
-<li><h3>Extract the ZIP</h3><p><a id="download-install" href="ScholarLens-4.22.0.zip" download>Download ScholarLens v4.22.0</a> and extract it to a folder you’ll keep on your computer. Leave the files together.</p></li>
+<li><h3>Extract the ZIP</h3><p><a id="download-install" href="ScholarLens-4.23.0.zip" download>Download ScholarLens v4.23.0</a> and extract it to a folder you’ll keep on your computer. Leave the files together.</p></li>
 <li><h3>Load the extension</h3><p>Open <button id="copy" title="Copy address">chrome://extensions <span>Copy</span></button> in Chrome. Turn on <b>Developer mode</b>, choose <b>Load unpacked</b> and select the folder containing <code>manifest.json</code>.</p></li>
 <li><h3>Open a profile</h3><p>Visit a researcher’s <a href="https://scholar.google.com/citations?view_op=search_authors">Google Scholar profile</a> or refresh an open one. ScholarLens appears above the paper list.</p></li>
 </ol>
 <p class="note"><b>Updating?</b> Replace the files in the same folder, click the extension’s reload icon and refresh your Scholar tab. Manual installations don’t update automatically.</p>
 </section>
 <section class="wrap faq"><h2>Good to know</h2><div>
-<details><summary>How do I combine filters?</summary><p>Open a filter below the charts and choose as many tags as you like. Select Lens S and A to see either tier. Add CCF A and B to keep only papers that also have one of those CCF badges. Fields, venues, years, publication types and author roles work the same way. Use Reset to clear the paper filters. Your preferred top tiers are saved separately on this device.</p></details>
+<details><summary>How do I combine filters?</summary><p>Open Ranks &amp; badges. Select individual tiers or choose “A or higher” for Lens S and A. Select CCF and choose “B or higher” to keep papers that also have CCF A or B. Counts reflect the other active filters. Remove a tag to broaden the list, or use Reset to start over.</p></details>
 <details><summary>What do Lens ratings mean?</summary><p>The catalog includes 179 conferences and 76 journals. S, A, B, C and N describe venues. Papers without a venue tier appear as Unranked. In Overview, choose S only or S + A to count top conference papers, top journal articles and first-author papers at those venues. Solo papers are counted separately from first-author papers.</p><p>Open a rating to see available sources, such as ICORE, CCF, CSRankings and journal percentile estimates. Lab share describes a venue’s sample of papers. Open Settings to browse by field and tier, or <a href="ranking.html#method">read the scoring guide</a>.</p></details>
 <details><summary>Which awards earn Royal, and why do some stamps show a globe?</summary><p>Best Paper, Best Student Paper and Outstanding Paper each qualify for Royal. A laurel marks Best Paper. Online editions and editions without local artwork show a globe in place of a landmark.</p></details>
 <details><summary>How are paper badges and years assigned?</summary><p>ScholarLens matches the profile name against author lists. Initials and truncated lists can lead to mistakes. You can add aliases and adjust labels. When the venue explicitly names an edition, that year takes precedence over Scholar’s year column.</p><p>For unlabeled main-track papers, venue defaults can show Poster in ML, CV or AI and Main in NLP. Disable <b>Use venue defaults</b> in Details to skip these guesses. Passport includes Findings and excludes workshops.</p></details>
