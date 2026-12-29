@@ -14,9 +14,11 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="/scholarlens/mark.svg?v=419">
 <link rel="apple-touch-icon" href="/scholarlens/icon128.png?v=419">
 <meta name="theme-color" content="#132748">
+<link rel="stylesheet" href="venue.css?v=1">
+<script defer src="identity.js?v=1"></script>
 <script defer src="catalog.js?v=419c"></script>
-<script defer src="preview.js?v=419d"></script>
-<script defer src="feedback.js?v=419e"></script>
+<script defer src="preview.js?v=419f"></script>
+<script defer src="feedback.js?v=419f"></script>
 <script defer src="analytics.js?v=2" data-stream="G-LNBT7878HP"></script>
 </head>
 <body>
@@ -50,8 +52,8 @@
  <button aria-pressed="false" data-view="labs">Frontier Labs<span>See which teams appear in ICLR papers. A paper can include several labs.</span></button>
  </div></div>
  <figure>
- <figcaption><span>Fictional profile · 21 papers</span><a href="demo.html?v=4#passport" id="open" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
- <iframe id="screen" src="demo.html?v=4#passport" title="Conference Passport · ScholarLens demo" loading="lazy"></iframe>
+ <figcaption><span>Fictional profile · 21 papers</span><a href="demo.html?v=5#passport" id="open" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+ <iframe id="screen" src="demo.html?v=5#passport" title="Conference Passport · ScholarLens demo" loading="lazy"></iframe>
  <noscript><a href="demo.html">Open the demo with JavaScript enabled</a></noscript>
  </figure>
 </section></div>
@@ -85,19 +87,20 @@
 <section class="wrap guide lined" id="history">
  <div class="kicker">Venue history</div><h2>One CVPR, five different logos</h2>
  <p class="lead">Maya’s seven CVPR papers share one venue card. Click CVPR in the profile to expand its editions. Each year has its own artwork, host city and paper count. Try a year below to see just those papers.</p>
- <div class="years"><a href="demo.html?v=4&amp;year=2022#editions" aria-label="View CVPR 2022, New Orleans, 1 paper"><img src="cvpr-2022.webp" alt="CVPR 2022" loading="lazy"><b>2022</b><span>New Orleans</span><small>1 paper ↗</small></a>
-<a href="demo.html?v=4&amp;year=2023#editions" aria-label="View CVPR 2023, Vancouver, 2 papers"><img src="cvpr-2023.webp" alt="CVPR 2023" loading="lazy"><b>2023</b><span>Vancouver</span><small>2 papers ↗</small></a>
-<a href="demo.html?v=4&amp;year=2024#editions" aria-label="View CVPR 2024, Seattle, 1 paper"><img src="cvpr-2024.webp" alt="CVPR 2024" loading="lazy"><b>2024</b><span>Seattle</span><small>1 paper ↗</small></a>
-<a href="demo.html?v=4&amp;year=2025#editions" aria-label="View CVPR 2025, Nashville, 2 papers"><img src="cvpr-2025.webp" alt="CVPR 2025" loading="lazy"><b>2025</b><span>Nashville</span><small>2 papers ↗</small></a>
-<a href="demo.html?v=4&amp;year=2026#editions" aria-label="View CVPR 2026, Denver, 1 paper"><img src="cvpr-2026.webp" alt="CVPR 2026" loading="lazy"><b>2026</b><span>Denver</span><small>1 paper ↗</small></a>
+ <div class="years"><a href="demo.html?v=5&amp;year=2022#editions" aria-label="View CVPR 2022, New Orleans, 1 paper"><img src="cvpr-2022.webp" alt="CVPR 2022" loading="lazy"><b>2022</b><span>New Orleans</span><small>1 paper ↗</small></a>
+<a href="demo.html?v=5&amp;year=2023#editions" aria-label="View CVPR 2023, Vancouver, 2 papers"><img src="cvpr-2023.webp" alt="CVPR 2023" loading="lazy"><b>2023</b><span>Vancouver</span><small>2 papers ↗</small></a>
+<a href="demo.html?v=5&amp;year=2024#editions" aria-label="View CVPR 2024, Seattle, 1 paper"><img src="cvpr-2024.webp" alt="CVPR 2024" loading="lazy"><b>2024</b><span>Seattle</span><small>1 paper ↗</small></a>
+<a href="demo.html?v=5&amp;year=2025#editions" aria-label="View CVPR 2025, Nashville, 2 papers"><img src="cvpr-2025.webp" alt="CVPR 2025" loading="lazy"><b>2025</b><span>Nashville</span><small>2 papers ↗</small></a>
+<a href="demo.html?v=5&amp;year=2026#editions" aria-label="View CVPR 2026, Denver, 1 paper"><img src="cvpr-2026.webp" alt="CVPR 2026" loading="lazy"><b>2026</b><span>Denver</span><small>1 paper ↗</small></a>
 </div>
- <a class="go" href="demo.html?v=4#editions">See all seven sample papers at CVPR →</a>
+ <a class="go" href="demo.html?v=5#editions">See all seven sample papers at CVPR →</a>
 </section>
 <div class="band"><section class="wrap split" id="labs">
  <div><div class="kicker">Frontier Labs · 2021–2025</div><h2>Where do frontier AI labs publish?</h2>
  <p>NeurIPS leads by paper count in this sample. ICLR has fewer matches but a higher share of papers with a tracked lab. Choose a team to see where its work appears.</p>
+ <div id="teamLogos" role="group" aria-label="Filter venues by lab"></div>
  <p>We track 13 industry labs across 93 venues with usable affiliation data. A paper with two tracked labs counts once in the combined total. The lab badge describes the venue. It says nothing about who co-authored a specific paper.</p>
- <a class="go" href="demo.html?v=4#labs">See ICLR’s lab breakdown →</a></div>
+ <a class="go" href="demo.html?v=5#labs">See ICLR’s lab breakdown →</a></div>
  <div class="example labChart">
  <div class="filters"><label>Research team<select id="team"><option value="">All 13 labs</option></select></label><label>Sort by<select id="sort"><option value="hits">Paper count</option><option value="share">Venue share</option></select></label></div>
  <div class="charthead"><span>Venue</span><span>Matches / usable</span><span>Share</span></div>
@@ -111,11 +114,11 @@
  <p>Each badge answers a different question. ScholarLens puts conference lists, journal rankings and its own tier side by side. Select a venue badge on a paper to check the sources.</p>
  <p>For journals, you can also see JCR quartiles and estimated percentile bands where available.</p>
  <a class="go" href="#ranking">See how the points add up ↓</a></div>
- <div class="example badges"><div class="kicker">ICLR · Regular paper</div>
- <dl><dt>Lens S</dt><dd>ScholarLens places ICLR in its highest tier with 92.83 out of 100.</dd>
- <dt>ICORE A*</dt><dd>The conference grade in the 2026 ICORE snapshot.</dd>
- <dt>CCF A</dt><dd>The CCF grade for the venue. ScholarLens omits this badge on Findings and certain other tracks.</dd>
- <dt>CSRankings</dt><dd>The venue is listed. Individual papers may have additional eligibility rules.</dd></dl>
+ <div class="example badges"><a class="paperExample" href="ranking.html?venue=ICLR#lookup"><span class="kicker">ICLR · Regular paper</span></a>
+ <dl><dt><span class="slMarks"><span class="sl-levelS">Lens S</span></span></dt><dd>ScholarLens places ICLR in its highest tier with 92.83 out of 100.</dd>
+ <dt><span class="slMarks"><span class="sl-gold">ICORE A*</span></span></dt><dd>The conference grade in the 2026 ICORE snapshot.</dd>
+ <dt><span class="slMarks"><span class="sl-gold">CCF A</span></span></dt><dd>The CCF grade for the venue. ScholarLens omits this badge on Findings and certain other tracks.</dd>
+ <dt><span class="slMarks"><span class="sl-csr">CSRankings</span></span></dt><dd>The venue is listed. Individual papers may have additional eligibility rules.</dd></dl>
  <a href="ranking.html?venue=ICLR#lookup" class="go">Look up ICLR in the catalog →</a></div>
 </section>
 <div class="band"><section class="wrap split" id="ranking" aria-labelledby="rankTitle">
@@ -157,8 +160,8 @@
  <div><div class="kicker">Get in touch</div>
  <h2 id="feedbackTitle">Questions or feedback?</h2>
  <p>Found a missing conference, spotted a wrong badge or have an idea for ScholarLens? Tell us what you saw or what you’d like to change.</p>
- <p class="emailLine">Email Mill Liao directly<br><a id="contactAddress" href="mailto:mill.ct.liao@gmail.com">mill.ct.liao@gmail.com</a></p></div>
- <form hidden aria-labelledby="feedbackTitle" action="mailto:mill.ct.liao@gmail.com" method="post" enctype="text/plain">
+</div>
+ <form hidden aria-labelledby="feedbackTitle" method="post" enctype="text/plain">
  <label for="topic">Subject</label>
  <input required id="topic" maxlength="100" placeholder="What’s your question or suggestion?" pattern=".*\S.*">
  <label for="message">Details</label>

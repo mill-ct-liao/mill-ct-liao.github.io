@@ -13,26 +13,25 @@ function render(){
  const v=venues.find(row=>row.name===select.value);
  out.replaceChildren();
  if(!v){add(out,'p','No matching venue. Try an acronym such as CVPR or a broader field.');return}
+ for(const b of el('quick').children)b.setAttribute('aria-pressed',String(b.textContent===v.name));
  const url=new URL(location.href);
  url.searchParams.set('venue',v.name);
  if(url.protocol.startsWith('http'))history.replaceState(null,'',url);
- const head=add(out,'div','','scoretop');
- add(head,'strong',v.name+' · Lens '+v.rank);
- add(head,'span',v.cal?(v.idx?'Journal #'+v.idx+' of 72':'Calibrated conference'):'Editorial tier');
- add(out,'p',(v.journal?'Journal':'Conference')+' · '+v.area);
- const tags=add(out,'div','','signals');
- for(const label of [v.icore&&'ICORE '+v.icore,v.ccf&&'CCF '+v.ccf,v.cs&&'CSRankings',v.jcr&&'JCR '+v.jcr[0][1],v.percent!=null&&'Percentile '+v.percent.toFixed(2)])
-   if(label)add(tags,'span',label);
- if(!tags.childElementCount)add(tags,'small','No external listing in this snapshot.');
+ out.append(LensIdentity.heading(v));
+ const tags=LensIdentity.credentials(v);
+ if(tags.childElementCount)out.append(tags);
+ if(v.title)add(out,'p',v.title);
+ if(v.percent!=null)add(out,'p','JCR percentile · '+v.percent.toFixed(2));
  if(!v.cal)add(out,'p',v.reason+'. '+(v.p?'Partial evidence is shown separately from the tier.':'No calibrated score is available.'));
  if(!v.p)return;
  const labels=[...(v.journal?['JCR percentile','JIF history']:['CSRankings','ICORE']),'CCF','Five-year h-index','Median citations','Lab participation','Repeat labs','Lab distribution'];
  const caps=[...(v.journal?[15,10]:[10,15]),10,20,20,15,5,5];
  const max=v.p.reduce((a,x,i)=>a+(x==null?0:caps[i]),0);
  const total=v.p.reduce((a,x)=>a+(x??0),0);
- const score=add(out,'div','','scoretop');
+ const score=add(out,'div','','scoretop scoreBanner');
  add(score,'b',max===100?'Lens score':'Available subtotal');
  add(score,'strong',total.toFixed(2)+' / '+max);
+ add(score,'small',v.cal?(v.idx?'Journal #'+v.idx+' of 72':'Conference calibration'):'Editorial tier');
  v.p.forEach((x,i)=>{
    const row=add(out,'div','', 'metric '+(i<3?'listings':i<5?'citations':'labs'));
    add(row,'span',labels[i]);
@@ -45,8 +44,7 @@ function render(){
    const details=add(out,'details','');
    add(details,'summary','Frontier Labs · '+(100*v.hits/v.den).toFixed(2)+'%');
    add(details,'p',v.hits.toLocaleString('en-US')+' matching papers among '+v.den.toLocaleString('en-US')+' with usable affiliations. A paper can match multiple teams.');
-   const labs=add(details,'div','','signals');
-   for(const [lab,n] of Object.entries(v.labs).sort((a,b)=>b[1]-a[1]))add(labs,'span',lab+' · '+n);
+   if(v.hits){details.open=true;details.append(LensIdentity.labs(v.labs))}
  }else if(v.name==='JMLR')add(out,'p','JMLR has a separate sample of 200 articles and no venue-wide lab rate.');
 }
 function filter(preferred){

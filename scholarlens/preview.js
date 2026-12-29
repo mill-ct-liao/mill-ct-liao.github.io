@@ -14,9 +14,9 @@ function showView(view) {
   choices.forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
   explain(selected);
   frame.title = selected.firstChild.textContent + ' · ScholarLens demo';
-  openLink.href = 'demo.html?v=4#' + view;
+  openLink.href = 'demo.html?v=5#' + view;
   // Change the query as well so the sample starts afresh when switching views.
-  frame.src = 'demo.html?v=4&view=' + view + '#' + view;
+  frame.src = 'demo.html?v=5&view=' + view + '#' + view;
 }
 choices.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 document.querySelectorAll('[data-show]').forEach(a=>a.addEventListener('click', () => showView(a.dataset.show)));
@@ -146,11 +146,21 @@ pickYear('');
 // Combined counts are deduplicated in the source snapshot.
 const pool=lensCatalog.filter(v=>v.den>0);
 const teams=[...new Set(pool.flatMap(v=>Object.keys(v.labs)))].sort();
-for(const t of teams)g('team').add(new Option(t,t));
+document.querySelector('.paperExample').prepend(LensIdentity.mark('ICLR'));
+const logoButtons=teams.map(team=>{
+ g('team').add(new Option(team,team));
+ const b=create('button');
+ b.type='button';b.title=team;b.setAttribute('aria-label',team);
+ b.append(LensIdentity.labIcon(team));
+ b.onclick=()=>{g('team').value=g('team').value===team?'':team;page=0;drawLabs()};
+ g('teamLogos').append(b);
+ return b;
+});
 const number=n=>n.toLocaleString('en-US');
 let page=0;
 function drawLabs(){
  const team=g('team').value,by=g('sort').value;
+ logoButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.title===team)));
  const ranked=pool.map(v=>{
    const hits=team?(v.labs[team]||0):v.hits;
    return {name:v.name,hits,share:hits/v.den,den:v.den};
@@ -183,7 +193,7 @@ function compareConference(button){
  const sum=points=>points.reduce((a,b)=>a+b,0);
  const groups=[venue.p.slice(0,3),venue.p.slice(3,5),venue.p.slice(5)];
  comparisons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- g('scoreVenue').textContent=venue.name+' · Lens '+venue.rank;
+ g('scoreVenue').replaceChildren(LensIdentity.heading(venue,true));
  g('scorePoints').textContent=sum(venue.p).toFixed(2)+' / 100';
  weights.forEach((row,i)=>{
    const cap=[35,40,25][i],points=sum(groups[i]);
@@ -194,3 +204,5 @@ function compareConference(button){
  g('scoreLink').textContent='See '+venue.name+'’s eight scores →';
 }
 comparisons.forEach(button=>button.onclick=()=>compareConference(button));
+
+compareConference(comparisons[0]);

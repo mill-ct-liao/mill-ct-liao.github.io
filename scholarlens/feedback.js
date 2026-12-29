@@ -4,7 +4,7 @@
   const status = box.querySelector('[role="status"]');
   const topic = box.querySelector('#topic');
   const body = box.querySelector('#message');
-  const address = box.querySelector('#contactAddress').textContent.trim();
+  const address = ['mill', 'ct', 'liao'].join('.') + '@' + ['gmail', 'com'].join('.');
   const copy = box.querySelector('#copyDraft');
 
   function draft() {
@@ -17,18 +17,18 @@
     const {subject, text} = draft();
     try {
       await navigator.clipboard.writeText(subject + '\r\n\r\n' + text);
-      status.textContent = 'Copied. Paste your message into an email to ' + address + '.';
+      status.textContent = 'Copied. Paste your message into your email app.';
     } catch {
       body.focus();
       body.select();
-      status.textContent = 'Copy the selected text and email it to ' + address + '.';
+      status.textContent = 'Copy the selected text and paste it into your email app.';
     }
   });
   form.addEventListener('input', () => { status.textContent = ''; });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const {subject, text} = draft();
-    status.textContent = 'Press Send in your email app. If nothing opened, copy the message and email it to ' + address + '.';
+    status.textContent = 'Review the draft and press Send in your email app.';
     location.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
   });
   form.hidden = false;

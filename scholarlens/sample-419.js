@@ -1393,7 +1393,7 @@ header strong{font-size:18px}
 #ppGrid .ppScene.ppGlobe{top:60cqi;height:32cqi}
 @container(max-width:205px){#ppGrid .ppTop{font-size:8px;letter-spacing:0}}
 
-</style>
+</style><link rel="stylesheet" href="venue.css?v=1">
 <section aria-label="Scholar Lens">
 <header><span class="icon" aria-hidden="true"><i></i><i></i><i></i></span><strong>ScholarLens</strong><span id="owner"></span><span id="cs" title="Scholar Lens 4.19.0 · Conference Passport">CS 4.19.0</span><span id="loaded" role="status"></span><button id="loadAction">Pause</button><button id="config" aria-expanded="false">Settings</button><button id="collapse" aria-label="Collapse panel" aria-expanded="true">−</button></header>
 <div id="message" role="status" hidden></div>
@@ -1614,7 +1614,8 @@ function scoreCard(body,venue,info,tags){
   const wrap=el(body,'div','paperTags');
   if(info.primary)wrap.append(paperMark(info.primary));
   el(wrap,'span','',info.primary?'Highest paper badge':'Additional recognition');
-  el(wrap,'small','',info.paper.join(' · '));
+  const extra=info.paper.filter(x=>x!==info.primary?.value);
+  if(extra.length)el(wrap,'small','',extra.join(' · '));
  }
  if(d){
   const names=[...(journal?['JCR percentile','JIF history']:['CSRankings','ICORE']),'CCF','Five-year h-index','Median citations','Lab participation','Repeat labs','Lab distribution'];
@@ -1642,8 +1643,8 @@ function scoreCard(body,venue,info,tags){
   const fl=fold('Frontier Labs'+(d.den?'  ·  '+share(d)+'   ('+num(d.hits)+' / '+num(d.den)+')':'  ·  9 / 200 sampled'));
   fl.classList.add('labFold');
   el(fl,'p','',d.den?num(d.n)+' records in the sample. Only records with usable affiliations enter the denominator. One paper can match several teams.':'JMLR has only a separate 200-article sample. No full-corpus rate is available.');
-  const tiles=el(fl,'div','labRows');
-  for(const [team,total] of Object.entries(d.labs).sort((a,b)=>b[1]-a[1]))el(tiles,'span','',team+'  ·  '+total);
+  fl.append(LensIdentity.labs(d.labs));
+  fl.open=!!Object.keys(d.labs).length;
   if(!d.hits&&d.den)el(fl,'p','','No matching team names in the available affiliations.');
   el(fl,'p','','Venue-level participation across 13 tracked industry labs. This does not imply that a lab co-authored this paper.');
   const methodology=fold('Scoring method & coverage');
@@ -1784,6 +1785,7 @@ function scan(){
    const field=ranked?meta[venue]?.area||'':'';
    if(kind==='conf')m=withFallback(source,m,saved);
    const proof=ranked?LensAnalytics.record(venue,source,saved?.track||m?.track):{};
+   if(kind==='conf')proof.venueYear=year;
    if(kind==='conf'&&year!==scholarYear)proof.editionNote='Conference year '+year+' from venue text · Scholar year '+(scholarYear||'unavailable');
    if(kind==='workshop')proof.primary={value:'Workshop',level:6,manual:!!saved};
    const award=kind==='workshop'?'Unspecified':saved?.award||m?.award,format=kind==='workshop'?'Unspecified':saved?.format||m?.format;
@@ -2178,9 +2180,14 @@ const roleNames={first:'First',last:'Last',middle:'Middle',solo:'Solo',unclear:'
 const rolePaint={first:'#008879',last:'#8551c9',middle:'#4275c4',solo:'#d89331',unclear:'#c1c8d1'};
 function openSources(venue,info,rank){
  const modal=g('proof'),body=g('sources');
- g('venueTitle').textContent=venue+' · Lens '+rank;
+
  body.replaceChildren();
  const tags=LensAnalytics.snapshot(venue);
+ const detail={...stats46[venue],...tags,ccf:info.omit?null:tags.ccf,name:venue,rank,area:meta[venue]?.area||'',journal:!!journals[venue]};
+ const edition=info.venueYear?editionLogo(venue,String(info.venueYear)):null;
+ g('venueTitle').replaceChildren(LensIdentity.heading(detail,false,edition));
+ const marks=LensIdentity.credentials(detail);
+ if(marks.childElementCount)body.append(marks);
  const line=scoreCard(body,venue,info,tags);
  if(info.omit)line('The Lens tier comes from the parent venue. This record does not receive a CCF badge.');
  if(tags.icore){
@@ -2926,7 +2933,7 @@ function editor(){
    const standard=rankOf(name);
    if(journals[name]&&LensAnalytics.explanation(name).includes('Editorial placement'))copy.append(create('small','Editorial placement · incomplete data'));
    copy.title=LensAnalytics.explanation(name);
-   const tier=create('b','Lens '+standard);tier.className='fixedTier';
+   const tier=LensIdentity.tier(standard);
    const see=create('button','View rating ↗');see.className='see';see.type='button';
    see.setAttribute('aria-label','View rating for '+name);
    see.onclick=e=>{e.preventDefault();e.stopPropagation();openSources(name,z,rankOf(name))};

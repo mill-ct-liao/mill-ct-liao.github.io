@@ -9,8 +9,10 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="/scholarlens/mark.svg?v=419">
 <link rel="apple-touch-icon" href="/scholarlens/icon128.png?v=419">
 <meta name="theme-color" content="#132748">
+<link rel="stylesheet" href="venue.css?v=1">
+<script defer src="identity.js?v=1"></script>
 <script defer src="catalog.js?v=419c"></script>
-<script defer src="ranking.js?v=419c"></script></head><body>
+<script defer src="ranking.js?v=419f"></script></head><body>
 <header class="wrap"><a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">ScholarLens</a>
 <nav><a href="./#preview">Live demo</a><a class="wide" href="./#labs">Frontier Labs</a><a href="#lookup">Venues</a><a class="wide" href="./#install">Install</a><a class="wide feedbackLink" href="./#feedback">Feedback</a><a id="coffee" aria-label="Buy me a coffee" title="Buy me a coffee" class="coffee" href="https://buymeacoffee.com/millctliao" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M2 22h18M6 2v2m4-2v2m4-2v2"/></svg><span>Buy me a coffee</span></a></nav></header>
 <main class="wrap essay">
@@ -22,7 +24,7 @@
 <div class="kicker">Venue catalog · 241 entries</div>
 <h2>Check a venue</h2>
 <div class="filters"><label>Find by name or field<input type="search" id="search" placeholder="Try ICLR or vision" autocomplete="off"></label><label>Venue<select id="venue"></select></label></div>
-<div id="quick"><button>ICLR</button><button>CVPR</button><button>ECCV</button><button>TPAMI</button><button>JMLR</button></div>
+<div id="quick"><button>ICLR</button><button>ICML</button><button>CVPR</button><button>ECCV</button><button>TPAMI</button><button>JMLR</button></div>
 <div id="result" aria-live="polite"></div>
 <noscript>Enable JavaScript to look up venues. The worked example and tier rules are below.</noscript>
 </section>
@@ -44,7 +46,7 @@
 <section><div class="kicker">S · A · B · C</div><h2>How a score becomes a tier</h2>
 <h3>Conferences</h3>
 <p>For the 15 calibrated conferences, Lens uses the cutoffs below. ICLR at 92.83 and CVPR at 88.69 both clear 65. NAACL at 64.02 falls in A.</p>
-<div class="thresholds"><div><b>S</b>65 or more</div><div><b>A</b>45 to &lt;65</div><div><b>B</b>25 to &lt;45</div><div><b>C</b>Below 25</div></div>
+<div class="thresholds"><div><b class="slMarks"><span class="sl-levelS">Lens S</span></b>65 or more</div><div><b class="slMarks"><span class="sl-levelA">Lens A</span></b>45 to &lt;65</div><div><b class="slMarks"><span class="sl-levelB">Lens B</span></b>25 to &lt;45</div><div><b class="slMarks"><span class="sl-levelC">Lens C</span></b>Below 25</div></div>
 <p>ECCV is missing the five-point repeat-lab component. Its known subtotal is 67.54 out of 95. Even the lower end of its possible range clears the S cutoff.</p>
 <h3>Journals</h3>
 <p>Lens orders 72 scored journals by score. In this release, positions 1–11 carry S, 12–29 carry A, 30–54 carry B and 55–72 carry C. For example, TIP earns S in sixth place with 64.99 points.</p>
