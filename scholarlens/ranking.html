@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Lens Ranking works | ScholarLens</title>
+<meta name="description" content="Explore 241 venue tiers, the eight scoring components and an ICLR example from ScholarLens 4.19.0.">
+<link rel="canonical" href="https://mill-ct-liao.github.io/scholarlens/ranking.html">
+<link rel="stylesheet" href="style.css?v=419c">
+<link rel="icon" type="image/png" sizes="32x32" href="/scholarlens/icon32.png?v=419">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/scholarlens/mark.svg?v=419">
+<link rel="apple-touch-icon" href="/scholarlens/icon128.png?v=419">
+<meta name="theme-color" content="#132748">
+<script defer src="catalog.js?v=419c"></script>
+<script defer src="ranking.js?v=419c"></script></head><body>
+<header class="wrap"><a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">ScholarLens</a>
+<nav><a href="./#preview">Live demo</a><a class="wide" href="./#labs">Frontier Labs</a><a href="#lookup">Venues</a><a class="wide" href="./#install">Install</a><a id="coffee" aria-label="Buy me a coffee" title="Buy me a coffee" class="coffee" href="https://buymeacoffee.com/millctliao" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M2 22h18M6 2v2m4-2v2m4-2v2"/></svg><span>Buy me a coffee</span></a></nav></header>
+<main class="wrap essay">
+<div class="kicker">Methodology · ScholarLens 4.19.0</div>
+<h1>How <em>Lens Ranking</em> works</h1>
+<p class="lead">ICLR and CVPR both carry an A from CCF and an A* from ICORE. Why does Lens give them different scores? Citation patterns and industry lab participation account for the difference. Both venues still earn Lens S.</p>
+<p>The same catalog of 165 conferences and 76 journals applies to every profile. Only S venues count toward “Top.” Author order, awards and Passport stamps never change a venue’s tier.</p>
+<section id="lookup">
+<div class="kicker">Venue catalog · 241 entries</div>
+<h2>Check a venue</h2>
+<div class="filters"><label>Find by name or field<input type="search" id="search" placeholder="Try ICLR or vision" autocomplete="off"></label><label>Venue<select id="venue"></select></label></div>
+<div id="quick"><button>ICLR</button><button>CVPR</button><button>ECCV</button><button>TPAMI</button><button>JMLR</button></div>
+<div id="result" aria-live="polite"></div>
+<noscript>Enable JavaScript to look up venues. The worked example and tier rules are below.</noscript>
+</section>
+<section id="method">
+<div class="kicker">Worked example · ICLR</div>
+<h2>Where the 92.83 points come from</h2>
+<p>Lens adds eight components in three groups. For ICLR, the first group earns every available point. The other two reflect differences among venues with the same external badges.</p>
+<div class="stack" aria-label="Maximum weights by group"><span>35</span><span>40</span><span>25</span></div>
+<h3 class="listings">External sources · 35 of 35</h3>
+<p>ICLR earns 10 points for inclusion in CSRankings, 15 for ICORE A* and 10 for CCF A. These are venue listings. A specific paper’s track still matters for eligibility.</p>
+<h3 class="citations">Citations · 36.09 of 40</h3>
+<p>The public five-year h-index for 2020–2024 contributes 17.94 points. Yearly median citations for 2021–2025 contribute 18.15. Each component is worth up to 20 points. Lens uses square-root scaling relative to the comparison pool, so extreme values have less influence.</p>
+<h3 class="labs">Frontier Labs · 21.75 of 25</h3>
+<p>Of 9,619 sampled ICLR records, 9,592 have usable affiliation information. Of those, 823 match at least one of the 13 tracked labs. That gives a venue share of 8.58% and 11.75 of 15 participation points after square-root scaling.</p>
+<p>Two further components contribute 5 points each for ICLR. Repeat labs appear in at least two years. Lab distribution accounts for differences in publishing volume by dividing each team’s venue count by its total in the comparison pool plus 20.</p>
+<p class="note">The total uses unrounded components. Adding the rounded group figures gives 92.84. The underlying values sum to 92.83 when rounded once.</p>
+<a href="./#labs" class="go">Compare where the 13 labs publish →</a>
+</section>
+<section><div class="kicker">S · A · B · C</div><h2>How a score becomes a tier</h2>
+<h3>Conferences</h3>
+<p>For the 15 calibrated conferences, Lens uses the cutoffs below. ICLR at 92.83 and CVPR at 88.69 both clear 65. NAACL at 64.02 falls in A.</p>
+<div class="thresholds"><div><b>S</b>65 or more</div><div><b>A</b>45 to &lt;65</div><div><b>B</b>25 to &lt;45</div><div><b>C</b>Below 25</div></div>
+<p>ECCV is missing the five-point repeat-lab component. Its known subtotal is 67.54 out of 95. Even the lower end of its possible range clears the S cutoff.</p>
+<h3>Journals</h3>
+<p>Lens orders 72 scored journals by score. In this release, positions 1–11 carry S, 12–29 carry A, 30–54 carry B and 55–72 carry C. For example, TIP earns S in sixth place with 64.99 points.</p>
+<p>Journal scores replace the two conference-specific sources with JCR percentile (15 points) and Journal Impact Factor history (10). CCF contributes up to 10 points. A earns 10, B earns 6.67, C earns 3.33 and an unmatched listing earns zero.</p>
+<p>Lens estimates a JCR percentile as <b>100 × [1 − (rank − 0.5) / category size]</b>. It takes the median across computer science categories, falling back to all available categories. The quartile badge uses the first selected category. Impact factor history averages yearly percentiles in the sample. Journal h-index values come from OpenAlex records.</p>
+<h3>Editorial placements</h3>
+<p>The other 150 conferences and four journals have editorial tiers. Placement can reflect external lists, field coverage and catalog allocations. Some entries show partial evidence. The catalog keeps their assigned tier even when a subtotal is available.</p>
+<p>JMLR, for example, carries an editorial S. Its separate sample of 200 articles includes nine lab matches. It lacks the coverage needed for a comparable venue-wide rate, so the lab comparison excludes it.</p>
+</section>
+<section><h2>Sources and coverage</h2>
+<p>This page uses the data bundled with <a href="ScholarLens-4.19.0.zip" download>ScholarLens v4.19.0</a>. Citation and lab samples cover 2021–2025, with the conference h-index window described above. External catalogs can change between releases.</p>
+<p><a href="https://csrankings.org/">CSRankings</a> · <a href="https://portal.core.edu.au/conf-ranks/?source=ICORE2026">ICORE 2026</a> · <a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml">CCF 2026</a> · <a href="https://github.com/hitfyd/ShowJCR/tree/4687a8f608f20aaf004299992f5d347dba009361">JCR 2025 public transcription</a> · <a href="https://openalex.org/">OpenAlex</a></p>
+<p>Use these labels to explore publication venues. They cannot establish the quality of a paper, the contribution of an author or a researcher’s affiliation.</p>
+<a class="go" href="./#preview">← Explore the interactive profile</a></section>
+</main>
+<footer class="wrap"><div>ScholarLens · An independent project by <a href="https://mill-ct-liao.github.io/">mill-ct-liao</a>.<br>No affiliation with Google or the venues shown. Logos belong to their respective owners.</div><div><a href="https://github.com/mill-ct-liao/ScholarLens">GitHub</a> · <a href="privacy.html">Privacy policy</a><br><a href="./">ScholarLens home</a></div>
+</footer>
+</body></html>
