@@ -288,12 +288,57 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .metadata:has(a:nth-of-type(2)) a:first-of-type { border: 0; padding: 0 }
 }
 
-/* Preserve the colour of the conference passport on a dark page. */
-.passport img {
+/* The original sample is also the fallback for browsers without CSS masks. */
+.passport > img {
   background-color: light-dark(transparent, #f8fafe);
   box-shadow: 0 0 0 3px light-dark(transparent, #f8fafe);
   border-radius: 3px;
 }
+/* ScholarLens 4.19.0 · three Royal-style landmark stamps for the home page. */
+.passport .stamp-row{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.1%;margin:0 auto 6px}
+.passport .ticket {position:relative;aspect-ratio:1 / 1.355;container-type:inline-size;display:grid;isolation:isolate;
+  --foil:linear-gradient(125deg,#c69047 0%,#ffe9ac 28%,#dfb265 44%,#fff0be 58%,#d3a152 73%,#ffe6a0);
+  --metal:#ebc582;
+
+  color:var(--metal);filter:drop-shadow(0 2px 3px #030b1744)}
+.passport .ticket::before{content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(125deg,var(--lit),var(--stock) 60%,color-mix(in srgb,var(--stock) 82%,#020614));
+ mask:radial-gradient(circle at 50% 0,transparent 1.72cqi,#000 1.97cqi) 0 0/6.25% 51% repeat-x,
+ radial-gradient(circle at 50% 100%,transparent 1.72cqi,#000 1.97cqi) 0 100%/6.25% 51% repeat-x;}
+.passport .ticket{mask:radial-gradient(circle at 0 50%,transparent 1.8px,#000 2.2px) 0 0/51% 4.54545% repeat-y,radial-gradient(circle at 100% 50%,transparent 1.8px,#000 2.2px) 100% 0/51% 4.54545% repeat-y}
+.passport .plate{position:absolute;inset:4.25cqi;display:block;border:1cqi solid transparent;
+ background:repeating-radial-gradient(ellipse 85% 80% at 50% -15%,transparent 0 3.15cqi,#f7dfa510 3.5cqi,transparent 4cqi) padding-box,
+ linear-gradient(127deg,var(--lit),var(--stock) 57%,color-mix(in srgb,var(--stock) 81%,#071323)) padding-box,var(--foil) border-box;
+ box-shadow:inset 0 0 0 1.5cqi var(--stock),inset 0 0 0 1.96cqi #dfbc7766}
+.passport .serial {position:absolute;left:5cqi;top:4.4cqi;font:600 6cqi/1 Arial;letter-spacing:.25cqi}
+.passport .medal{position:absolute;top:5cqi;left:50%;transform:translateX(-50%);width:47cqi;aspect-ratio:1;z-index:1;
+ border-radius:50%;border:.81cqi solid var(--metal);background:var(--stock);display:grid;place-items:center;
+ box-shadow:0 0 0 1.4cqi var(--stock),0 0 0 1.97cqi #ffe7a7b5}
+.passport .medal:before{content:"";position:absolute;inset:2.3cqi;border:.85cqi dotted #ffe5a6a6;border-radius:50%}
+.passport .medal:after{content:"✦";color:var(--metal);font:6cqi/1 Georgia;position:absolute;top:5.2cqi;left:0;right:0;text-align:center;text-shadow:0 29cqi currentColor}
+.passport .symbol{width:77%;height:auto;max-height:22cqi;object-fit:contain;aspect-ratio:auto;margin:0;border-radius:0;background:none;box-shadow:none;filter:url(#venue-ink)}
+.passport .symbol.eccv{filter:url(#skyline-ink);width:63%}
+.passport .scene{position:absolute;top:45cqi;left:2.5cqi;right:2.5cqi;height:45cqi;filter:brightness(1.07);background:var(--foil);mask:var(--place) center bottom /contain no-repeat}
+.passport .conference{position:absolute;top:94cqi;left:0;right:0;color:#ffe6ab;font:bold 11.8cqi/1.1 Georgia,serif;letter-spacing:-.22cqi}
+.passport .city{position:absolute;top:110cqi;left:0;right:0;color:#fff0d1;font:500 9.65cqi/1.1 Arial;letter-spacing:.2cqi}
+.passport .caption {display:block}
+.passport .ticket:last-child .scene {top:48.5cqi;height:41.5cqi}
+.passport .ticket:nth-child(2) .scene {top:46cqi;height:44cqi}
+.passport .ticket:first-child .scene {top:46.5cqi;height:43.5cqi}
+.passport .ticket:first-child .symbol {width:73%}
+@supports (width: 1cqi) and (mask: linear-gradient(black,black)) {
+@media screen {
+ :root[data-theme="dark"] .passport {margin-top:12px;max-width:356px}
+ :root[data-theme="dark"] .passport .stamp-row {display:grid}
+ :root[data-theme="dark"] .passport > img {display:none}
+}
+@media screen and (prefers-color-scheme: dark) {
+ :root:not([data-theme]) .passport {margin-top:12px;max-width:356px}
+ :root:not([data-theme]) .passport .stamp-row {display:grid}
+ :root:not([data-theme]) .passport > img {display:none}
+}
+}
+
 .venue img, .org-logo, .review-logo { border-radius: 3px }
 /* The manual override and the system setting use the same artwork.
    The default declarations also cover print and preserve existing light logos. */
