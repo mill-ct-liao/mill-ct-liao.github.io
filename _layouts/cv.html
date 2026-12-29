@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.data.profile.primary_name | escape }}</title>
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=navy1" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
+  <link rel="icon" href="{{ '/assets/images/ml-tab.svg' | relative_url }}?v=navy1" sizes="any" type="image/svg+xml">
+  <script>
+    try {
+      const mode = localStorage.getItem('mill-theme');
+      if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bar: light-dark(white, #101824);
+      --ink: light-dark(#112643, #eff5ff);
+      --accent: light-dark(#123e74, #a9cdff);
+      --rule: light-dark(#dce4ef, #33455c);
+    }
+    :root[data-theme="light"] { color-scheme: light }
+    :root[data-theme="dark"] { color-scheme: dark }
+    * { box-sizing: border-box }
+    body { margin: 0; background: light-dark(#edf2f8, #0b121c); color: var(--ink); font: 14px/1.4 'Helvetica Neue', Arial, sans-serif }
+    header { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--rule); background: var(--bar) }
+    .row, nav, a { display: flex; align-items: center }
+    .row { margin: auto; width: min(1150px,94%); height: 68px; gap: 18px }
+    a { color: var(--accent); text-decoration: none; min-height: 44px; font-weight: 600 }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    .home { width: 54px }
+    .home svg { width: 100%; fill: currentColor }
+    h1 { font: normal 23px/1.2 Georgia, serif; margin: 0; padding-left: 18px; border-left: 1px solid var(--rule) }
+    nav { margin-left: auto; gap: 24px }
+    .open:hover { text-decoration: underline; text-underline-offset: 4px }
+    .download { background: var(--accent); color: var(--bar); padding: 0 16px; border-radius: 7px; gap: 8px }
+    .download:hover { opacity: .87 }
+    .download svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+    object { display: block; width: 100%; height: calc(100vh - 69px); height: calc(100dvh - 69px); border: none }
+    .mobile-open { display: none }
+    .pages { margin: 20px auto; width: min(900px, 97%) }
+    .pages img { width: 100%; height: auto; display: block; background: white; box-shadow: 0 3px 14px #0002; margin-bottom: 18px }
+    @media (max-width: 650px) {
+      .row { width: 94%; height: 60px; gap: 10px }
+      .home { width: 37px }
+      h1 { font-size: clamp(15px, 4.6vw, 19px); padding-left: 10px }
+      .open { display: none }
+      .download { gap: 5px; font-size: 12px; padding: 0 9px }
+      .pages { margin: 10px auto }
+      .mobile-open { display: flex; justify-content: center; margin-bottom: 12px }
+      .pages img { margin-bottom: 10px }
+    }
+    @media (max-width: 365px) { .download svg { display: none } }
+    @media print { header { display: none } body { background: white } .pages, .pages img { width: 100%; margin: 0; box-shadow: none } }
+  </style>
+  {% if site.ga4_measurement_id %}
+  <script defer src="{{ '/assets/js/analytics.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-measurement-id="{{ site.ga4_measurement_id | escape }}"></script>
+  {% endif %}
+</head>
+<body>
+  {% assign pdf = '/assets/cv/' | append: page.pdf_stem | append: '.pdf' | relative_url %}
+  <header>
+    <div class="row">
+      <a href="{{ '/' | relative_url }}" class="home" aria-label="Mill Liao home"><svg viewBox="0 0 1330 620" aria-hidden="true"><path d="M16 3H317L493 363 673 3H1014V33Q906 35 906 123V509Q906 575 974 575H1086C1204 575 1252 501 1327 391L1266 617H603V587Q705 585 705 509V128L462 617H407L162 135V487Q162 582 285 587V617H2V587Q107 584 107 487V122Q107 39 16 34Z"/></svg></a>
+      <h1>{{ page.title }}</h1>
+      <nav aria-label="PDF actions">
+        <a class="open" href="{{ pdf }}?v=navy1" type="application/pdf">Open PDF</a>
+        <a class="download" href="{{ pdf }}?v=navy1" download="{{ page.pdf_stem }}.pdf" type="application/pdf">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+          Download PDF
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <!-- The SVGs are rendered from the same PDF. Keep every page scrollable
+         on mobile browsers that can display only the first embedded page. -->
+    <div class="pages">
+      {% for number in (1..page.sheets) %}
+      <img src="{{ '/assets/cv/preview/' | relative_url }}{{ page.pdf_stem }}-{{ number }}.svg" alt="{{ page.title }}, page {{ number }} of {{ page.sheets }}" width="595" height="842">
+      {% endfor %}
+    </div>
+    <a class="mobile-open" href="{{ pdf }}?v=navy1" type="application/pdf">Open original PDF</a>
+  </main>
+  <script>
+    if (navigator.pdfViewerEnabled && matchMedia('(min-width: 761px) and (pointer: fine)').matches) {
+      const viewer = document.createElement('object');
+      viewer.type = 'application/pdf';
+      viewer.data = document.querySelector('.open').href + '#view=FitH';
+      viewer.setAttribute('aria-label', document.title);
+      const pages = document.querySelector('.pages');
+      pages.replaceWith(viewer);
+      viewer.append(pages);
+    }
+  </script>
+</body>
+</html>

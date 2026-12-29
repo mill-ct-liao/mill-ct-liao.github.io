@@ -331,3 +331,47 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .theme svg { display: none }
   .theme, .theme select { width: auto; position: static; opacity: 1 }
 }
+/* Dark paper thumbnails only. Keep light mode, print and the full-size viewer unchanged. */
+.preview img[src$="/star-vl.webp"] { --plot: url(#plot-star-vl); }
+.preview img[src$="/spamem.webp"] { --plot: url(#plot-spamem); }
+.preview img[src$="/ahra.webp"] { --plot: url(#plot-ahra); }
+.preview img[src$="/reasoning-vla.webp"] { --plot: url(#plot-reasoning-vla); }
+.preview img[src$="/vigilant.webp"] { --plot: url(#plot-vigilant); }
+@media screen {
+  :root[data-theme="dark"] .preview {
+    min-width: 0;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr);
+    padding: 5px;
+    background: #1a2535;
+    border-color: #33455c;
+    overflow: hidden;
+  }
+  :root[data-theme="dark"] .preview img {
+    width: auto; height: auto; max-width: 100%; max-height: 118px;
+    filter: var(--plot, url(#plot-line));
+  }
+  :root[data-theme="dark"] .preview:is(:hover, :focus-visible) { border-color: var(--accent) }
+  @media (max-width: 570px) {
+    :root[data-theme="dark"] .preview img { max-height: 185px }
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .preview {
+    min-width: 0;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr);
+    padding: 5px;
+    background: #1a2535;
+    border-color: #33455c;
+    overflow: hidden;
+  }
+  :root:not([data-theme]) .preview img {
+    width: auto; height: auto; max-width: 100%; max-height: 118px;
+    filter: var(--plot, url(#plot-line));
+  }
+  :root:not([data-theme]) .preview:is(:hover, :focus-visible) { border-color: var(--accent) }
+  @media (max-width: 570px) {
+    :root:not([data-theme]) .preview img { max-height: 185px }
+  }
+}

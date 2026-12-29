@@ -1,0 +1,114 @@
+<!-- Only thumbnail ink is remapped. Preserve the original pixels inside the
+     photograph and heatmap rectangles, relative to the individual WebP files. -->
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+<defs>
+{% capture diagram_ink %}
+  <feColorMatrix in="SourceGraphic" type="matrix"
+    values=".388 -.920 -.270 0 .906
+            -.872 .474 -.412 0 .948
+            -.868 -.864 .932 0 1
+            0 0 0 1 0" result="tone"/>
+  <feComponentTransfer in="tone" result="diagram">
+    <feFuncR type="table" tableValues="0 .096 .248 .412 .540 .655 .745 .798 .87 .937 1"/>
+    <feFuncG type="table" tableValues="0 .10 .224 .399 .544 .661 .762 .81 .88 .944 1"/>
+    <feFuncB type="table" tableValues="0 .10 .21 .400 .548 .666 .765 .82 .89 .948 1"/>
+  </feComponentTransfer>
+{% endcapture %}
+<filter id="plot-line" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
+{{ diagram_ink }}
+</filter>
+<filter id="plot-star-vl" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
+{{ diagram_ink }}
+  <feFlood x="0.031944" y="0.140351" width="0.119444" height="0.162907" result="area0"/>
+  <feFlood x="0.705556" y="0.142857" width="0.104167" height="0.142857" result="area1"/>
+  <feFlood x="0.862500" y="0.142857" width="0.104167" height="0.142857" result="area2"/>
+  <feFlood x="0.013889" y="0.854637" width="0.069444" height="0.052632" result="area3"/>
+  <feMerge result="photoMask">
+    <feMergeNode in="area0"/>
+    <feMergeNode in="area1"/>
+    <feMergeNode in="area2"/>
+    <feMergeNode in="area3"/>
+  </feMerge>
+  <feComposite in="SourceGraphic" in2="photoMask" operator="in" result="photos"/>
+  <feComposite in="photos" in2="diagram" operator="over"/>
+</filter>
+<filter id="plot-spamem" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
+{{ diagram_ink }}
+  <feFlood x="0.118056" y="0.115274" width="0.093056" height="0.115274" result="area0"/>
+  <feFlood x="0.118056" y="0.244957" width="0.093056" height="0.115274" result="area1"/>
+  <feFlood x="0.118056" y="0.414986" width="0.093056" height="0.115274" result="area2"/>
+  <feFlood x="0.118056" y="0.544669" width="0.093056" height="0.121037" result="area3"/>
+  <feFlood x="0.118056" y="0.717579" width="0.093056" height="0.118156" result="area4"/>
+  <feFlood x="0.118056" y="0.847262" width="0.093056" height="0.115274" result="area5"/>
+  <feFlood x="0.220833" y="0.115274" width="0.093056" height="0.115274" result="area6"/>
+  <feFlood x="0.220833" y="0.244957" width="0.093056" height="0.115274" result="area7"/>
+  <feFlood x="0.220833" y="0.414986" width="0.093056" height="0.115274" result="area8"/>
+  <feFlood x="0.220833" y="0.544669" width="0.093056" height="0.121037" result="area9"/>
+  <feFlood x="0.220833" y="0.717579" width="0.093056" height="0.118156" result="area10"/>
+  <feFlood x="0.220833" y="0.847262" width="0.093056" height="0.115274" result="area11"/>
+  <feFlood x="0.325000" y="0.115274" width="0.093056" height="0.115274" result="area12"/>
+  <feFlood x="0.325000" y="0.244957" width="0.093056" height="0.115274" result="area13"/>
+  <feFlood x="0.325000" y="0.414986" width="0.093056" height="0.115274" result="area14"/>
+  <feFlood x="0.325000" y="0.544669" width="0.093056" height="0.121037" result="area15"/>
+  <feFlood x="0.325000" y="0.717579" width="0.093056" height="0.118156" result="area16"/>
+  <feFlood x="0.325000" y="0.847262" width="0.093056" height="0.115274" result="area17"/>
+  <feMerge result="photoMask">
+    <feMergeNode in="area0"/>
+    <feMergeNode in="area1"/>
+    <feMergeNode in="area2"/>
+    <feMergeNode in="area3"/>
+    <feMergeNode in="area4"/>
+    <feMergeNode in="area5"/>
+    <feMergeNode in="area6"/>
+    <feMergeNode in="area7"/>
+    <feMergeNode in="area8"/>
+    <feMergeNode in="area9"/>
+    <feMergeNode in="area10"/>
+    <feMergeNode in="area11"/>
+    <feMergeNode in="area12"/>
+    <feMergeNode in="area13"/>
+    <feMergeNode in="area14"/>
+    <feMergeNode in="area15"/>
+    <feMergeNode in="area16"/>
+    <feMergeNode in="area17"/>
+  </feMerge>
+  <feComposite in="SourceGraphic" in2="photoMask" operator="in" result="photos"/>
+  <feComposite in="photos" in2="diagram" operator="over"/>
+</filter>
+<filter id="plot-ahra" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
+{{ diagram_ink }}
+  <feFlood x="0.125828" y="0.068966" width="0.805740" height="0.762931" result="area0"/>
+  <feFlood x="0.940397" y="0.068966" width="0.022075" height="0.762931" result="area1"/>
+  <feMerge result="photoMask">
+    <feMergeNode in="area0"/>
+    <feMergeNode in="area1"/>
+  </feMerge>
+  <feComposite in="SourceGraphic" in2="photoMask" operator="in" result="photos"/>
+  <feComposite in="photos" in2="diagram" operator="over"/>
+</filter>
+<filter id="plot-reasoning-vla" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
+{{ diagram_ink }}
+  <feFlood x="0.088889" y="0.132184" width="0.112500" height="0.103448" result="area0"/>
+  <feFlood x="0.500000" y="0.143678" width="0.079167" height="0.206897" result="area1"/>
+  <feFlood x="0.554167" y="0.413793" width="0.079167" height="0.206897" result="area2"/>
+  <feFlood x="0.500000" y="0.689655" width="0.079167" height="0.206897" result="area3"/>
+  <feMerge result="photoMask">
+    <feMergeNode in="area0"/>
+    <feMergeNode in="area1"/>
+    <feMergeNode in="area2"/>
+    <feMergeNode in="area3"/>
+  </feMerge>
+  <feComposite in="SourceGraphic" in2="photoMask" operator="in" result="photos"/>
+  <feComposite in="photos" in2="diagram" operator="over"/>
+</filter>
+<filter id="plot-vigilant" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
+{{ diagram_ink }}
+  <feFlood x="0.036111" y="0.250000" width="0.097222" height="0.182927" result="area0"/>
+  <feMerge result="photoMask">
+    <feMergeNode in="area0"/>
+  </feMerge>
+  <feComposite in="SourceGraphic" in2="photoMask" operator="in" result="photos"/>
+  <feComposite in="photos" in2="diagram" operator="over"/>
+</filter>
+</defs>
+</svg>
