@@ -95,3 +95,8 @@
  .thresholds{display:grid;grid-template-columns:repeat(2,1fr)}
  #scoreCard .scoretop{gap:10px}
 }
+
+.slMarks .sl-levelN{background:#eff1f5;color:#4c5771;border:1px dashed #98a3b6;border-radius:6px}
+.slMarks span.sl-levelN::before{content:"";width:8px;height:8px;box-sizing:border-box;background:none;border:2px solid #7b899e;border-radius:50%;margin:0 3px 0 4px}
+
+.tierTable table{border-collapse:collapse;width:100%;text-align:left;font-size:clamp(13px,2vw,16px)}.tierTable td,.tierTable th{border-bottom:1px solid #dce5ef;padding:12px 4px}.tierTable th.slMarks{display:table-cell}.tierTable thead{background:#edf4fa}

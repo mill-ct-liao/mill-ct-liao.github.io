@@ -14,9 +14,9 @@ function showView(view) {
   choices.forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
   explain(selected);
   frame.title = selected.firstChild.textContent + ' · ScholarLens demo';
-  openLink.href = 'demo.html?v=5#' + view;
+  openLink.href = 'demo.html?v=422#' + view;
   // Change the query as well so the sample starts afresh when switching views.
-  frame.src = 'demo.html?v=5&view=' + view + '#' + view;
+  frame.src = 'demo.html?v=422&view=' + view + '#' + view;
 }
 choices.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 document.querySelectorAll('[data-show]').forEach(a=>a.addEventListener('click', () => showView(a.dataset.show)));
@@ -36,7 +36,7 @@ copy.addEventListener('click', async () => {
   setTimeout(() => label.textContent = 'Copy', 2500);
 });
 
-// Render the same signature as the extension with a fixed sample of 21 papers.
+// Render the same signature as the extension with a fixed sample of 27 papers.
 const g=id=>document.getElementById(id);
 const svgNS="http://www.w3.org/2000/svg";
 const papers=n=>n+(n===1?' paper':' papers');
@@ -130,7 +130,7 @@ function signature(mix,year,pool){
  if(parts.length>3)legend.append(create('span','+'+(parts.length-3)+' more'));
  ribbon(g('sigStrip'),parts);
 }
-const sample=[["CVPR", "2026"], ["EMNLP", "2026"], ["ECCV", "2026"], ["ECCV", "2026"], ["ICML", "2026"], ["ICML", "2026"], ["ICML", "2025"], ["CVPR", "2025"], ["CVPR", "2025"], ["CVPR", "2024"], ["ICML", "2024"], ["ACL", "2024"], ["ACL", "2024"], ["ICML", "2023"], ["CVPR", "2023"], ["CVPR", "2023"], ["CVPR", "2022"], ["ACL", "2022"], ["ICLR", "2022"], ["EMNLP", "2021"], ["EMNLP", "2021"]].map(([name,year])=>({year,area:lensCatalog.find(v=>v.name===name).area,ranked:true}));
+const sample=[["CVPR", "2026"], ["EMNLP", "2026"], ["ECCV", "2026"], ["ECCV", "2026"], ["ICML", "2026"], ["ICML", "2026"], ["ICML", "2025"], ["CVPR", "2025"], ["CVPR", "2025"], ["CVPR", "2024"], ["ICML", "2024"], ["ACL", "2024"], ["ACL", "2024"], ["ICML", "2023"], ["CVPR", "2023"], ["CVPR", "2023"], ["CVPR", "2022"], ["ACL", "2022"], ["ICLR", "2022"], ["EMNLP", "2021"], ["EMNLP", "2021"],["IJCAI","2025"],["TMLR","2025"],["TPAMI","2024"],["COLM","2025"],["ACML","2024"],["","2023"]].map(([name,year])=>({year,area:lensCatalog.find(v=>v.name===name)?.area,ranked:!!name}));
 const periods=['','2024','2025','2026'];
 function pickYear(year){
  for(const b of g('sigYears').children)b.setAttribute('aria-pressed',String(b.value===year));
@@ -196,7 +196,7 @@ function compareConference(button){
  g('scoreVenue').replaceChildren(LensIdentity.heading(venue,true));
  g('scorePoints').textContent=sum(venue.p).toFixed(2)+' / 100';
  weights.forEach((row,i)=>{
-   const cap=[35,40,25][i],points=sum(groups[i]);
+   const cap=[30,40,30][i],points=sum(groups[i]);
    row.querySelector('strong').textContent=points.toFixed(2)+' / '+cap;
    row.querySelector('i').style.setProperty('--pct',100*points/cap+'%');
  });
