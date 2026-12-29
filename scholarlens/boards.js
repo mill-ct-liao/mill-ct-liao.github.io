@@ -59,7 +59,8 @@
    const cell=(k,txt)=>{
      const td=make('td','col-'+k,txt);tr.append(td);return td;
    };
-   cell('rank',v.position==null?'—':String(v.position));
+   const rank=cell('rank',v.position==null?'—':String(v.position));
+   if(v.position==null)rank.classList.add('unplaced');
    const link=make('a','venueLink');
    const dest=new URLSearchParams(state);dest.set('venue',v.name);
    link.href='ranking.html?'+dest+'#lookup';
@@ -67,7 +68,7 @@
    const label=make('span','entryLabel');
    label.append(make('b','',v.name),make('small','',v.area));
    link.append(LensIdentity.mark(v.name),label);
-   cell('name').append(link);
+   const name=cell('name');name.append(link);
    cell('tier').append(LensIdentity.tier(v.rank));
    const score=cell('score');
    if(v.cal){
@@ -88,10 +89,21 @@
      }
      labs.append(icons);
    }
-   const grade=(k,text)=>{const e=cell(k,text||'—');if(!text)e.classList.add('absent')};
-   grade('ccf',v.ccf);
-   if(journal)grade('jcr',v.jcr?.[0]?.[1]);
-   else{grade('icore',v.icore);grade('cs',v.cs?'Listed':'')}
+   // Use the same badges as the venue detail page. The compact row wraps as a group.
+   const badges=[...LensIdentity.credentials(v).children];
+   const compact=make('span','slMarks compactRatings');
+   const grade=(k,prefix)=>{
+     const badge=badges.find(el=>el.textContent.startsWith(prefix));
+     const td=cell(k,badge?'':'—');
+     if(!badge){td.classList.add('absent');return}
+     const mark=make('span','slMarks boardBadge');
+     mark.append(badge);td.append(mark);
+     compact.append(badge.cloneNode(true));
+   };
+   grade('ccf','CCF ');
+   if(journal)grade('jcr','JCR ');
+   else{grade('icore','ICORE ');grade('cs','CSRankings')}
+   if(compact.childElementCount)name.append(compact);
    tr.onclick=e=>{
      if(e.target.closest('a')||getSelection()?.toString())return;
      if(e.ctrlKey||e.metaKey)window.open(link.href,'_blank','noopener');

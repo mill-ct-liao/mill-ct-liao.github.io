@@ -48,8 +48,12 @@
 .venueList .col-score{width:15%}
 .venueList .col-labs{width:17%;padding-left:2%}
 .venueList :is(.col-ccf,.col-icore,.col-jcr,.col-cs){text-align:center;width:7.5%;font-weight:600;font-size:13px}
-.venueList .col-cs{width:11%}
-.venueList .col-jcr{width:10%}
+.venueList .col-jcr{width:156px}
+.boardHero em{white-space:nowrap;font-style:italic;letter-spacing:-.04em}
+.venueList .compactRatings{display:none}
+.venueList .boardBadge{justify-content:center}
+.venueList .col-icore{width:8.5%}
+.venueList .col-cs{width:115px}
 .venueList .absent{color:#91a0b4;font-weight:400}
 .venueLink{display:flex;align-items:center;gap:13px;color:inherit;text-decoration:none}
 .venueLink .venueArt:not([hidden]){width:59px;height:37px;padding:3px;border:none;box-shadow:none;border-radius:5px}
@@ -91,7 +95,6 @@
  .venueList .col-labs{width:14%}
  .venueList .col-tier{width:13%}
  .venueList .col-score{width:14%}
- .venueList .col-cs{width:13%}
  .venueList th button{font-size:11px}
  .boardLabs{display:flex;margin-top:3px}
  .venueList .col-rank{width:6%}
@@ -109,93 +112,93 @@
  .boardFoot{align-items:start;flex-direction:column;gap:7px}
  .boards,.methodBand section{padding-block:44px}
 }
+@media(min-width:800px) and (max-width:1120px){
+ .venueList th,.venueList td{padding-inline:4px}
+ .venueList .col-ccf{width:61px}
+ .venueList .col-icore{width:76px}
+ .venueList .col-cs{width:106px}
+ .venueList .col-jcr{width:143px}
+ .venueList .boardBadge span{padding-inline:4px;font-size:10px}
+}
+@media(min-width:800px) and (max-width:970px){
+ .venueList .col-tier{width:86px}
+ .venueList .col-labs{width:91px}
+ .venueList .col-score{width:92px}
+ .venueList .col-rank{width:40px}
+}
 @media(max-width:799px){
  .tablePanel{border-radius:12px}
  .venueList,.venueList tbody{display:block}
- .venueList thead{display:none}
- .venueList tbody tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto auto;grid-template-areas:'rank name name name tier' 'score score score labs labs' 'ccf ccf ccf ccf ccf';column-gap:6px;row-gap:10px;position:relative;padding:13px 14px;border-bottom:1px solid var(--line);align-items:center}
- .venueList tbody tr:last-child{border:none}
- .venueList tbody tr td{border:0;width:auto;height:auto;padding:0;text-align:left}
- .venueList .col-rank{grid-area:rank;color:#475d7a}
- .venueList .col-rank:before{content:'#'}
- .venueList .col-name{grid-area:name}
- .venueList .col-tier{grid-area:tier}
- .venueList .col-score{grid-area:score;display:flex;gap:7px;align-items:center}
- .scoreNum{gap:4px;flex-wrap:nowrap}
- .col-score:before,.col-labs:before{font-size:11px;color:#516580;font-weight:500}
- .col-score:before{content:'Score'}
- .col-labs:before{content:'Labs'}
- .lensRail{margin:0;width:55px;flex-shrink:1;min-width:0}
- .venueList .col-labs{grid-area:labs;display:flex;align-items:center;gap:6px}
- .labPct{width:auto}
- .boardLabs{margin:0}
- .venueList tbody tr .col-ccf{grid-area:ccf}
- .venueList tbody tr .col-icore,.venueList tbody tr .col-jcr{grid-area:ccf;justify-self:center}
- .venueList tbody tr .col-cs{grid-area:ccf;justify-self:end}
- .venueList tbody tr td:is(.col-ccf,.col-icore,.col-jcr,.col-cs){font-size:11px;line-height:1.4}
- .col-ccf:before{content:'CCF '}
- .col-icore:before{content:'ICORE '}
- .col-cs:before{content:'CSRankings '}
- .col-jcr:before{content:'JCR '}
- .venueList tbody tr td:before{color:var(--muted);font-weight:400}
- .boardInfo{flex-wrap:wrap;gap:6px 10px;font-size:12px}
+ .venueList thead,.venueList td:is(.col-ccf,.col-icore,.col-jcr,.col-cs){display:none}
+ .venueList tbody tr{
+  display:grid;grid-template-columns:25px minmax(0,1fr) auto;
+  grid-template-areas:'rank name score' 'rank name tier' 'badges badges labs';
+  gap:4px 10px;padding:15px 16px;align-items:center;border-bottom:1px solid var(--line)
+ }
+ .venueList tbody tr:last-child{border:0}
+ .venueList tbody tr td[class]{border:0;width:auto;height:auto;padding:0;min-width:0}
+ .venueList .col-rank{grid-area:rank;font-size:12px;text-align:left}
+ .venueList .col-rank:not(.unplaced):before{content:'#'}
+ .venueList .col-name{display:contents}
+ .venueLink{grid-area:name;min-width:0;gap:8px}
+ .venueLink .venueArt:not([hidden]){width:46px;height:34px}
+ .entryLabel{min-width:0}
+ .entryLabel b{font-size:16px}
+ .entryLabel small{font-size:12px}
+ .venueList .col-tier{grid-area:tier;justify-self:end}
+ .venueList .col-score{grid-area:score;justify-self:end}
+ .scoreNum{font-size:18px;gap:4px;flex-direction:row-reverse;justify-content:flex-start}
+ .flag{font-size:11px}
+ .scoreNum:not(:has(.flag)):after{content:"Score";font-size:11px;color:var(--muted);font-weight:400}
+ .venueList .compactRatings{grid-area:badges;display:flex;gap:5px;margin-top:6px}
+ .venueList .col-labs{grid-area:labs;display:flex;align-items:center;gap:5px;justify-self:end;margin-top:6px}
+ .col-labs:before{content:'Labs';color:var(--muted);font-size:12px}
+ .labPct{width:auto;font-size:13px}
+ .boardLabs,.lensRail{display:none}
+ .boardInfo{flex-wrap:wrap;gap:4px 10px;font-size:12px;margin:9px 1px}
+ .boardInfo button{order:3}
  .mobileSort{display:flex;align-items:center;gap:2px;margin-left:auto}
- .mobileSort select{color:var(--blue);font-weight:600;background:transparent;border:0;max-width:115px;font-size:12px;padding:6px 0}
+ .mobileSort select{color:var(--blue);font-weight:600;background:transparent;border:0;max-width:115px;font-size:12px;padding:8px 0}
  .boardSearch input,.boardTools select{font-size:16px}
  .boardTools{gap:8px}
- .venueLink .venueArt:not([hidden]){width:46px;height:34px}
 }
 @media(max-width:640px){
- .boardTools{grid-template-columns:1fr 1fr}
  .boardTypes,.boardTiers{grid-column:1/-1}
  .boardTypes button{padding-inline:4px}
  .boardTiers button{min-width:0}
- .boardTools select{padding:0 5px}
- .boardSearch{padding-inline:8px;gap:5px}
- .boardSearch input::placeholder{font-size:13px}
+ .boardTools select{padding:0 6px}
+ .boardSearch{padding-inline:9px;gap:5px}
+ .boardSearch input::placeholder{font-size:14px}
  .boardTiers button,.boardTypes button{padding-block:10px}
- .boardHero h2{font-size:30px}
+ .boardHero h2{font-size:clamp(24px,7.7vw,34px)}
  .boardFoot{font-size:12px}
  .boardFoot a{font-size:15px}
  .allBoard{padding-top:30px}
- .venueList tbody tr{padding:12px 10px;column-gap:4px;grid-template-columns:28px minmax(0,1fr) auto auto auto}
- .venueLink{gap:5px}
- .venueList .slMarks span[class^=sl-level]{font-size:10px;padding-right:5px;gap:1px}
- .venueList .slMarks span[class^=sl-level]:before{width:18px}
- .boardLabs .teamIcon{width:13px;height:13px}
- .lensRail{width:32px}
- .flag{font-size:10px}
+ .venueList tbody tr{padding:13px 12px;column-gap:7px}
+ .venueList .slMarks span[class^=sl-level]{padding-right:5px;gap:2px}
+ .venueList .slMarks span[class^=sl-level]:before{width:20px}
+ .venueLink{gap:6px}
+ .venueLink .venueArt:not([hidden]){width:39px;padding:0}
+ .venueList .compactRatings span{padding-inline:5px}
  .returnLinks a{font-size:12px}
 }
-@media(max-width:420px){
- .boardLabs .teamIcon:nth-child(n+3){display:none}
- .lensRail{display:none}
- .boardInfo button{order:3}
- .boardSearch svg{display:none}
- .boardSearch input::placeholder{font-size:12px}
-}
-@media(max-width:360px){
- .boardLabs,.venueLink .venueArt:not([hidden]){display:none}
- .venueList tbody tr{padding-inline:7px}
- .boardTypes span{margin-left:1px;font-size:10px}
+@media(max-width:389px){
+ .venueList tbody tr{padding-inline:9px;column-gap:5px}
+ .venueList .compactRatings{gap:3px}
+ .venueList .compactRatings span{font-size:10px;padding-inline:3px;letter-spacing:0}
+ .boardTypes span{margin-left:1px;font-size:11px}
  .boardTypes button{font-size:13px}
- .boardSearch input::placeholder{font-size:11px}
+ .boardSearch input::placeholder{font-size:13px}
+ .boardInfo{gap:4px;font-size:11px}
  .returnLinks{gap:6px}
  .returnLinks a{font-size:11px}
+ .entryLabel b{font-size:15px}
 }
-@media(max-width:799px){
- .venueList tbody tr{grid-template-columns:32px minmax(0,1fr) auto auto auto}
- .venueList tbody tr td[class]{display:flex;align-items:center;min-width:0;width:auto}
- .venueList tbody tr td:is(.col-ccf,.col-icore,.col-jcr,.col-cs){gap:4px;white-space:nowrap}
- .venueList tbody tr .col-ccf{justify-self:start}
- .venueList tbody tr .col-jcr{justify-self:end}
- .venueList tbody tr .col-labs,.venueList tbody tr .col-tier{justify-content:flex-end}
- .venueList tbody tr .col-score,.venueList tbody tr .col-labs,.venueList tbody tr .col-tier{min-width:max-content}
- .venueList tbody tr .col-name .venueLink,.entryLabel{min-width:0}
- .venueList tbody tr .col-name .venueLink{width:100%}
- .venueList tbody tr td.col-score{grid-column:1/4}
- .venueList tbody tr .col-name{grid-column:2/5}
- .venueList tbody tr td.col-ccf:before,.venueList tbody tr td.col-icore:before,.venueList tbody tr td.col-jcr:before,.venueList tbody tr td.col-cs:before{color:#64748c}
+@media(max-width:349px){
+ .venueLink .venueArt:not([hidden]){display:none}
+ .boardSearch svg{display:none}
+ .venueList .col-labs{flex-direction:column;gap:0;align-items:flex-end;line-height:1.1}
+ .mobileSort select{max-width:99px}
 }
 #lookup .otherVenue{margin-top:24px;border-top:1px solid var(--line)}
 #lookup .otherVenue summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--blue)}
