@@ -1,0 +1,41 @@
+# Chronological order. Publication counts come from the accepted papers on the homepage.
+- venue: ICML
+  year: 2026
+  city: Seoul
+  landmark: Gyeongbokgung and N Seoul Tower
+  artwork: kr-seoul
+  stock: "#103653"
+  lit: "#254e76"
+  stamp: "#164979"
+  tint: "#d3e6f9"
+  etch: "#235e97"
+- venue: ECCV
+  year: 2026
+  city: Malmö
+  landmark: Turning Torso and Øresund Bridge
+  artwork: se-malmo
+  stock: "#083d3b"
+  lit: "#185953"
+  stamp: "#07574f"
+  tint: "#ccece3"
+  etch: "#117363"
+- venue: EMNLP
+  year: 2026
+  city: Budapest
+  landmark: Hungarian Parliament Building
+  artwork: hu-budapest
+  stock: "#402249"
+  lit: "#60375d"
+  stamp: "#703455"
+  tint: "#f3dce7"
+  etch: "#954468"
+- venue: ICLR
+  year: 2027
+  city: San Francisco
+  landmark: Golden Gate Bridge
+  artwork: us-san-francisco
+  stock: "#192858"
+  lit: "#334885"
+  stamp: "#293976"
+  tint: "#dce1ff"
+  etch: "#4359a3"

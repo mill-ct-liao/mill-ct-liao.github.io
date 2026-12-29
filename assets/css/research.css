@@ -288,15 +288,9 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
   .metadata:has(a:nth-of-type(2)) a:first-of-type { border: 0; padding: 0 }
 }
 
-/* The original sample is also the fallback for browsers without CSS masks. */
-.passport > img {
-  background-color: light-dark(transparent, #f8fafe);
-  box-shadow: 0 0 0 3px light-dark(transparent, #f8fafe);
-  border-radius: 3px;
-}
-/* ScholarLens 4.19.0 · three Royal-style landmark stamps for the home page. */
-.passport .stamp-row{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.1%;margin:0 auto 6px}
-.passport .ticket {position:relative;aspect-ratio:1 / 1.355;container-type:inline-size;display:grid;isolation:isolate;
+/* Conference Passport. Browsers without masks show the text summary. */
+.passport .stamp-row{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 auto 9px;max-width:480px}
+.passport .ticket {position:relative;aspect-ratio:1 / 1.51;container-type:inline-size;display:grid;isolation:isolate;
   --foil:linear-gradient(125deg,#c69047 0%,#ffe9ac 28%,#dfb265 44%,#fff0be 58%,#d3a152 73%,#ffe6a0);
   --metal:#ebc582;
 
@@ -319,24 +313,40 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
 .passport .symbol{width:77%;height:auto;max-height:22cqi;object-fit:contain;aspect-ratio:auto;margin:0;border-radius:0;background:none;box-shadow:none;filter:url(#venue-ink)}
 .passport .symbol.eccv{filter:url(#skyline-ink);width:63%}
 .passport .scene{position:absolute;top:45cqi;left:2.5cqi;right:2.5cqi;height:45cqi;filter:brightness(1.07);background:var(--foil);mask:var(--place) center bottom /contain no-repeat}
-.passport .conference{position:absolute;top:94cqi;left:0;right:0;color:#ffe6ab;font:bold 11.8cqi/1.1 Georgia,serif;letter-spacing:-.22cqi}
-.passport .city{position:absolute;top:110cqi;left:0;right:0;color:#fff0d1;font:500 9.65cqi/1.1 Arial;letter-spacing:.2cqi}
-.passport .caption {display:block}
-.passport .ticket:last-child .scene {top:48.5cqi;height:41.5cqi}
+.passport .conference{position:absolute;top:94cqi;left:0;right:0;color:#ffe6ab;font:bold 12.75cqi/1.1 Georgia,serif;letter-spacing:-.28cqi;white-space:nowrap}
+.passport .city{position:absolute;top:110.5cqi;left:0;right:0;white-space:nowrap;color:#fff0d1;font:500 10.25cqi/1.1 Arial;letter-spacing:.2cqi}
+@media screen{
+.passport .ticket:nth-child(4) .symbol {width:76%}
+.passport .papers {position:absolute;top:125.5cqi;left:0;right:0;font:600 9.5cqi/1.18 Arial;display:flex;align-items:center;justify-content:center;gap:4cqi}
+.passport .papers:before,.passport .papers:after{content:'';width:10cqi;height:.8cqi;background:currentColor;opacity:.6}
+.passport .caption {display:flex;justify-content:center;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;line-height:1.4;}
+.passport .caption b{color:var(--accent);font-weight:600}
+.passport .caption .arrow{width:10px;height:10px}
+.passport .ticket:not(.first){--metal:#d1e6ff}
+.passport .ticket:not(.first) .plate{--foil:linear-gradient(128deg,#b3c7d9,#fff7de,#a2bfd7)}
+.passport .ticket .scene{--foil:linear-gradient(132deg,#ffe6a8,#deb674 42%,#ffe5a6)}
+:root[data-theme="light"] .passport .first .plate{border-color:#b7893e}
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .passport .first .plate{border-color:#b7893e} }
+@container (max-width:360px){.passport .stamp-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px;gap:12px}}
+@media(max-width:520px){.passport .stamp-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px;gap:12px}}
+}
+@container (max-width:311px){
+.passport .caption {row-gap:2px}
+.passport .caption b {flex-basis:100%}
+.passport .caption b+span {display:none}
+}
+.passport .ticket:nth-child(3) .scene {top:48.5cqi;height:41.5cqi}
 .passport .ticket:nth-child(2) .scene {top:46cqi;height:44cqi}
 .passport .ticket:first-child .scene {top:46.5cqi;height:43.5cqi}
 .passport .ticket:first-child .symbol {width:73%}
-/* Both themes share the same stamp dimensions. The image remains the fallback. */
+/* Both themes share the same stamp dimensions. */
 @supports (width: 1cqi) and (mask: linear-gradient(black,black)) {
   @media screen {
-    .passport { margin-top: 12px; max-width: 356px }
-    .passport > img { display: none }
+    .passport { margin-top: 12px; max-width: 100%; container-type: inline-size }
     .passport .stamp-row { display: grid }
   }
   @media screen {
-    :root[data-theme="light"] .passport .ticket { --stamp:#164979; --tint:#d3e6f9; --etch:#235e97; filter:none; color:var(--stamp) }
-    :root[data-theme="light"] .passport .ticket:nth-child(2) { --stamp:#07574f; --tint:#ccece3; --etch:#117363 }
-    :root[data-theme="light"] .passport .ticket:nth-child(3) { --stamp:#703455; --tint:#f3dce7; --etch:#954468 }
+    :root[data-theme="light"] .passport .ticket { filter:none; color:var(--stamp) }
     :root[data-theme="light"] .passport .ticket::before { background:color-mix(in srgb,var(--tint) 82%,var(--etch)) }
     :root[data-theme="light"] .passport .plate {
       border-color:color-mix(in srgb,var(--etch) 77%,white);
@@ -356,9 +366,7 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
     :root[data-theme="light"] .passport .city {font-weight:600;letter-spacing:.18cqi}
   }
   @media screen and (prefers-color-scheme: light) {
-    :root:not([data-theme]) .passport .ticket { --stamp:#164979; --tint:#d3e6f9; --etch:#235e97; filter:none; color:var(--stamp) }
-    :root:not([data-theme]) .passport .ticket:nth-child(2) { --stamp:#07574f; --tint:#ccece3; --etch:#117363 }
-    :root:not([data-theme]) .passport .ticket:nth-child(3) { --stamp:#703455; --tint:#f3dce7; --etch:#954468 }
+    :root:not([data-theme]) .passport .ticket { filter:none; color:var(--stamp) }
     :root:not([data-theme]) .passport .ticket::before { background:color-mix(in srgb,var(--tint) 82%,var(--etch)) }
     :root:not([data-theme]) .passport .plate {
       border-color:color-mix(in srgb,var(--etch) 77%,white);
