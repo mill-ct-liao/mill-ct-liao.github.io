@@ -196,7 +196,8 @@ function compareConference(button){
  g('scoreVenue').replaceChildren(LensIdentity.heading(venue,true));
  g('scorePoints').textContent=sum(venue.p).toFixed(2)+' / 100';
  weights.forEach((row,i)=>{
-   const cap=[30,40,30][i],points=sum(groups[i]);
+   const cap=(venue.journal?[35,40,25]:[30,40,30])[i],points=sum(groups[i]);
+   if(i===0)row.querySelector('small').textContent=venue.journal?'JCR percentile, JIF history and CCF':'CSRankings, ICORE and CCF';
    row.querySelector('strong').textContent=points.toFixed(2)+' / '+cap;
    row.querySelector('i').style.setProperty('--pct',100*points/cap+'%');
  });

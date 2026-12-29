@@ -17,18 +17,20 @@
 <link rel="stylesheet" href="venue.css?v=422">
 <script defer src="identity.js?v=422"></script>
 <script defer src="catalog.js?v=422"></script>
-<script defer src="preview.js?v=422"></script>
+<script defer src="preview.js?v=422r"></script>
 <script defer src="feedback.js?v=419f"></script>
 <script defer src="analytics.js?v=2" data-stream="G-LNBT7878HP"></script>
+<link rel="stylesheet" href="boards.css?v=1">
+<script defer src="boards.js?v=1"></script>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">ScholarLens</a>
-<nav><a href="#preview">Live demo</a><a class="wide" href="#labs">Frontier Labs</a><a href="#ranking"><span class="wide">Lens </span>Ranking</a><a class="wide" href="#install">Install</a><a class="wide feedbackLink" href="#feedback">Feedback</a><a id="coffee" aria-label="Buy me a coffee" title="Buy me a coffee" class="coffee" href="https://buymeacoffee.com/millctliao" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M2 22h18M6 2v2m4-2v2m4-2v2"/></svg><span>Buy me a coffee</span></a></nav></header>
+<nav><a href="#preview">Live demo</a><a class="wide" href="#labs">Frontier Labs</a><a href="rankings.html"><span class="wide">Lens </span>Ranking</a><a class="wide" href="#install">Install</a><a class="wide feedbackLink" href="#feedback">Feedback</a><a id="coffee" aria-label="Buy me a coffee" title="Buy me a coffee" class="coffee" href="https://buymeacoffee.com/millctliao" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M2 22h18M6 2v2m4-2v2m4-2v2"/></svg><span>Buy me a coffee</span></a></nav></header>
 <main>
 <div class="hero wrap">
  <div><div class="kicker"><i></i> Chrome extension &nbsp; / &nbsp; Computer science</div>
  <h1>Google Scholar<br><em>at a glance.</em></h1>
- <p class="intro">Explore a researcher’s fields and conference history on Google Scholar. Compare venue ratings and see <a href="#labs">where frontier AI labs publish</a>.</p>
+ <p class="intro">Explore a researcher’s fields and conference history on Google Scholar. Compare <a href="#ranking">venue ratings</a> and see <a href="#labs">where frontier AI labs publish</a>.</p>
  <!-- Once the listing is public, remove hidden from the store link below. -->
  <div class="actions"><a class="button" id="download-hero" href="ScholarLens-4.22.0.zip" download><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download ZIP</a><a class="how" href="#preview">Try the demo ↓</a></div>
  <div hidden id="store-listing"><a href="https://chromewebstore.google.com/detail/fbeoocfjofdoipknhfgcbpkcdkhnchfi">View on Chrome Web Store</a></div>
@@ -56,6 +58,56 @@
  <iframe id="screen" src="demo.html?v=422#passport" title="Conference Passport · ScholarLens demo" loading="lazy"></iframe>
  <noscript><a href="demo.html">Open the demo with JavaScript enabled</a></noscript>
  </figure>
+</section></div>
+<section class="wrap boards miniBoard" id="ranking" aria-labelledby="boardTitle">
+<div class="boardHero"><div><div class="kicker">ScholarLens · 2021–2025 <span class="beta">Beta</span></div>
+<h2 id="boardTitle">Explore Lens Rankings</h2>
+<p>Compare 179 conferences and 76 journals by Lens score and Frontier Labs participation.</p></div><a class="go allRankings" href="rankings.html">View full rankings →</a></div>
+<div id="boardApp" hidden>
+<div class="boardTools">
+ <div class="boardTypes" role="group" aria-label="Venue type"><button data-group="conferences" aria-pressed="true">Conferences <span>179</span></button><button data-group="journals" aria-pressed="false">Journals <span>76</span></button></div>
+ <label class="boardSearch"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 6 6"/></svg><input id="boardQuery" type="search" autocomplete="off" aria-label="Search by venue or field" placeholder="Search venues or fields"></label>
+ <select id="boardArea" aria-label="Research field"><option value="">All fields</option></select>
+ <div class="boardTiers" role="group" aria-label="Lens tiers"><button data-tier="" aria-pressed="true">All</button><button aria-label="Lens S" data-tier="S" aria-pressed="false">S</button><button aria-label="Lens A" data-tier="A" aria-pressed="false">A</button><button aria-label="Lens B" data-tier="B" aria-pressed="false">B</button><button aria-label="Lens C" data-tier="C" aria-pressed="false">C</button><button aria-label="Lens N" data-tier="N" aria-pressed="false">N</button></div>
+</div>
+<div class="boardInfo"><span id="boardCount" role="status"></span><button id="resetRank" hidden>Reset filters</button><label class="mobileSort">Sort <select id="phoneSort" aria-label="Sort by"></select></label></div>
+<div class="tablePanel">
+<table class="venueList" aria-labelledby="boardTitle"><thead><tr id="boardCols"></tr></thead><tbody id="boardRows"></tbody></table>
+<div id="noVenues" hidden><b>No matches in this list.</b> Try another name, field or venue type.</div></div>
+<div class="boardFoot"><div id="boardNote"></div><a class="allRankings" href="rankings.html">View full rankings →</a></div>
+</div><noscript><a class="go" href="rankings.html">Browse all 255 venues →</a></noscript></section>
+<div class="band methodBand"><section class="wrap split" id="scoring" aria-labelledby="rankTitle">
+ <div><div class="kicker">Lens Ranking · Methodology</div>
+ <h2 id="rankTitle">How Lens Ranking works</h2>
+ <p>What separates two venues with the same CCF grade? Lens combines eight measures into a score out of 100. Switch between examples to see how the points add up.</p>
+ <p>For conferences, external rankings carry 30 points, citations 40 and Frontier Labs 30. For journals, the weights are 35, 40 and 25. Each group has its own tier thresholds.</p>
+ <p>Lab participation measures how often researchers from 13 tracked teams publish at a venue. It says nothing about the authors of an individual paper.</p>
+ <a class="go" href="ranking.html#method">Read the method and tier thresholds →</a></div>
+ <div class="example breakdown">
+ <div class="kicker">Score breakdown · out of 100</div>
+ <div role="group" id="compareScores" aria-label="Compare venue scores"><button aria-pressed="true">ICLR</button><button aria-pressed="false">CVPR</button><button aria-pressed="false">ICML</button><button aria-pressed="false">TPAMI</button></div>
+ <div id="scoreCard" aria-live="polite" aria-atomic="true">
+ <div class="scoretop"><strong id="scoreVenue">ICLR · Lens S</strong><strong id="scorePoints">92.18 / 100</strong></div>
+ <div class="weight listings"><b>External rankings</b><strong>30.00 / 30</strong><i style="--pct:100%"></i><small>CSRankings, ICORE and CCF</small></div>
+ <div class="weight citations"><b>Citations</b><strong>36.09 / 40</strong><i style="--pct:90.22%"></i><small>Five-year h-index and yearly median citations</small></div>
+ <div class="weight labs"><b>Frontier Labs</b><strong>26.09 / 30</strong><i style="--pct:86.98%"></i><small>Participation, repeat labs and distribution</small></div>
+ <small>Lens adds all eight values before rounding.</small><br>
+ <a id="scoreLink" class="go" href="ranking.html?venue=ICLR#lookup">See ICLR’s eight scores →</a></div>
+ </div>
+</section></div>
+<div class="band"><section class="wrap split" id="labs">
+ <div><div class="kicker">Frontier Labs · 2021–2025</div><h2>Where do frontier AI labs publish?</h2>
+ <p>NeurIPS leads by paper count in this sample. ICLR has fewer matches but a higher share of papers with a tracked lab. Choose a team to see where its work appears.</p>
+ <div id="teamLogos" role="group" aria-label="Filter venues by lab"></div>
+ <p>We track 13 industry labs across 254 venues with usable affiliation data. A paper with two tracked labs counts once in the combined total. The lab badge describes the venue. It says nothing about who co-authored a specific paper.</p>
+ <a class="go" href="demo.html?v=422#labs">See ICLR’s lab breakdown →</a></div>
+ <div class="example labChart">
+ <div class="filters"><label>Research team<select id="team"><option value="">All 13 labs</option></select></label><label>Sort by<select id="sort"><option value="hits">Paper count</option><option value="share">Venue share</option></select></label></div>
+ <div class="charthead"><span>Venue</span><span>Matches / usable</span><span>Share</span></div>
+ <div id="bars" aria-live="polite"></div>
+ <div class="chartnav"><button id="prev" aria-label="Previous venues">←</button><span id="range"></span><button id="next" aria-label="Next venues">→</button></div>
+ <p>Share counts matching papers among papers with usable affiliations at each venue. Small samples can give high percentages.</p>
+ </div>
 </section></div>
 <section class="wrap split" id="signature">
  <div><div class="kicker">Research Signature</div><h2>What colors the banner?</h2>
@@ -95,25 +147,11 @@
 </div>
  <a class="go" href="demo.html?v=422#editions">See all seven sample papers at CVPR →</a>
 </section>
-<div class="band"><section class="wrap split" id="labs">
- <div><div class="kicker">Frontier Labs · 2021–2025</div><h2>Where do frontier AI labs publish?</h2>
- <p>NeurIPS leads by paper count in this sample. ICLR has fewer matches but a higher share of papers with a tracked lab. Choose a team to see where its work appears.</p>
- <div id="teamLogos" role="group" aria-label="Filter venues by lab"></div>
- <p>We track 13 industry labs across 254 venues with usable affiliation data. A paper with two tracked labs counts once in the combined total. The lab badge describes the venue. It says nothing about who co-authored a specific paper.</p>
- <a class="go" href="demo.html?v=422#labs">See ICLR’s lab breakdown →</a></div>
- <div class="example labChart">
- <div class="filters"><label>Research team<select id="team"><option value="">All 13 labs</option></select></label><label>Sort by<select id="sort"><option value="hits">Paper count</option><option value="share">Venue share</option></select></label></div>
- <div class="charthead"><span>Venue</span><span>Matches / usable</span><span>Share</span></div>
- <div id="bars" aria-live="polite"></div>
- <div class="chartnav"><button id="prev" aria-label="Previous venues">←</button><span id="range"></span><button id="next" aria-label="Next venues">→</button></div>
- <p>Share counts matching papers among papers with usable affiliations at each venue. Small samples can give high percentages.</p>
- </div>
-</section></div>
 <section class="wrap split" id="ratings">
  <div><div class="kicker">Venue ratings</div><h2>Read the badges on an ICLR paper</h2>
  <p>Each badge answers a different question. ScholarLens puts conference lists, journal rankings and its own tier side by side. Select a venue badge on a paper to check the sources.</p>
  <p>For journals, you can also see JCR quartiles and estimated percentile bands where available.</p>
- <a class="go" href="#ranking">See how the points add up ↓</a></div>
+ <a class="go" href="#scoring">See how the points add up ↑</a></div>
  <div class="example badges"><a class="paperExample" href="ranking.html?venue=ICLR#lookup"><span class="kicker">ICLR · Regular paper</span></a>
  <dl><dt><span class="slMarks"><span class="sl-levelS">Lens S</span></span></dt><dd>ScholarLens places ICLR in its highest tier with 92.18 out of 100.</dd>
  <dt><span class="slMarks"><span class="sl-gold">ICORE A*</span></span></dt><dd>The conference grade in the 2026 ICORE snapshot.</dd>
@@ -121,24 +159,6 @@
  <dt><span class="slMarks"><span class="sl-csr">CSRankings</span></span></dt><dd>The venue is listed. Individual papers may have additional eligibility rules.</dd></dl>
  <a href="ranking.html?venue=ICLR#lookup" class="go">Look up ICLR in the catalog →</a></div>
 </section>
-<div class="band"><section class="wrap split" id="ranking" aria-labelledby="rankTitle">
- <div><div class="kicker">Lens Ranking</div><h2 id="rankTitle">How does a venue earn its tier?</h2>
- <p>For 179 conferences, the S, A, B and C thresholds are 65, 53, 43 and 33. Scores below 33 receive Lens N. The catalog includes 150 scores estimated from supplementary samples.</p>
- <p>For 72 scored journals, the thresholds are 65, 57, 52 and 44.8. Four other journals retain editorial tiers. Unranked means no tier is assigned.</p>
- <p>Every profile uses the same venue tiers. Paper awards, author order and Passport stamps leave them unchanged.</p>
- <a class="go" href="ranking.html">Read the full method and look up all 255 venues →</a></div>
- <div class="example breakdown">
- <div class="kicker">Conference score · out of 100</div>
- <div role="group" id="compareScores" aria-label="Compare conference scores"><button aria-pressed="true">ICLR</button><button aria-pressed="false">CVPR</button><button aria-pressed="false">ICML</button><button aria-pressed="false">NAACL</button></div>
- <div id="scoreCard" aria-live="polite" aria-atomic="true">
- <div class="scoretop"><strong id="scoreVenue">ICLR · Lens S</strong><strong id="scorePoints">92.18 / 100</strong></div>
- <div class="weight listings"><b>External rankings</b><strong>30.00 / 30</strong><i style="--pct:100%"></i><small>CSRankings, ICORE and CCF</small></div>
- <div class="weight citations"><b>Citations</b><strong>36.09 / 40</strong><i style="--pct:90.22%"></i><small>Five-year h-index and yearly median citations</small></div>
- <div class="weight labs"><b>Frontier Labs</b><strong>26.09 / 30</strong><i style="--pct:86.98%"></i><small>Participation, repeat labs and distribution</small></div>
- <small>Lens adds all eight values before rounding.</small><br>
- <a id="scoreLink" class="go" href="ranking.html?venue=ICLR#lookup">See ICLR’s eight scores →</a></div>
- </div>
-</section></div>
 <section class="wrap install" id="install"><div class="kicker">Manual installation</div><h2>Get started in Chrome</h2>
 <ol>
 <li><h3>Extract the ZIP</h3><p><a id="download-install" href="ScholarLens-4.22.0.zip" download>Download ScholarLens v4.22.0</a> and extract it to a folder you’ll keep on your computer. Leave the files together.</p></li>
@@ -149,7 +169,7 @@
 </section>
 <section class="wrap faq"><h2>Good to know</h2><div>
 <details><summary>How do I combine filters?</summary><p>Open a filter below the charts and choose as many tags as you like. Select Lens S and A to see either tier. Add CCF A and B to keep only papers that also have one of those CCF badges. Fields, venues, years, publication types and author roles work the same way. Use Reset to clear the paper filters. Your preferred top tiers are saved separately on this device.</p></details>
-<details><summary>What do Lens ratings mean?</summary><p>The catalog includes 179 conferences and 76 journals. S, A, B, C and N describe venues. Papers without a venue tier appear as Unranked. In Overview, choose S only or S + A to count top conference papers, top journal articles and first-author papers at those venues. Solo papers are counted separately from first-author papers.</p><p>Open a rating to see available sources, such as ICORE, CCF, CSRankings and journal percentile estimates. Lab share describes a venue’s sample of papers. Open Settings to browse by field and tier, or <a href="ranking.html">read the scoring guide</a>.</p></details>
+<details><summary>What do Lens ratings mean?</summary><p>The catalog includes 179 conferences and 76 journals. S, A, B, C and N describe venues. Papers without a venue tier appear as Unranked. In Overview, choose S only or S + A to count top conference papers, top journal articles and first-author papers at those venues. Solo papers are counted separately from first-author papers.</p><p>Open a rating to see available sources, such as ICORE, CCF, CSRankings and journal percentile estimates. Lab share describes a venue’s sample of papers. Open Settings to browse by field and tier, or <a href="ranking.html#method">read the scoring guide</a>.</p></details>
 <details><summary>Which awards earn Royal, and why do some stamps show a globe?</summary><p>Best Paper, Best Student Paper and Outstanding Paper each qualify for Royal. A laurel marks Best Paper. Online editions and editions without local artwork show a globe in place of a landmark.</p></details>
 <details><summary>How are paper badges and years assigned?</summary><p>ScholarLens matches the profile name against author lists. Initials and truncated lists can lead to mistakes. You can add aliases and adjust labels. When the venue explicitly names an edition, that year takes precedence over Scholar’s year column.</p><p>For unlabeled main-track papers, venue defaults can show Poster in ML, CV or AI and Main in NLP. Disable <b>Use venue defaults</b> in Details to skip these guesses. Passport includes Findings and excludes workshops.</p></details>
 <details><summary>How can I check a long profile?</summary><p>Watch the loaded count as ScholarLens uses Scholar’s Show more button. You can pause or turn off automatic loading. Counts and stamps can change as new papers load.</p></details>

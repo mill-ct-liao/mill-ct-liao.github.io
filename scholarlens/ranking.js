@@ -17,6 +17,11 @@ function render(){
  const url=new URL(location.href);
  url.searchParams.set('venue',v.name);
  if(url.protocol.startsWith('http'))history.replaceState(null,'',url);
+ const back=new URLSearchParams(location.search);
+ back.delete('venue');
+ if(!back.has('type') && v.journal)back.set('type','journals');
+ el('rankReturn').href='rankings.html'+(back.size?'?'+back:'');
+ el('rankReturn').textContent=back.size?'← Back to rankings':'← All rankings';
  out.append(LensIdentity.heading(v));
  const tags=LensIdentity.credentials(v);
  if(tags.childElementCount)out.append(tags);
@@ -66,4 +71,10 @@ input.oninput=()=>filter();
 select.onchange=render;
 for(const button of el('quick').children)button.onclick=()=>{input.value=el('tierPick').value=el('kindPick').value='';filter(button.textContent)};
 const initial=new URLSearchParams(location.search).get('venue');
+if(venues.some(v=>v.name===initial)){
+ const picker=add(el('lookup'),'details','','otherVenue');
+ add(picker,'summary','Look up another venue');
+ picker.append(el('venueControls'));
+ el('venueDetailTitle').textContent='Venue details';
+}
 filter(venues.some(v=>v.name===initial)?initial:'ICLR');
