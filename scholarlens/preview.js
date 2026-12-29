@@ -12,12 +12,6 @@ function showView(view) {
 }
 choices.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 document.querySelector('.art').addEventListener('click', () => showView('passport'));
-const coffeeURL = '';
-if (/^https:\/\/buymeacoffee\.com\/[a-zA-Z0-9_-]+\/?$/.test(coffeeURL)) {
-  const coffee = document.getElementById('coffee');
-  coffee.href = coffeeURL;
-  coffee.hidden = false;
-}
 const copy = document.querySelector('#copy');
 copy.addEventListener('click', async () => {
   const label = copy.querySelector('span');
