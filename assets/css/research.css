@@ -326,17 +326,57 @@ footer { font-size: 14px; color: var(--quiet); border-top: 1px solid var(--rule)
 .passport .ticket:nth-child(2) .scene {top:46cqi;height:44cqi}
 .passport .ticket:first-child .scene {top:46.5cqi;height:43.5cqi}
 .passport .ticket:first-child .symbol {width:73%}
+/* Both themes share the same stamp dimensions. The image remains the fallback. */
 @supports (width: 1cqi) and (mask: linear-gradient(black,black)) {
-@media screen {
- :root[data-theme="dark"] .passport {margin-top:12px;max-width:356px}
- :root[data-theme="dark"] .passport .stamp-row {display:grid}
- :root[data-theme="dark"] .passport > img {display:none}
-}
-@media screen and (prefers-color-scheme: dark) {
- :root:not([data-theme]) .passport {margin-top:12px;max-width:356px}
- :root:not([data-theme]) .passport .stamp-row {display:grid}
- :root:not([data-theme]) .passport > img {display:none}
-}
+  @media screen {
+    .passport { margin-top: 12px; max-width: 356px }
+    .passport > img { display: none }
+    .passport .stamp-row { display: grid }
+  }
+  @media screen {
+    :root[data-theme="light"] .passport .ticket { --stamp:#164979; --tint:#d3e6f9; --etch:#235e97; filter:none; color:var(--stamp) }
+    :root[data-theme="light"] .passport .ticket:nth-child(2) { --stamp:#07574f; --tint:#ccece3; --etch:#117363 }
+    :root[data-theme="light"] .passport .ticket:nth-child(3) { --stamp:#703455; --tint:#f3dce7; --etch:#954468 }
+    :root[data-theme="light"] .passport .ticket::before { background:color-mix(in srgb,var(--tint) 82%,var(--etch)) }
+    :root[data-theme="light"] .passport .plate {
+      border-color:color-mix(in srgb,var(--etch) 77%,white);
+      background:repeating-radial-gradient(ellipse 85% 80% at 50% -15%,transparent 0 3.2cqi,color-mix(in srgb,var(--etch) 11%,transparent) 3.55cqi,transparent 4.1cqi) padding-box,
+        linear-gradient(135deg, color-mix(in srgb,var(--tint) 36%,white), color-mix(in srgb,var(--tint) 82%,white) 68%,var(--tint)) padding-box;
+      box-shadow:inset 0 0 0 1.45cqi #ffffffb8,inset 0 0 0 1.98cqi color-mix(in srgb,var(--etch) 50%,transparent)
+    }
+    :root[data-theme="light"] .passport .medal {
+      background:#fffefb; border-color:var(--etch);
+      box-shadow:0 0 0 1.35cqi #fffef9,0 0 0 2.08cqi #b99150
+    }
+    :root[data-theme="light"] .passport .medal::before {border-color:color-mix(in srgb,var(--etch) 66%,white)}
+    :root[data-theme="light"] .passport .medal::after {color:#a67930}
+    :root[data-theme="light"] .passport .symbol { filter:none;mix-blend-mode:multiply }
+    :root[data-theme="light"] .passport .scene {filter:none;background:linear-gradient(132deg,var(--stamp),var(--etch) 48%,var(--stamp))}
+    :root[data-theme="light"] .passport .city, :root[data-theme="light"] .passport .conference {color:var(--stamp)}
+    :root[data-theme="light"] .passport .city {font-weight:600;letter-spacing:.18cqi}
+  }
+  @media screen and (prefers-color-scheme: light) {
+    :root:not([data-theme]) .passport .ticket { --stamp:#164979; --tint:#d3e6f9; --etch:#235e97; filter:none; color:var(--stamp) }
+    :root:not([data-theme]) .passport .ticket:nth-child(2) { --stamp:#07574f; --tint:#ccece3; --etch:#117363 }
+    :root:not([data-theme]) .passport .ticket:nth-child(3) { --stamp:#703455; --tint:#f3dce7; --etch:#954468 }
+    :root:not([data-theme]) .passport .ticket::before { background:color-mix(in srgb,var(--tint) 82%,var(--etch)) }
+    :root:not([data-theme]) .passport .plate {
+      border-color:color-mix(in srgb,var(--etch) 77%,white);
+      background:repeating-radial-gradient(ellipse 85% 80% at 50% -15%,transparent 0 3.2cqi,color-mix(in srgb,var(--etch) 11%,transparent) 3.55cqi,transparent 4.1cqi) padding-box,
+        linear-gradient(135deg, color-mix(in srgb,var(--tint) 36%,white), color-mix(in srgb,var(--tint) 82%,white) 68%,var(--tint)) padding-box;
+      box-shadow:inset 0 0 0 1.45cqi #ffffffb8,inset 0 0 0 1.98cqi color-mix(in srgb,var(--etch) 50%,transparent)
+    }
+    :root:not([data-theme]) .passport .medal {
+      background:#fffefb; border-color:var(--etch);
+      box-shadow:0 0 0 1.35cqi #fffef9,0 0 0 2.08cqi #b99150
+    }
+    :root:not([data-theme]) .passport .medal::before {border-color:color-mix(in srgb,var(--etch) 66%,white)}
+    :root:not([data-theme]) .passport .medal::after {color:#a67930}
+    :root:not([data-theme]) .passport .symbol { filter:none;mix-blend-mode:multiply }
+    :root:not([data-theme]) .passport .scene {filter:none;background:linear-gradient(132deg,var(--stamp),var(--etch) 48%,var(--stamp))}
+    :root:not([data-theme]) .passport .city, :root:not([data-theme]) .passport .conference {color:var(--stamp)}
+    :root:not([data-theme]) .passport .city {font-weight:600;letter-spacing:.18cqi}
+  }
 }
 
 .venue img, .org-logo, .review-logo { border-radius: 3px }
