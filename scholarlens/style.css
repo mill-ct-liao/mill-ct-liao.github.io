@@ -314,3 +314,11 @@ nav .coffee svg{width:17px;height:17px}
 .rankFeedback{margin:22px 0 0}
 @media(max-width:1060px){.feedbackLink{display:none}}
 @media(max-width:510px){#compareScores{gap:5px}#compareScores button{padding:6px 8px;font-size:13px}#scoreCard .scoretop strong{font-size:18px}.weight{font-size:14px}.feedbackBox{padding:20px}.feedbackBox button{width:100%}}
+
+.feedbackBox form[hidden]{display:none}
+.emailLine a{font-weight:600;overflow-wrap:anywhere}
+.contactActions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.contactActions button{margin:0}
+#copyDraft{background:transparent;border:1px solid #b7c8de;color:var(--ink)}
+#copyDraft:hover{background:white;border-color:var(--blue)}
+.feedbackStatus:not(:empty){font-size:14px;margin-top:12px;overflow-wrap:anywhere}

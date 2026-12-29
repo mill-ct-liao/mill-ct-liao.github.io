@@ -9,13 +9,14 @@
 <meta property="og:description" content="Try the interactive Conference Passport, follow research trends and check the sources behind venue ratings.">
 <meta property="og:image" content="https://mill-ct-liao.github.io/scholarlens/sf-royal.webp">
 <link rel="canonical" href="https://mill-ct-liao.github.io/scholarlens/">
-<link rel="stylesheet" href="style.css?v=419d">
+<link rel="stylesheet" href="style.css?v=419e">
 <link rel="icon" type="image/png" sizes="32x32" href="/scholarlens/icon32.png?v=419">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/scholarlens/mark.svg?v=419">
 <link rel="apple-touch-icon" href="/scholarlens/icon128.png?v=419">
 <meta name="theme-color" content="#132748">
 <script defer src="catalog.js?v=419c"></script>
 <script defer src="preview.js?v=419d"></script>
+<script defer src="feedback.js?v=419e"></script>
 <script defer src="analytics.js?v=2" data-stream="G-LNBT7878HP"></script>
 </head>
 <body>
@@ -156,14 +157,15 @@
  <div><div class="kicker">Get in touch</div>
  <h2 id="feedbackTitle">Questions or feedback?</h2>
  <p>Found a missing conference, spotted a wrong badge or have an idea for ScholarLens? Tell us what you saw or what you’d like to change.</p>
- <a class="go" href="https://github.com/mill-ct-liao/ScholarLens/issues" target="_blank" rel="noopener noreferrer">Browse existing issues ↗</a></div>
- <form action="https://github.com/mill-ct-liao/ScholarLens/issues/new" method="get" target="_blank" rel="noopener noreferrer" aria-labelledby="feedbackTitle">
+ <p class="emailLine">Email Mill Liao directly<br><a id="contactAddress" href="mailto:mill.ct.liao@gmail.com">mill.ct.liao@gmail.com</a></p></div>
+ <form hidden aria-labelledby="feedbackTitle" action="mailto:mill.ct.liao@gmail.com" method="post" enctype="text/plain">
  <label for="topic">Subject</label>
- <input required id="topic" name="title" maxlength="100" placeholder="What’s your question or suggestion?" pattern=".*\S.*">
+ <input required id="topic" maxlength="100" placeholder="What’s your question or suggestion?" pattern=".*\S.*">
  <label for="message">Details</label>
- <textarea id="message" name="body" rows="4" maxlength="600" aria-describedby="feedbackHelp" placeholder="For a bug, include your version and what happened."></textarea>
- <p id="feedbackHelp">The button opens a draft on GitHub with your text in the URL. Sign in and submit there to post it publicly. Please leave out personal details and private links.</p>
- <button type="submit">Review on GitHub ↗</button>
+ <textarea id="message" rows="4" maxlength="600" aria-describedby="feedbackHelp" placeholder="For a bug, include your version and what happened."></textarea>
+ <p id="feedbackHelp">No GitHub account needed. Review the draft in your email app and press Send. <a href="privacy.html#feedback">Privacy</a></p>
+ <div class="contactActions"><button type="submit">Open email draft ↗</button><button hidden type="button" id="copyDraft">Copy message</button></div>
+ <p class="feedbackStatus" role="status"></p>
  </form></div>
 </section></main>
 <footer class="wrap"><div>ScholarLens · An independent project by <a href="https://mill-ct-liao.github.io/">mill-ct-liao</a>.<br>No affiliation with Google or the venues shown. Logos belong to their respective owners.</div><div><a href="https://github.com/mill-ct-liao/ScholarLens">GitHub</a> · <a href="privacy.html">Privacy policy</a><br><button id="analytics-settings" hidden>Analytics settings</button></div>
