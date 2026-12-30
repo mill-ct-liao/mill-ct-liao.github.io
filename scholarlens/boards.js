@@ -1,5 +1,7 @@
 (() => {
  'use strict';
+ // Keep filter changes bookmarkable without reporting them as GA page views.
+ const replaceFilters=history.replaceState.bind(history);
  const id=s=>document.getElementById(s);
  const app=id('boardApp'),full=!!app.closest('.allBoard');
  const query=id('boardQuery'),field=id('boardArea'),sort=id('phoneSort'),tiers=new Set();
@@ -50,7 +52,7 @@
    if(journal)p.set('type','journals');
    if(tiers.size)p.set('tiers',[...tiers].join(''));
    if(field.value)p.set('field',field.value);
-   if(query.value.trim())p.set('q',query.value.trim());
+   if(query.value.trim())p.set('venueQuery',query.value.trim());
    if(key!=='score'||direction!==-1)p.set('sort',key+':'+direction);
    return p;
  }
@@ -113,7 +115,7 @@
  }
  function draw(){
    const state=params(),suffix=state.size?'?'+state:'';
-   if(full&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+suffix+location.hash);
+   if(full&&location.protocol.startsWith('http'))replaceFilters(null,'',location.pathname+suffix+location.hash);
    const needle=query.value.trim(),q=clean(needle);
    const filtered=list.filter(v=>(!tiers.size||tiers.has(v.rank))&&(!field.value||field.value===v.area)&&(!needle||(q&&searchText.get(v).some(s=>s.includes(q)))));
    const get=columns.find(([k])=>k===key)[2];
@@ -155,7 +157,7 @@
  id('resetRank').onclick=()=>{tiers.clear();field.value=query.value='';key='score';direction=-1;draw();query.focus()};
  setup();
  for(const t of init.get('tiers')||'')if(tierNames.includes(t))tiers.add(t);
- query.value=init.get('q')||'';
+ query.value=init.get('venueQuery')||init.get('q')||'';
  if(list.some(v=>v.area===init.get('field')))field.value=init.get('field');
  changeOrder(init.get('sort')||'');
  draw();app.hidden=false;

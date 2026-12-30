@@ -1,4 +1,6 @@
 'use strict';
+// Keep filter changes bookmarkable without reporting them as GA page views.
+const replaceFilters=history.replaceState.bind(history);
 const el=id=>document.getElementById(id);
 const select=el('venue'),input=el('search'),out=el('result');
 const venues=[...lensCatalog].sort((a,b)=>a.name.localeCompare(b.name));
@@ -15,8 +17,13 @@ function render(){
  if(!v){add(out,'p','No matching venue. Check the filters or try a different name. Venues outside the catalog are Unranked.');return}
  for(const b of el('quick').children)b.setAttribute('aria-pressed',String(b.textContent===v.name));
  const url=new URL(location.href);
+ // Support older shared links without passing the site-search parameter to GA.
+ if(url.searchParams.has('q')){
+   if(!url.searchParams.has('venueQuery'))url.searchParams.set('venueQuery',url.searchParams.get('q'));
+   url.searchParams.delete('q');
+ }
  url.searchParams.set('venue',v.name);
- if(url.protocol.startsWith('http'))history.replaceState(null,'',url);
+ if(url.protocol.startsWith('http'))replaceFilters(null,'',url);
  const back=new URLSearchParams(location.search);
  back.delete('venue');
  if(!back.has('type') && v.journal)back.set('type','journals');
