@@ -21,5 +21,6 @@ authors:
 - Hao Xu
 links:
   arXiv: https://arxiv.org/abs/2606.26387
+  Springer: https://link.springer.com/chapter/10.1007/978-3-032-37232-1_16
   Project: https://xixiaouab.github.io/VIGIL/
 ---
